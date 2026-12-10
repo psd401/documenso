@@ -40,7 +40,7 @@ changes — use `npx -p typescript tsc --noEmit` for type checking
 (`CLAUDE.md`).
 
 An alternative container-based dev stack, closer to what runs at
-`documenso-dev.psd401.net`, lives at
+`<DEV-HOSTNAME>`, lives at
 [`deploy/docker-compose.dev.yml`](../deploy/docker-compose.dev.yml): it
 builds the production `docker/Dockerfile` image locally and points it at a
 Postgres container and an Inbucket mail catcher, with billing left enabled

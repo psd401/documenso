@@ -1,5 +1,7 @@
 # Field Transparency and Per-Item Positioning Implementation Plan
 
+> Names in angle brackets such as `<DEV-SERVER-IP>` stand for internal addresses and host names. This repo is public, so the values are not kept here; the system's owner has them.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Make checkbox/radio fields transparent over document text and allow per-item offset positioning within groups.
@@ -878,7 +880,7 @@ Expected: No errors
 
 - [ ] **Step 3: Deploy to dev and verify**
 
-Build, push to GHCR, and deploy to `documenso-dev.psd401.net`. Test:
+Build, push to GHCR, and deploy to `<DEV-HOSTNAME>`. Test:
 
 1. **Transparency**: Open an existing template with checkbox/radio fields. The field borders should be thin and semi-transparent on the signing page. Other field types (signature, text, etc.) should look unchanged.
 
