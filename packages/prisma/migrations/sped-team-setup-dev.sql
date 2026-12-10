@@ -1,6 +1,6 @@
 -- SPED Team Setup for PSD401 Dev Environment
 -- Creates: Special Education team, per-location org groups, team groups, folders, group memberships
--- Run on dev (10.0.70.60) first, then adapt for prod
+-- Run on dev (<DEV-SERVER-IP>) first, then adapt for prod
 
 BEGIN;
 
