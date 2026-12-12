@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c16870792ca2f7a0158b49daa892be23b8699b590617799adf033a97c8c21879",
+  "claims": [
+    {
+      "id": "claim_e7471e6ba7244f0fbbdbe666a40950ef",
+      "statement": "Billing is gated at runtime, not removed: IS_BILLING_ENABLED() returns true only when NEXT_PUBLIC_FEATURE_BILLING_ENABLED equals 'true', and the Stripe client code remains under packages/ee/server-only/stripe.",
+      "evidence": [
+        {
+          "resource": "repo://packages/ee/server-only/stripe/create-customer.ts",
+          "version": "repo-file-v1:sha256:0093dcdd29e3fbcd3a221fa98a24943953939f5e2651f9375d69d7ae532428b5"
+        },
+        {
+          "resource": "repo://packages/lib/constants/app.ts#L54-L54",
+          "version": "repo-lines-v1:sha256:08e3e5f03d24056495455c1ba219a6b5b86d41b7710a92069d0e0c8e6aa47949:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhlM2U1ZjAzZDI0MDU2NDk1NDU1YzFiYTIxOWE2YjViODZkNDFiNzcxMGE5MjA2OWQwZTBjOGU2YWE0Nzk0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhlM2U1ZjAzZDI0MDU2NDk1NDU1YzFiYTIxOWE2YjViODZkNDFiNzcxMGE5MjA2OWQwZTBjOGU2YWE0Nzk0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FjNDVhOTYyYzJiMDdhODgxZjI1MmNlZTNlMTM2NzUzNGJkZWM5MWEzNjBhZGViMTMzNzQ5Njg4YTcwZTk2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmI1YjYyMWJmMGUxNjZkZjY5ODI2MTA5YzFiMjgzMDM5ODY1ZThmYmVlZjEzODJhZThhZDhjN2RlZWU2ZDA3NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_95197bb9a4c24215bee49f41ecf27570",
+      "statement": "The Stripe webhook handler returns HTTP 500 with 'Billing is disabled' before reading the Stripe signature when billing is turned off.",
+      "evidence": [
+        {
+          "resource": "repo://packages/ee/server-only/stripe/webhook/handler.ts#L27-L50",
+          "version": "repo-lines-v1:sha256:3a00c283f40b06ad5a4aaa32b361906593d5f5c49a1ce8a12ea098a1f98aea7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ODY3ZjdlM2Q5ZTMwMTA2ZmE3MWI4ZDcyMzA0ODhlMzMzNTI0OTExZWYyMDI0OWY5Zjg3Y2VkMGU4Y2YzNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMzM1NDRhMzgxYjM1YzQ5NmQ3NWVhNDg2ODIxMjY2OTdmMWI4NjNlNDcyYzg5YTJhYTdlYjBkZWYxZmYzMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZDVlYzM0ZWI5ZGEwZDFiNDRkODA2ZTc4NzZmZmM1MjNlZGEzZTRhYTg1ZTY5MTlkYWJlZGZlMTNlZmFhOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxZDZmMWQyZDQ0NDIyNzE2ZDE4NzQ3OTQ4Mzg3YjJhZGFmYjRjZjc5OTY3YTI1ZDk3ZWFmNzFlYzVmODhkM2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4583ea1747e742848399b74ce53b6cd7",
+      "statement": "The billing gate is applied per call site rather than globally; the admin route create-stripe-customer calls Stripe createCustomer without checking IS_BILLING_ENABLED, so upstream merges must preserve checks at each billing entry point.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/admin-router/create-stripe-customer.ts#L43-L46",
+          "version": "repo-lines-v1:sha256:7c46314a8da370d5abc8e88a39ab14b73ec9e2ded6601e1a99dd460fb1c630de:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmI2MzcxOTIwZjM5OWE2MmMwNWU4MjkwMGU5YmE3YmY3NTQ1ODBkZmU5YWI0N2I5NTdlM2RkNTQ3ZTdjZjM3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2YwYjRlOGM1MWNiZTdjOTdjOTcwMzI1OTIzOGZmM2NhNjU2MDMyMzRmNzRkYjI0NTAwMjI4ZWFmYWZkNGZlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjY1MzVjMzQ0MzNjMGRkNTMxMWNhMDRhNDhkNjIwZWM2ZTU1ZjRlNGQ0NDEyMTg2OTQwM2VmNTAyNWZjODg2OSJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/enterprise-router/create-subscription.ts#L26-L30",
+          "version": "repo-lines-v1:sha256:37c05d8fef42b23145eddb004ed6f6b23b9a4928b85f436da504fe58f1df0792:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU2ZWU4MDgzYjYyMzcwNjAwMjlkZjhhMzMxYzc3MzkxNDI3ZTI4YThhY2U0Zjc1ZDllNTMzOGEwY2Q3NGUxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjdjODQxNjM3ZDljZWE1OTUyY2Y3Mjk1MjMwZjUzYTJmNGQ4NmQ4OTRlMDNkMTEwNDIzZTgwMTkzNWMxZTQ2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmY0YThkMWFmMDU2ODBiOGU0MTk0OTkxZTY1ODgwMDYxNTM0Njk3ZTJlZTJiZWQ5MjUyMjk2YTM0MTAyMTRjYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7383b743a81a40e584f027d5e7f11cdd",
+      "statement": "createOrganisation only creates a Stripe customer when no customerId is supplied and IS_BILLING_ENABLED() is true.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/organisation/create-organisation.ts#L24-L49",
+          "version": "repo-lines-v1:sha256:e759c145e18b0a4ef72b4a96663ba9112b388634c709b7207daa028c736b0b16:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NTNhMzQ2YjFmM2YzN2I1OTU3Y2NhZjgxMWE3ZWEzYzc0YzJiYzNmMjFjNDljNmIzMDJkOTYyZTRhYjNiMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxMjMzNzZkYWI1NDQzYWViMzJlNjhkNGE3OWEzNzMyNmU0OTUzNDg3ZTMxMDNkNmM2ZmZjNTdiNGM3OTcyZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkY2I4MjM4N2ZlZWEyNGNjODcyZDhkYzI0YTQzMDM4MWMwMWRlMTIyZGNlY2RiOTg4MDM1OGVkNGE1OTc1MjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f2a5ca836bc4462800f064f60fcf751",
+      "statement": "The team-count cap in createTeam is enforced only when billing is enabled, so with billing off the organisation claim's teamCount does not limit team creation.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/team/create-team.ts#L77-L90",
+          "version": "repo-lines-v1:sha256:3a6faf5163a64c6cc516adc28118e8872587d6ea731565b7dfcd92f5dfcc5c4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMzE3MDZmOTM2YTJhNWMwMTUyMDc0NmNlZTE0OGI2NjFiZTdlMmUxOWNmNGExMjQyNzdmN2FjYzQ0YWE1ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyZWRjYTU3NDc3NDg3YzU0NWYyNWU1ZWM4Yzg1NDQwYzhhNTk0YjlkYjQyZTc5OTkyMzc1YzQyZjcwNzljMDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb82d50dcec1491ca104f9ffb2804c01",
+      "statement": "In the fork, getServerLimits ignores its userId and teamId arguments and always returns SELFHOSTED_PLAN_LIMITS as both quota and remaining, with maximumEnvelopeItemCount set to Number.MAX_SAFE_INTEGER.",
+      "evidence": [
+        {
+          "resource": "repo://packages/ee/server-only/limits/server.ts#L11-L19",
+          "version": "repo-lines-v1:sha256:aea4c801458937971d78f3ab97b3269272c5e8ac7728f1fce0522b1de144ded9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc5ZGEzN2IzNzhiOGY3ZmE5NDk2ZmZhNzAwODI4MzA3YThjMWIxNjQ4YWEyMmFlOWRmMDY0ZGQ1NzE4NDE3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTYyYmQ3NzFkOWZkZDU0ZGM5MTNkYTVjYWUwYjI1YzAwZTdmMDdiMjdmYjBmYThjOTM0MDk5YTEzM2ZiNDUxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3247df5c82324dc5adc7cbce440e82f3",
+      "statement": "SELFHOSTED_PLAN_LIMITS sets documents, recipients and directTemplates to Infinity, while FREE_PLAN_LIMITS (5 documents, 10 recipients, 3 direct templates) is defined but not used by the self-hosted limits resolver.",
+      "evidence": [
+        {
+          "resource": "repo://packages/ee/server-only/limits/constants.ts#L3-L19",
+          "version": "repo-lines-v1:sha256:26043b05eaa64567cf20d93c0bdb2ac208d74ae31ed380e5810557ee81388086:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxYzdjMzkwMjZlYmFlZDFjZWY1ZjhmYTUxY2E3NDU3ZjA4MWE1NDNkMmEyYzBmNzgzYmFjYjhjYWJkOThmY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5YWFmNzcyMWQyYWZjMjIwYjcxZGQzYzIwNDhiMDhiODc5MjIyZDExZTVlYzdjMjYxZTllMzY2OWFlOTJlN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhNzRkMzNhMGE4YzIzMjE4NzIxYWYwNTQ3YjI3YTI5YTczNDM5ZTFlNjQ3MGVjOGJlMDQ5MDcxOTRkYmNiNTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3e736bb4661408b8b4f715497705316",
+      "statement": "Personal organisations are created with the database subscription claim whose id is 'enterprise' rather than a free claim, and createPersonalOrganisation has no caller in apps and only the Prisma seed in packages.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/organisation/create-organisation.ts#L147-L162",
+          "version": "repo-lines-v1:sha256:e551865d045904a91bdfb9e9ae6034b57b55aef4a0e89df10da2d914cca73c46:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZWMxMThjMDhjZTk3ZDczMjY2MWU4YTJjYmVmMzRhYWQxODdmNjgxN2Y3YzExODBlZTA4YzI5MWFjZjZkMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MTdhZmY1YjVmZTVhMjM5MTEzYTU5ZWZkZDc4ZTI4YjBlZmRmYTUyZThiOWExMzBhMTJmNTBiYzRmMmQ5MzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlODRhZDFmMTQ4MTZjOTJiOWVkYTY4YWMyZjE1OTMzNGM5ZGQyNTM0NmE5ZjRiYWYzMmNiNjM3NWNiOWFmYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlOGU5MDhhM2Y0OWRjOTJkNDM2ZmE3NzlhMDY1ODg5ZjBmOTk5Y2NmMWMwMzQ1MzhmOGRkMDhmOTkwNmIzNDEifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/seed/users.ts#L50-L50",
+          "version": "repo-lines-v1:sha256:aa639e38eaa3ac418cfb7360eabc58c69d56289ad4a0fcf2d10f8b34ae4f369d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE2MzllMzhlYWEzYWM0MThjZmI3MzYwZWFiYzU4YzY5ZDU2Mjg5YWQ0YTBmY2YyZDEwZjhiMzRhZTRmMzY5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE2MzllMzhlYWEzYWM0MThjZmI3MzYwZWFiYzU4YzY5ZDU2Mjg5YWQ0YTBmY2YyZDEwZjhiMzRhZTRmMzY5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDljZDMzYTQ5Y2NjYWNhZDI3ZWYxYjQxYzIyZDYyYzIyOWJjYjc0YzQ3YzI3NzQ5MmRiODM0NWNkZGRiOGEyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzdhZWQ4MWI2NDY1YTkzYWExMzNlZGMwMTI1MTY5OWY5MTBlNTFjMDk1MzYzOTY3MmNjZGJmMzAyODc3NGQzOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_45f6c1dc633046fb934afb5262576c23",
+      "statement": "The enterprise SubscriptionClaim row is seeded by migration with teamCount 0, memberCount 0 and enterprise feature flags, and a later migration sets its envelopeItemCount to 10; INTERNAL_CLAIM_ID.ENTERPRISE in subscription.ts only supplies an id and display name.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/types/subscription.ts#L184-L212",
+          "version": "repo-lines-v1:sha256:5de99108fd46793547bbbf11612f470617f6fcc229fdc2d3654ca10fca2c4561:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NzY0NTc5ZmE1YzVkZDQzYTdiZDVhMjkwNjUwODJkODE1NTA2NDE3Mjc4MTViYzRjNTMwNWMwZmRiNjVmODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NGVlOGE4ZDFhYTg0NTM5MWJjNjc5ZWI3MGNlN2Y0NmEzY2Q2ZmIyZDE2ZmNjYTY3ZmExNzhmNGY4YzFlMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2MWYxYjFjZGQxYjliZWM2Mjg1MmM2NmUwNjU0MGZjZDIzMzUxOThkODBiM2MxMTcwNGQ3NmZiM2U1OTVlMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/migrations/20250522054050_add_organisations/migration.sql#L304-L310",
+          "version": "repo-lines-v1:sha256:768be839828d34081fd49529a28530b0929f5fcf0c7c32f219bff69ebe5056a2:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODc3NTI4NDU2MzFjYTA0NzhmNDg4MTQ5NmE0ZjBhYjMzYzI2NWY3YjE4MjcwMGMwZjZhZDAxNzRkYWE1MWZjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFkNGIyOTA2ZDE5YTM1MWQyYjI1ZGM3YjI1NTVkYjYzYTNkODRlNWI5YmU0NzAxMmVhZGFmYmQ4OTZiNTU5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzczMDg4NjRjZTIwYTQzZjhhYzc4YTUwYmYzNDFkMDYzZDBlYzQ1NzkwZTVmOTU5ZjMxNGNmNTYwNGU3MTZlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjE2NWYxNjJhMzY4MDQyNmI0ZTEzYWVkMzMyNGUwZTA2YTRlMWU3ODcxOGQwNjU1MjA4YTRiOGI4YWIxMDFlNiJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/migrations/20251023021214_add_envelope_item_limits/migration.sql",
+          "version": "repo-file-v1:sha256:12a0b78925be6b413ff244a3037b82e0c3b9a48fec84a4ea602f7875eb5c9f64"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fe033fe9ed648bc94733b782d9e59af",
+      "statement": "OrganisationClaim teamCount, memberCount, envelopeItemCount and recipientCount are required Int columns without a Prisma default, and createOrganisation always writes them explicitly from the supplied claim.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/organisation/create-organisation.ts#L190-L210",
+          "version": "repo-lines-v1:sha256:fb4fb9bb6a16e52d8fc8d24b254dfaf389058a8b21fb111e5c9d6c314dfce2e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMzczYmNiODdmZDg2YzkzNDZlMTEyNDE1MzViNTg0Njg5ZmRhMDc3ZGJhN2U4Yjg3NGI5ZjdmNjUzMjkyMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NmFjZTA5N2Q4YmMwZTQ5NGVlZTFlMmNmYTY3YzkzZjI1MTZjMDE4NTAxYTU0ZGMzMTNjMWE3MzljYjI4ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhYzFlYTdlMjBjZmYwY2JkMzM1ODFhZjNkYTc2NDVlMTM4ZDI0ZmY4M2U0OTU3NTNkNWFjZjA1OTAzZTM1NDIifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L296-L307",
+          "version": "repo-lines-v1:sha256:f0d9c01fa541666ac2a8df256cb889cd231cabf23dc4d7799c177fc62e1890ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjlkYjljNTdlNjE4MTg4Mjg1OTdiMTYxMzhiYzI2ODU3ZmMxZjllYTU2OWFjYThmNGI3NDc0MzU4ZDhhYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5NzZiYWNhY2UzOTk2YTNkOTIzOThhNDVlMzZjZTU3ZmI1ZjlmNDE0NWJmYjk1ZmVmYTU2YTUxMjc3NTVjMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlY2E4Zjk2NjM1OTM2NjUxZWYxNGJiZjVhNWJmN2MxNjg0OWUxODkyZDMxNDJmMTQ3OWMzZDM0MDAwYTE3MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5OTU5MTExZTM3MGVhY2JjNThiZGMwZjY0Y2Q0NDcxZWI1M2RmNjBmMzlmNzQxZmExOWZmMzQ4MmYyYTQzNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_63ee2191e1934ad290c7b8546d34eefa",
+      "statement": "Every new user is added to the PSD401 organisation baseline: onCreateUserHook always calls ensurePsd401BaselineMembership, ignoring the skipPersonalOrganisation option kept for upstream compatibility.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/constants/psd401.ts#L4-L10",
+          "version": "repo-lines-v1:sha256:eea9cf8132ededf3d134ff1a110a6d98d20869beccedb13b57875320eb1429ec:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjEyMTNlOTU1MGU1NDMyZTc5YjYyNWM0NWM1MjM1ZWM5MGY3ODhlZmQ2NDU3YWExN2NlYjViOWE3NzBlY2ZkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE3YWNlMzVlM2MyOGQzNjBhMjdhOTlkYThjNGZhOTk3MzNmNzZkN2MxM2Y2MmMzNTQxODA1YTIzOTdkNmZkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTk4NjA1NmZlNjJiMDM2OWExMmI5MzljNGU0MDM3NDFiMjI3ZDcxNGQwNDk4Y2QzMzdlMTJjZmIxZTljNTdhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/psd401-membership.ts#L43-L93",
+          "version": "repo-lines-v1:sha256:01f83e8b8369cf97df483c0dcba44eb19d7daff9856865915935eb6fcdc9e6f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZmUzMzZjMmEzYjhlZTc2MzFhNDFiNDUzNTEwNDEwZDMzOWJlOTdkYzNkMzJkMTY2NWJlOGMwMGE4ODM0MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNTgzNDRjNWE2NWEzNjNmNmM5Y2Y2YmNhMjM1ZTlhYjI4MWE3NTI4ZmJlNWUxY2JjZTk2YzdlYzU4ZTY0YzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/user/create-user.ts#L45-L68",
+          "version": "repo-lines-v1:sha256:f25132c2ca478b12f9cd8a040ca2ced53909c86ea0fd05b97554d8ed31539315:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWMxMzY4YTkyMGY5NjI3YTBiY2E5MzZlYzc0NTZhZjRkMWM1ZjBjMDAxOTA4NDNmYmRjNDQwMGU4ZmJkMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwYzczYWRkNWQwMWE1N2JiZjg2NmRmMGNiNmYyNDYzMDk1Y2I4OGVjOGRkNzZkM2UzYWY1Y2VhZWVhMGU4Y2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aff24216bb184ad0a81dcedb11453408",
+      "statement": "Signup is restricted by NEXT_PUBLIC_DISABLE_SIGNUP (also honoured by password-signup disable) and by the NEXT_PRIVATE_ALLOWED_SIGNUP_DOMAINS email-domain allowlist.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/constants/auth.ts#L102-L103",
+          "version": "repo-lines-v1:sha256:4cce3eb361b108478f459400b5ea69dc06f204fd99eae9446dfa8155436ce9cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZhNzNmOTJkNzU2YWFiNzU3NTA1OTJiYjhiOGNiNGRkZDk0MzJjOGRkZGQ4OThiOTRmOGUwMGFkODc0NDYyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJiZmY0ODJmZDI4ZWZlN2E5M2E0ZWQyOGY5MTMyNThhZGFlYzA3ZjRlZDIwMTQxOWUzZTBjOTFmNTQ1ZDNmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDVlNjk0MTg3NDhiYmI3OWE3MjMwOGNiZDNlMzA5YzAxMDkyNTRmNjYxZWM5YjliYzY1ZjdmNDFjNzNiNDU0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjUxNmU5MjY4OGY0ZTUzOWU3YTI3ZThhZjZiNTMyNmIzNmMyMGNlMDBkMzQzMDI0NDE2ODViOTE0MGI3MWQyYyJ9"
+        },
+        {
+          "resource": "repo://packages/lib/constants/auth.ts#L178-L180",
+          "version": "repo-lines-v1:sha256:a03f1f4d912c247edb91407265eabadd9401c0e04a37c9dcd1b094c028c90824:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzA1MGQ3YmUyOGFhNGJkNzI0MWMzZTc5MmQ0ODBhOTdmNmQ5ZDVkYzBjYTc3YjM0YTUzYzhiYmFiODY2NGRlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmE5NDk5NWVhNmFmMTY2OTBmODA5MDBmYWQxNzcxMjU4N2IwNTk0NWJkNDViY2ZmOTExNzlkZmZkMTFjMTU3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI4MWFhZDE3YTY3YmE5YzdiMjFhMWM3NTRlYTM2YjU2MzZiZmM3ODRjZDY4NzkyY2RkNzRhYjFkMzhmMDgxOSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/constants/auth.ts#L86-L87",
+          "version": "repo-lines-v1:sha256:ab780fdd249ef5aacd008e4b6ee5e524042e941528d476ef8a647fb321e7f885:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzllNDcyNGQxYmI1NTkwNzE5YWIxOTNmZTY3OGQyMzgwYWQwNTZjMzI5YjYzNzNjYzBhZDQyODMxOTIwODlhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE2N2FkNGMwMzFmYjc3NDJjYTM2ZWNmOTQ0OTllNzUxMzc4YzA1MDA1OTM2MTZiMmYzYjdhM2FmNzgzMjJlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJkN2RjMWVkOWIwODQwMzg1MTE5ZDMzNzhmZjQ3NGE4ODk5MTk4NWI2NzI5Y2ZhZTUzOTliMGQ0MWMxMTUxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_51bfabf5e4944aa18b48441eac50f35a",
+      "statement": "The fork carries two patch-package patches applied by postinstall: a @radix-ui/react-menu patch that removes the window blur handler closing menus (protecting file-input dialogs), and a @anatine/zod-openapi patch switching to ts-deepmerge's named merge export.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L10-L10",
+          "version": "repo-lines-v1:sha256:33412fd761059a1c1e24742bdabea3e9d00a258702dec68fff9c585248da04b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM0MTJmZDc2MTA1OWExYzFlMjQ3NDJiZGFiZWEzZTlkMDBhMjU4NzAyZGVjNjhmZmY5YzU4NTI0OGRhMDRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM0MTJmZDc2MTA1OWExYzFlMjQ3NDJiZGFiZWEzZTlkMDBhMjU4NzAyZGVjNjhmZmY5YzU4NTI0OGRhMDRiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWI3N2FjZTlkMzU2ZWZkNDk2ZmNkNmM4YjgzM2U2NTQ3ZmE4ZDUxYTVmNDkzMmU4M2E1YTU4ZTNhYzJiNmNmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWY5ODdhOWEzN2FhMzUyN2NmOWY5NjA1MjBjMTc4Mzc4NjJjYzU4ZGIwZjZhNjAzMDVlM2ExNzEyZWVkYzFlZiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/utils/zod-openapi-merge.test.ts#L1-L2",
+          "version": "repo-lines-v1:sha256:fd0cb1c9563460dba2c05e00a351a0244e9da6fcd8e45514609ee3166f032c5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODM4NGZhM2Y3MzRjZThiZjNiMzE3Y2YzNDk3ZjhjYzRmNWY3OWYwZDk5NDlkZjEwNmJjZTEwYjkyMGIwZTNiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJlMjY3NjQzYWRjMDAxM2U2YTNjMGZkMmFkNDkwYzg3MzMwNTQxZGE2M2FhYmI1OGIzZDkyMTlmNzY1ZTc1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGU4ODk2OWM4ZmI2NmVkZDkzNDFhZmZhNmMwYzgyZjc3NzBlZDNiZDNkOGZkZTAzZDM5MDg1YzllYjdhM2E5NCJ9"
+        },
+        {
+          "resource": "repo://patches/%40anatine%2Bzod-openapi%2B1.14.2.patch#L1-L25",
+          "version": "repo-lines-v1:sha256:14d19cc6fd8a922d9247f6d19879107fdda9f6e6372b74046459ee8396297783:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0Nzc5YzhkYWExOWIzNGQ5ZjAzN2E5MGUwZjYzY2MzM2E5ZTQ2YmQxYTA5MDQ4MzQ2YTQ2ZDJmOWEyMDBiYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMWU4NjA2YmJjOTJjZmU5MGZmYTk1ZWU0MTNjMWMwZTQ0MWUyZDNiZWQ1OTUxMWZkNWY1YTg5MTJiOTI5YzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiNmE2YzFkNmIxNDFhNmM4ZjE0OTY2YTZkM2U3MzNiZDljNjQwOTI3M2FiMGI1NmFhYWI4YTk2ODdjZDE0ZmMifQ"
+        },
+        {
+          "resource": "repo://patches/%40radix-ui%2Breact-menu%2B2.1.24.patch#L1-L20",
+          "version": "repo-lines-v1:sha256:4c6211a4bf1884602fb6ca4a21e0dc93e91dd68bdb0821bf571e55157a39aaf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMDlkZjU5ZmI2NWQ5OTU1NDQ1MTJmMmEzN2ZmMzZlY2ExOGI1N2Q4Y2M0YmJkY2RmYThjODcxZGIwOTBkYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYWJmMjYwMDk3YWM5ZWUxNjZmZTY0NWExOTk2OTYyZjI5ZmNmYzg1MmE5ZDYwZDJlOGFkOTJkYzQ1NTJiZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1MWE1ZmMwNWZkMTRjOWY0MzA5MzI3MTZhN2FkNjA3NjAyMGU2MmE0NDA3YjYxMjRlMTE2ZjhhNWYzYjJkOTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f58d84f077e4a2981673da102c7f9af",
+      "statement": "The Docker image copies the patches directory so the patch-package patches are applied in container builds.",
+      "evidence": [
+        {
+          "resource": "repo://docker/Dockerfile#L142-L143",
+          "version": "repo-lines-v1:sha256:c646c62234ec73ed5ee2e7449155f78c4a4f526319f17694e49e7b12641fcd55:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk3Njc2MDQ1NjUyZGQyODA0Y2QxMzRiMDE5NWI4Nzk5YTU1Zjc4MTk4YWNiOGY1MGM3MTI5NDhkMmYyNDkxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk5YTE0ZmI2MTc0Y2M3Mjg2MDFlNWQzNmVkNGEwNDVlYmVjMjA3MmRjZWU0NWYxODRhMjI4Njk5MGU4ZDZhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGYxZDNjYjU2NDU0NGQ2MDg0Njk5ZTJlYjA0MzhjYTIyYWM5MDU1OTFhZDYxZGNmY2I5NDc5OTM4NmJjOThkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2NhYmNhMDFhODY0Njg5ZmY2ZGJjYzgxNGZiMWE3NTdhMDY5ZDRkNGYwOTUzZTVmYWExMTI4ZGExYTZmMTlkNiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-07T08:14:04.298Z"
+  }
+}

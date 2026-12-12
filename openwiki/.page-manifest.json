@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/fork/changes.md": {
+      "pageVersion": "sha256:c16870792ca2f7a0158b49daa892be23b8699b590617799adf033a97c8c21879",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "44da86e3-c7ad-4916-8016-e808421412f4",
+      "gitHead": "c94d06473b78fd749f3966a357398960c147ea2f",
+      "sourceFingerprint": "sha256:0ce07895791a9db0df8b727309133d4126a89d28ce8a4cc6b8b29dd6b8264349"
+    }
+  }
+}
