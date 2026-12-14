@@ -125,11 +125,20 @@ and the Prisma migrations that had to be applied as part of the cutover.
 
 ## Backups
 
-Root `CLAUDE.md` documents a nightly `pg_dump` (plus n8n data and stack
-config) to `s3://psd401-documenso-backups/` via a cron job on the prod
-EC2 host — this is the recovery source for accidental data loss (e.g. a
+A nightly cron job on the prod EC2 host (`0 8 * * *` UTC) runs
+[`deploy/prod/backup.sh`](../../deploy/prod/backup.sh), installed at
+`/home/ubuntu/psd401-stack/backup.sh`. It sends a `pg_dump`, the n8n
+data volume and the stack config to `s3://psd401-documenso-backups/`.
+This is the recovery source for accidental data loss (e.g. a
 hard-deleted pending envelope; see the bulk-delete gotcha in
-[`docs/feature-backlog.md`](../../docs/feature-backlog.md)). No backup
-script lives in this repository to link to directly; treat root
-`CLAUDE.md`'s Prod Environment section as the source of truth for the
-exact schedule and script path.
+[`docs/feature-backlog.md`](../../docs/feature-backlog.md)).
+
+Every archive streams straight to S3, under a `.partial` key that is
+renamed only after its producer exits 0. The script never stages a dump
+on the host's disk. The earlier version wrote the full Postgres dump
+(about 10.5 GB compressed in December 2026) to `/tmp` first, and on
+2026-12-11 that filled the 100 GB root volume and took n8n and Documenso
+down for about 10 hours. On success the script pushes a
+`PSD401/Documenso BackupSucceeded` CloudWatch metric for a missing-backup
+alarm. `deploy/prod/backup.test.sh` tests it against stub `docker` and
+`aws` commands. Copy the repo file to the host after changing it.
