@@ -162,7 +162,7 @@
     "@opentelemetry/sdk-node": "^0.222.0",
     "hono": "^4.12.18",
     "kysely": "0.28.17",
-    "react-router": "8.5.1",
+    "react-router": "8.5.3",
     "inngest-cli": {
       "adm-zip": "^0.6.1"
     },
