@@ -6,14 +6,19 @@ import { describe, expect, it } from 'vitest';
 
 const LOCKFILE_PATH = path.resolve(__dirname, '../../../package-lock.json');
 
-// Vulnerable when introducedIn <= version < patched.
-const ADVISORY_RANGES: Record<string, { introducedIn: string; patched: string }> = {
+type AdvisoryRange = { introducedIn: string; patched: string };
+
+// Vulnerable when introducedIn <= version < patched. A package patched on
+// several major lines lists one range per line.
+const ADVISORY_RANGES: Record<string, AdvisoryRange | AdvisoryRange[]> = {
   fflate: { introducedIn: '0.7.0', patched: '0.7.5' },
   'adm-zip': { introducedIn: '0.0.0', patched: '0.6.1' },
   '@opentelemetry/core': { introducedIn: '0.0.0', patched: '2.8.0' },
   '@opentelemetry/propagator-jaeger': { introducedIn: '0.0.0', patched: '2.9.0' },
   'deepmerge-ts': { introducedIn: '0.0.0', patched: '8.0.0' },
   'ts-deepmerge': { introducedIn: '0.0.0', patched: '8.0.0' },
+  next: { introducedIn: '16.0.0', patched: '16.4.1' },
+  sharp: { introducedIn: '0.0.0', patched: '0.35.5' },
 };
 
 const compareVersions = (left: string, right: string): number => {
@@ -36,7 +41,11 @@ describe('patched transitive dependencies', () => {
     packages: Record<string, { version?: string }>;
   };
 
-  for (const [name, { introducedIn, patched }] of Object.entries(ADVISORY_RANGES)) {
+  const ranges = Object.entries(ADVISORY_RANGES).flatMap(([name, range]) =>
+    (Array.isArray(range) ? range : [range]).map((entry) => ({ name, ...entry })),
+  );
+
+  for (const { name, introducedIn, patched } of ranges) {
     it(`installs no ${name} in [${introducedIn}, ${patched})`, () => {
       const vulnerable = Object.entries(lockfile.packages)
         .filter(([installPath]) => installPath.endsWith(`node_modules/${name}`))
