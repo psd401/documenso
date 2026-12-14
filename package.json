@@ -172,6 +172,13 @@
     "@anatine/zod-openapi": {
       "ts-deepmerge": "^8.0.0"
     },
-    "@lingui/core": "5.6.0"
+    "@lingui/core": "5.6.0",
+    "express": {
+      "body-parser": "^2.4.0"
+    },
+    "@react-router/serve": {
+      "compression": "^1.8.2"
+    },
+    "cross-spawn": "^7.1.1"
   }
 }
