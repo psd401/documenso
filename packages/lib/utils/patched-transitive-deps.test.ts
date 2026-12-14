@@ -24,10 +24,15 @@ const ADVISORY_RANGES: Record<string, AdvisoryRange | AdvisoryRange[]> = {
   'follow-redirects': { introducedIn: '1.16.0', patched: '1.16.2' },
   next: { introducedIn: '16.0.0', patched: '16.4.1' },
   effect: { introducedIn: '0.0.0', patched: '3.22.1' },
+  joi: { introducedIn: '18.0.0', patched: '18.3.1' },
+  systeminformation: { introducedIn: '0.0.0', patched: '5.33.16' },
+  undici: { introducedIn: '7.0.0', patched: '7.30.1' },
   'body-parser': { introducedIn: '2.0.0', patched: '2.4.0' },
   sharp: { introducedIn: '0.0.0', patched: '0.35.5' },
+  'source-map-js': { introducedIn: '1.0.0', patched: '1.2.2' },
   'proxy-addr': { introducedIn: '1.1.0', patched: '2.0.8' },
   compression: { introducedIn: '0.0.0', patched: '1.8.2' },
+  '@grpc/grpc-js': { introducedIn: '1.14.0', patched: '1.14.5' },
   axios: { introducedIn: '1.13.0', patched: '1.20.0' },
 };
 

@@ -182,6 +182,17 @@
       "compression": "^1.8.2"
     },
     "cross-spawn": "^7.1.1",
-    "follow-redirects": "^1.16.2"
+    "follow-redirects": "^1.16.2",
+    "@ai-sdk/provider-utils": {
+      "undici": "^7.30.1"
+    },
+    "@opentelemetry/instrumentation-host-metrics": {
+      "systeminformation": "^5.33.16"
+    },
+    "wait-on": {
+      "joi": "^18.3.1"
+    },
+    "@grpc/grpc-js": "^1.14.5",
+    "source-map-js": "^1.2.2"
   }
 }
