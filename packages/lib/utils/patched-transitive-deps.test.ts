@@ -17,6 +17,9 @@ const ADVISORY_RANGES: Record<string, AdvisoryRange | AdvisoryRange[]> = {
   '@opentelemetry/propagator-jaeger': { introducedIn: '0.0.0', patched: '2.9.0' },
   'deepmerge-ts': { introducedIn: '0.0.0', patched: '8.0.0' },
   'ts-deepmerge': { introducedIn: '0.0.0', patched: '8.0.0' },
+  // tar 8 changed extract() to return a promise, which breaks inngest-cli's
+  // postinstall; the 8.0.x advisories stay open until inngest-cli moves to tar 8.
+  tar: { introducedIn: '7.0.0', patched: '7.5.24' },
   'cross-spawn': { introducedIn: '7.0.0', patched: '7.1.1' },
   next: { introducedIn: '16.0.0', patched: '16.4.1' },
   'body-parser': { introducedIn: '2.0.0', patched: '2.4.0' },

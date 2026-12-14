@@ -164,7 +164,8 @@
     "kysely": "0.28.17",
     "react-router": "8.5.3",
     "inngest-cli": {
-      "adm-zip": "^0.6.1"
+      "adm-zip": "^0.6.1",
+      "tar": "^7.5.24"
     },
     "@prisma/config": {
       "deepmerge-ts": "^8.0.2"
