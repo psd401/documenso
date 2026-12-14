@@ -21,11 +21,13 @@ const ADVISORY_RANGES: Record<string, AdvisoryRange | AdvisoryRange[]> = {
   // postinstall; the 8.0.x advisories stay open until inngest-cli moves to tar 8.
   tar: { introducedIn: '7.0.0', patched: '7.5.24' },
   'cross-spawn': { introducedIn: '7.0.0', patched: '7.1.1' },
+  'follow-redirects': { introducedIn: '1.16.0', patched: '1.16.2' },
   next: { introducedIn: '16.0.0', patched: '16.4.1' },
   'body-parser': { introducedIn: '2.0.0', patched: '2.4.0' },
   sharp: { introducedIn: '0.0.0', patched: '0.35.5' },
   'proxy-addr': { introducedIn: '1.1.0', patched: '2.0.8' },
   compression: { introducedIn: '0.0.0', patched: '1.8.2' },
+  axios: { introducedIn: '1.13.0', patched: '1.20.0' },
 };
 
 const compareVersions = (left: string, right: string): number => {
