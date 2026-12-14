@@ -168,7 +168,8 @@
       "tar": "^7.5.24"
     },
     "@prisma/config": {
-      "deepmerge-ts": "^8.0.2"
+      "deepmerge-ts": "^8.0.2",
+      "effect": "^3.22.1"
     },
     "@anatine/zod-openapi": {
       "ts-deepmerge": "^8.0.0"

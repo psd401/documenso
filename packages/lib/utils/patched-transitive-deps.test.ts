@@ -23,6 +23,7 @@ const ADVISORY_RANGES: Record<string, AdvisoryRange | AdvisoryRange[]> = {
   'cross-spawn': { introducedIn: '7.0.0', patched: '7.1.1' },
   'follow-redirects': { introducedIn: '1.16.0', patched: '1.16.2' },
   next: { introducedIn: '16.0.0', patched: '16.4.1' },
+  effect: { introducedIn: '0.0.0', patched: '3.22.1' },
   'body-parser': { introducedIn: '2.0.0', patched: '2.4.0' },
   sharp: { introducedIn: '0.0.0', patched: '0.35.5' },
   'proxy-addr': { introducedIn: '1.1.0', patched: '2.0.8' },
