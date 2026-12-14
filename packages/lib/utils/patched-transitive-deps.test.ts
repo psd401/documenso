@@ -27,6 +27,8 @@ const ADVISORY_RANGES: Record<string, AdvisoryRange | AdvisoryRange[]> = {
   joi: { introducedIn: '18.0.0', patched: '18.3.1' },
   systeminformation: { introducedIn: '0.0.0', patched: '5.33.16' },
   undici: { introducedIn: '7.0.0', patched: '7.30.1' },
+  // zod 3.x has no patched release (fix needs zod 4); this guards the 4.x copies.
+  zod: { introducedIn: '4.0.0', patched: '4.6.6' },
   'body-parser': { introducedIn: '2.0.0', patched: '2.4.0' },
   sharp: { introducedIn: '0.0.0', patched: '0.35.5' },
   'source-map-js': { introducedIn: '1.0.0', patched: '1.2.2' },
