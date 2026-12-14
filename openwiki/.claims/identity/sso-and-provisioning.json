@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:aeec32c3c00f68feadb0e9c9fe121587be239d2d28f4656be2451e7877376c4f",
+  "claims": [
+    {
+      "id": "claim_1f6c49b452414e368bbfa5106c7d290a",
+      "statement": "Baseline PSD401 membership is provided by ensurePsd401BaselineMembership, which is invoked by onCreateUserHook. If the user has no OrganisationMember row for org_psd401district it creates one holding both org_group_psd401_member and org_group_default_member; if rows exist it inserts any missing baseline group on the primary row.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/psd401-membership.ts#L43-L93",
+          "version": "repo-lines-v1:sha256:01f83e8b8369cf97df483c0dcba44eb19d7daff9856865915935eb6fcdc9e6f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZmUzMzZjMmEzYjhlZTc2MzFhNDFiNDUzNTEwNDEwZDMzOWJlOTdkYzNkMzJkMTY2NWJlOGMwMGE4ODM0MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNTgzNDRjNWE2NWEzNjNmNmM5Y2Y2YmNhMjM1ZTlhYjI4MWE3NTI4ZmJlNWUxY2JjZTk2YzdlYzU4ZTY0YzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/user/create-user.ts#L56-L68",
+          "version": "repo-lines-v1:sha256:69786f0cfd0fa457e4190a800dac7c561d0592f7343db62e97cda80d5c88d47a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZGUwMmM5NTMwZDJiN2UzNWExMzdlNzRmZjI3YzU3NWVkMTcwYzAzOGU0NzgzYjg4MjA1YmMxMmVlYzNmMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b363a9028d54c4d89c9d966d166558d",
+      "statement": "The PSD401 identifiers PSD401_ORG_ID 'org_psd401district', PSD401_MEMBER_GROUP_ID 'org_group_psd401_member', and PSD401_DEFAULT_TEAM_GROUP_ID 'org_group_default_member' are hardcoded constants, and PSD401_BASELINE_GROUP_IDS contains the two group ids that directory sync never revokes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/constants/psd401.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:0e39b23772a92afdc76bca5b33c9253b89377ba41b46474debdba7944370b178:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ZmJiZDk1ZjRkNTA4YTA4MWZlNjcyNjcxYjRlMmUyZDg1MDYzNTlkMjJhOTUzYjg2ZTdjYmRhOWMwZjRmY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhN2FjZTM1ZTNjMjhkMzYwYTI3YTk5ZGE4YzRmYTk5NzMzZjc2ZDdjMTNmNjJjMzU0MTgwNWEyMzk3ZDZmZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/plan-directory-membership.ts#L115-L127",
+          "version": "repo-lines-v1:sha256:a405c37773fe921e51a29ad7e009c46ad731be1afc6c4a7096c40afbec1ee081:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZTMxZDg3NDNmMzEyMWEwOWM1ZDhiMzMzZjE1ZTk1MzY1YTE1ZmQzMzc4NGZmZWM2N2MwMGMyYmQxYjZhN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjNzQ2ZWEyODM0MTgzOTIzYjViNGIxY2EwOThmMmM0MWE1NWMyY2NkNGVkZWRiZjMyZWM1OTQ1MWUxYWE5NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNmQxMjY3OTc2OGE0NDZlZDA0YzRjOTVkNDIwYWI0OTEwMjZiMTQwZTBlNWQ0YmMyZjJlMWExYzEwZjg5MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxYWViN2IzNTdiZDUyMzY3ZGMxMjFmMjJiNzQ3ZDJlM2QzOGE1MGZiZDc1NDdkZjRiMGZhZDNjMjA5ODE1MjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b475aee238074d70a296f8e20634f6a7",
+      "statement": "The hand-installed trg_auto_add_psd401 database trigger that created org-only PSD401 member rows was dropped by migration 20260923000000_drop_psd401_auto_add_trigger; baseline membership is now enforced in application code on Google login and the nightly sweep.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/apply-directory-mappings.ts#L55-L67",
+          "version": "repo-lines-v1:sha256:a34689ab955debb2264f51dbac082f28b963a41685aa3fb650d7d3132b244e88:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0M2I3ODQ2MzEyMGYwNTg2NDEyNDMyOGY0NmU5OWQxODc2M2M1Y2IzOTZkYzE0MTQ3ZThhZGMxYzk4MDQ2NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4YzJmMGFlMGQ5M2NjZThlNmY5YzRhOGVkMmQ3ODczMzliNmI0NTRkYTU1NzQ1ZjE2MTNhZTgyMjliZjM0ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ZTQ4OWY4NzJiYzg0NWI3OWQ2Y2YxY2EyNDY3ZTQ0ZTU5NjNhOTVjZjY2ZmRmOTAzZDIyYjJlOWQ0NDkyN2IifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/migrations/20260923000000_drop_psd401_auto_add_trigger/migration.sql#L1-L9",
+          "version": "repo-lines-v1:sha256:015c72a9baae0dbb41a2e26e6d07a5d0ce7c1e7a709beb08ebd191e28db009c0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJhYTE0YzRkODI1OTM1YmQ1OTgxNDkwMDgzZWIwMzVlZjJjNTExMzMwM2ZhMTg1ZWYwOGZmOWIyMzYwZGU5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTRjMDM3MjM1OWVkN2E4OTNhZTI5ZWM4NjVkOWNmNDg0YjY2MmY1ODk2NDQ0ZGUwZjJmM2RiMmY1ZjA5YjFlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c74a4cdc59f6478ea1029a9181da2a93",
+      "statement": "A PSD401 member row holding only the org member group, without the Default team group, leaves the user without the Default team's member group. Onboarding hook errors are caught and only logged, and the only code paths that repair this are Google login (the directory-sync login chain) and the nightly sweep, which covers only users with a linked google account; Microsoft and OIDC sign-ins do not repair it.",
+      "evidence": [
+        {
+          "resource": "repo://packages/auth/server/lib/utils/handle-oauth-callback-url.ts#L237-L240",
+          "version": "repo-lines-v1:sha256:09745bd76a60ec0996206230870995f5be23dddceba8f486bf8a05fb9c7b61d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGMwNmJlZjIzNjMwNWU0MDg0ZGE1MGRkYmUwN2VjMzI4ODVjNzdiNjBmZDRhN2NjYmFiZGUwOTUxMzZjY2Q4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZmZTRmZjQ4Yzc0ZmY1ZTAxOWNjNTgzODdmOThiNzFlOTA3MjllZDUwYTk0OTlkYThmZDQ2YjVlYWY3ZjVjMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDg0ZmMwMDE5MWE2MTliYzg5MTU2MjViZTA0ZGIyOTg2ZDYzMTYwOTliYjBiNWI2YjAyYTY5ZGYwMGY1MzNjOCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/directory-sync-sweep.handler.ts#L73-L80",
+          "version": "repo-lines-v1:sha256:6ffc521bb4145dfee8e43f0e2eba65ff9e374493015475c0e4ef64ad8f81ba70:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmJlMTEzZWI2ODllNDlmNWMwMjFjZDhkMTc1ZThlNzE0NWM5ZjA3ODdiNGEyZjkxZjhhNDhjZjJlZmE2MWExMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGZlMDdmZmY5OGQ4MGM0NGZiNmI2Y2I4NDYwYmNiNmY1NWQzMDU3OGZjMGFhNjk0Y2UyZDcwZWI4MzVkMzhjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTYyOGY0ZjY2NWU2ZjhlZjc3YjU2MzFlNTU1Yzg4OTVmMDVhOTA2MjhlYTNlNGU2MzI5ZDU5YzMzZmM3YjQ5ZSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/apply-directory-mappings.ts#L63-L63",
+          "version": "repo-lines-v1:sha256:c6c9f9638b3d0bba50b307290d99e265e16dd9eff1ffdc4959f872513a63f90a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZjOWY5NjM4YjNkMGJiYTUwYjMwNzI5MGQ5OWUyNjVlMTZkZDllZmYxZmZkYzQ5NTlmODcyNTEzYTYzZjkwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZjOWY5NjM4YjNkMGJiYTUwYjMwNzI5MGQ5OWUyNjVlMTZkZDllZmYxZmZkYzQ5NTlmODcyNTEzYTYzZjkwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTVhYWNhMGYyMDY4NGJhZDc2ZDQxYjM0MGZjZGUzYWM5ZjdkMjdmZTUyMzQ4M2E4YTc3YjJkMWExMDBmMTdiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA1OThiMmQ4OTE4YjE5MjYwMzlmOGViZGI0M2YxODJmMjFjZDY1ODA4MjFhNGY4N2NkMTAyYjZjMDRkYTUzNiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/user/create-user.ts#L38-L40",
+          "version": "repo-lines-v1:sha256:152e944dec3132fb1a76608442b2bb4da7bf7b1056ac7e566583f789002d6ebd:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA0NWY0NGJlNTI1NjkwZmNjNDhjYTcwM2ZmZDI1NGQwOTQ4NmVlNzQyZWI4YjNjZjBiZTFlNzk1NjQ4ZmI4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDljZDMzYTQ5Y2NjYWNhZDI3ZWYxYjQxYzIyZDYyYzIyOWJjYjc0YzQ3YzI3NzQ5MmRiODM0NWNkZGRiOGEyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmZjZDU1MDhhYWUzNjE4YWIyYzA1NmVjNGRiZGQzMjRiZmU4MjZlNmU5ZTQ0ZjgxNGYzNjNmZmM2NDc3YmRkZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_750df51b48954cfda885e2968cea9977",
+      "statement": "Allowed signup domains come from NEXT_PRIVATE_ALLOWED_SIGNUP_DOMAINS (comma-separated, trimmed, lowercased); an empty value allows all domains. The OAuth callback enforces this only for new users, after checking signup flags and before creating the user.",
+      "evidence": [
+        {
+          "resource": "repo://packages/auth/server/lib/utils/handle-oauth-callback-url.ts#L191-L198",
+          "version": "repo-lines-v1:sha256:7e6bdea256a05ca64ff1a3f359a4745aa5d0aeb40cde1c33a36814888530aa8e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUzNjAzMThhMzc2MDNjNmYzNjZiNjNkYmNhMDNmYzE2ZDU3NmZkOGFmNWU0NTI3YjhjMzJkOWE5OWJhYWEyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRlNTNmNGY0NDc0YjMzYTVlODQyNWE3NjYzYTU2YmZhZjRmY2Y2MDJhOWU0MTk0MTVjMTEwZGE1OGM5Zjc3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzIwYzg0NGVkZmU4Y2U3MGZiZWNhZmY0Y2E4OTU1ZDM0N2I4NTM4OTM4OThiNTU0NmRkOGQ3MTI5OTdiYWU0NiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/constants/auth.ts#L81-L123",
+          "version": "repo-lines-v1:sha256:f8c195d5932892166870aa08cb6eb255ce0ad804f257d581a7ca9a3b90f9e32d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMzc5ZmM2MjNkNWQ4NTZlY2M1OGUzODQ1YzA5ZjcyMTIxNTkxM2E5NzIzNzQ0NzNiMDYzYzA1MzM5NjZhMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1ZGExOGIxZTA0NzQ0NDdmZWY0ODZkNzI2NmE3NTY2OTc2ZDA5NTczYzRiMjQ3OTZmNGQyMGEzNDE0ZDg1MjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_423c5690d3c64ab389603abbe870561f",
+      "statement": "The Google OAuth callback resolves an existing account by provider and sub, otherwise links an existing same-email user by creating an account row, and otherwise creates a new user and account transaction followed by onCreateUserHook before login.",
+      "evidence": [
+        {
+          "resource": "repo://packages/auth/server/lib/utils/handle-oauth-callback-url.ts#L212-L242",
+          "version": "repo-lines-v1:sha256:bb0b00d0712575bb5e61ee34c0fea209fd73cf259fb8828c7706d984255fdc47:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNDc3NTc0Mjg5NjVmY2NlOTI0YWY5MzlmNzZjMWZiMmM3NDczOWZmMGRiOTU2NTc5ZDM1MGJjZWUxMTVjZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MzFjNzk5NmY3YTJmZjhmNjc0YzJjOGUyY2ZlZjJhNWE4ODlmYjdhMzcyOTk1NDRhYzlmYWQ3NzlmNWM1MTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MjU2YjQzZWZjYjc4YjU4MDEwZThkYTIxMTI2YTMyYTU0MGZkOGY4MDg5NjQwMGZhZjI1YTA3NjE4YjViMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMzM1ZWFhMzE2Mjc5MTY1ZDcyNGI2NzBhZTgwYTVlNjFiMTBkMjI0YWMyY2M0ZTEyZWUyNzdjNmE5MzZkMWIifQ"
+        },
+        {
+          "resource": "repo://packages/auth/server/lib/utils/handle-oauth-callback-url.ts#L59-L180",
+          "version": "repo-lines-v1:sha256:b34e3b01a9114561e2f5417c5a9c359a236af62b4662fe0462a81e147116bdb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5MTMwNjE0OTJkZjIxNmRjZjdiODQ2NWMxYjA2NmUwNWZhZjIyYzY3ODU3MDY2YWM4ZWQ5NGJiY2Q3OWE3YWEzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkNjg3ZTExNjhiNThkOTRiMjJmMDliY2I3Mzg5ZjQ3MDc1NTJjNTY4M2I5OWU1NTYwMzQ4ZjA1YWZkMWI0YzZjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4NDJhYzEyOGI5MTljMTBlZmM2ODlhMDQ3MWMzNjkzNmIwNzhmYmRkOTZjYjJjYjU0YTZmYTk0N2NhZTRiMzNlIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_c568aaafa0d1489289670b7f808f3304",
+      "statement": "For the google provider, every successful OAuth login path starts syncGoogleDirectory and then applyDirectoryMappings with source 'login' as a detached promise that is not awaited, so login-time directory sync and grants complete after the redirect and failures are only logged.",
+      "evidence": [
+        {
+          "resource": "repo://packages/auth/server/lib/utils/handle-oauth-callback-url.ts#L244-L258",
+          "version": "repo-lines-v1:sha256:4292ea17b581c7ccf5a0f8789651cba819dd43b9252fc2877fde8c03eded2798:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMzU0ODE5YjM5ZjIzOGNhMTMzMTljNzhiZmM5NmIyZWY4MmFmNGY4NTk3ZjJkOGRhMTUyMGMyZGIyYWFjNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4NGZjMDAxOTFhNjE5YmM4OTE1NjI1YmUwNGRiMjk4NmQ2MzE2MDk5YmIwYjViNmIwMmE2OWRmMDBmNTMzYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzMDI5YjEwYjY2MDEzNDRjNjA2Y2I2ZTI0Y2Q4Zjc5NjMyZmU3MzAyMzFlZmE3MmI4OWY2ODA2YWNmMzUyMTYifQ"
+        },
+        {
+          "resource": "repo://packages/auth/server/lib/utils/handle-oauth-callback-url.ts#L83-L101",
+          "version": "repo-lines-v1:sha256:78f7cd6a3f9f9032f4eb17a732d637aa4b36e2893d0af7f93fb25bb980ea1766:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzYzI5YjRjYzgyMWJlYjY1MjEyNjk4MDRjYzYxNjY1MTY3MWY2ZmRhNjI2NTA2OWQ2NTBjZWQzNTFmMTUzMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2OTQ4YjRiOTJhYTQyNDI3OGYwNGRjOTVhMjQ1ODE3NmU4ZTFlNTk2ZDE5OWZjOTMzMjNhN2RmYmIxZTg0OGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjNWI4ZmU4ODY0ZjUwNGIyMDFkNDcyYzA1NzhjYzUyZGYyYmJkMGE1N2EyZDQ4Y2JlNGM0MzEwMDg5OWY5OGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4ZWYwNzdjZDQ5MTc3ZGVkNGQ0M2Q4NmQ0NzRhZWE5YmM0MDIxNWFhMjU2ZWRjMTdjYTYxNTViMmNhYmE4M2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e62114bd6d06406abff51d7e44a9279a",
+      "statement": "GOOGLE_DIRECTORY_SYNC_ENABLED must equal 'true' for directory fetching and mapping application. When it is not 'true', syncGoogleDirectory returns 'disabled' without calling Google, and applyDirectoryMappings still ensures PSD401 baseline membership but returns no grants or revocations.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/apply-directory-mappings.ts#L61-L67",
+          "version": "repo-lines-v1:sha256:5bc21240a3747329bd7da9f4b360d5457bb29cf0732bb485e40b7e05801869bb:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmE2NWQxNDEzNmNlZjBmYWY3NjJhMTE0ZmYxNjY4YjFhZTY4YmZjYWRhMGQ4Y2MwNGZiOGMwNTVmYTE4MGQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNiOGM3ZjAyMDBiMDg5OGM2YzJiNDVhYTZhZTc4NzQ3MzZkYzQzMTc1MjRkMTg4N2NhNDQ5OGIyN2EwODhlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzVlNDg5Zjg3MmJjODQ1Yjc5ZDZjZjFjYTI0NjdlNDRlNTk2M2E5NWNmNjZmZGY5MDNkMjJiMmU5ZDQ0OTI3YiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/user/sync-google-directory.ts#L12-L16",
+          "version": "repo-lines-v1:sha256:46868200d2bf073fdd652fb9aaae09dc362145431531f81d87e79a041867b856:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI0ZDE3OTJjZDUxNTlhMmM3MWMxNWJmNzBjNTRlNzRhNTBhNWViMjU0NmFjZDhiMTJmM2IyYmJmNjEyNWM1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTA3NTc2OTI4MmNjNmUyNmM2NTZmMGJmM2NkZmVmM2QxNDk5ZDFlMjI5ZWFhZGNkYmYwZDMyYTg1MjM5Njk1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzAxZjE5YjU3NjRmZjJlMmU2NWY4OWU1OWExOTY2MWMxNGE4NjBmYjUyMGRlMGVhMGZlNmQ1NzdkNTAxZjdlNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_daefc3c853d34eca8e869a68f7f1abea",
+      "statement": "syncGoogleDirectory throttles successful refreshes to once per hour using directoryLastSyncedAt, writes department, title, orgUnitPath, and googleGroups only from successful Directory API fetches, and returns failed without writing when both fetches return null.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/google/directory-client.ts#L47-L103",
+          "version": "repo-lines-v1:sha256:5e447acf1529cf14a49522bd5045205243d0a3998ddabf8da8be69fae33c3f02:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMGI0N2ZkZTMwMWZmMmZiOTNlMWY4NDIzZGIwMThkODQyZDQ5MWIyYWJmNjRkMmMzODc1YjRkNjlkY2ZiYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/user/sync-google-directory.ts#L18-L56",
+          "version": "repo-lines-v1:sha256:6d11e316dbbc0ca924a62bfd5b97c8887659fd63bade56b8a1ae7cc175435d84:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZWEyZGI3MmRmNWI2NGRlYWRhMGM4NjhlYzcwNjY0MzU3OGYxMDk0MjlmZWQ2NzI2NDkzOTc0OGM1ZWExZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZTY3MzFiNGViMmJlZWMzYjU1MjE0YTBhZTdhZWFlNTkxMTVkZWY1ZTQ4MzgxNDQxZjVkZmVhNzc1YzczMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzYjVkNjIyYzFkMmMyNDgyMzAwMWMxMDI3MjAxZGVjZTU4OTQ0ODY3N2FkNTMwZDJlYWUxYmJjYzUyMmRkMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwOGM5Zjg2YjU0ZDIyZGY1OGY4ZWFhMDEyMzY2YjhkZTlmNDg0MjdiOWYxMDExYzNiNjVlYjA0MzA0ZDE1ODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4732ac15fde54b06b1b8dc246b9a7a36",
+      "statement": "The directory-sync-sweep job id is internal.directory-sync-sweep with cron '0 9 * * *' (09:00 UTC). Its handler processes non-disabled users with a linked google account ordered by id, in concurrent chunks of five, and a failure for one user is counted and does not stop the run.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/directory-sync-sweep.handler.ts#L26-L27",
+          "version": "repo-lines-v1:sha256:6adf75e339dc3a8d1359ff1a8f8a3ed295d3514426043aafb48c2d92fdc44876:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ5NzU1ZDYzZjUxMzQ0Mzk2MmNhYzlkMmY3NTk1ZGMxMTBjZjEyY2Y4NGRhNDRhMzQ0YmNiMWZlYmZjYzVmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTFkNWQ4ZjFiZGUwMDliZWIxZTI2ZTFlODFiNDcxOWM1ZmFlOTQ3YzQ1YzA2YzBmMjcwNjNjNWZjOWYyOTZlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODJjZjM0ZmMxMjk4MjQzYjIxZGJiZjI2ZWQxYWE2ZTQxOTZmNjkwZGRhZWZmZThkZTBhYTZlYjM5OTU1MmE0YyJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/directory-sync-sweep.handler.ts#L73-L138",
+          "version": "repo-lines-v1:sha256:220caf0c9921506bb7e8f54003d4c03ce4edaf52f604c326e2feaa3e52b865ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZTExM2ViNjg5ZTQ5ZjVjMDIxY2Q4ZDE3NWU4ZTcxNDVjOWYwNzg3YjRhMmY5MWY4YTQ4Y2YyZWZhNjFhMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmZTA3ZmZmOThkODBjNDRmYjZiNmNiODQ2MGJjYjZmNTVkMzA1NzhmYzBhYTY5NGNlMmQ3MGViODM1ZDM4YzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxOWYzNzJiZDZhZTg3ZjJiOGRiZjcwNGRiZjFjNGZmMGMyNzMxZWU2Njk0MWRiNzgxMDFkY2FhZGY4ZmQ0NzgifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/directory-sync-sweep.ts#L7-L21",
+          "version": "repo-lines-v1:sha256:9a2de3802c280d147be18ba2b5a21dc723e215446224bd7539a6b244c6af25b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkN2ZiMTA4MTllM2M5ZmRhMzczMzI0NTMzNWY5ZjhkYjJlMTlhNDM2ZjczOWZiZTE4NTY0NTdjNThkYzdmNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZDgyNjY1YzJhMjdlNDg1NWEzZWU3NjdmMTI3NDBkMDdjNzgyOWZiNTQyZmM1MTFlZGI0NDc3N2ZmMWU1NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlNWU1OWQ3OWNiMGFjMGE5NTBjMzgxMjU3MTE4MTc3ZjRkZTk1MWI4M2FkMTVkMmQzMTg5ZTE1MjE5MzY3N2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5186d8e32f2548e09ff4131b01d751ec",
+      "statement": "Only the nightly sweep applies revocations: applyDirectoryMappings with source 'login' returns after grants and never plans revocations, while the sweep defers revocations and applies them after the whole population has been planned and the circuit breaker evaluated.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/directory-sync-sweep.handler.ts#L142-L214",
+          "version": "repo-lines-v1:sha256:b611093e6e723028901813c2c2297b31cd4965c95f97d05bc3d1e0a974b9ae80:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNmZkOTYxNWZjY2MzODRmMDYxMTczMDA5MGFiNWI3NmE4YzlhZDg3MWZkNzE5MGNiNWJlZWEyM2YwZTJmMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxOWYzNzJiZDZhZTg3ZjJiOGRiZjcwNGRiZjFjNGZmMGMyNzMxZWU2Njk0MWRiNzgxMDFkY2FhZGY4ZmQ0NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3N2M0ZjY1ZTNlMzRjNjU1ZjMyMWU5YWQzZDAxYWJjY2EyZDc0YzI0NzA0ZDA0OTIzM2E0ZjQ2NTNiOTMyOGIifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/apply-directory-mappings.ts#L158-L176",
+          "version": "repo-lines-v1:sha256:e248ea9903f63699f12f260be52453a94d577d9453f9b28a9482114a3e52c99d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMjIyNDIyNWM2NzYyNzc2NjkxMDNkMzRhODJmNGZhMDVhZWQ5NDA1OWNjN2JiNTE4MjVlMDlhNmYzNmQwNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhYzZhNmEwNDc5ZWRlNjFhZGMzMmQ0OGJlYTU0MDczOThhNTEyOWVlYzRlNmY3M2YzYzY4NGQyNjdjMDhlODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_468ef3f7029d41f398e1119873468e23",
+      "statement": "Mapping grants add a mapped OrganisationGroup membership on the user's primary PSD401 member row only when the user holds that group on none of their PSD401 member rows, and each inserted membership writes a MEMBERSHIP_GRANTED DirectorySyncAuditLog row.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/apply-directory-mappings.ts#L119-L156",
+          "version": "repo-lines-v1:sha256:9ad72416b4fd726766f9860f76330977edf9bf3f5e2b6b82706f428afce20339:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNWViMzhhMjBkN2E1YWYwNTA0YTNhYTAwYWEzNmQ5MTc4MzAwMmFhMjYxNzA0ZDRkMjkwZWUzNWJjNjNhYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMDMyMzBmOWRhZjZiZWFhMjg5NWQ4Zjk5YTkzZjdkODYzNDE3YTBhNTgzZWE3ZmQ4NDM2YWQxZjQyY2FmYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViMTU5MjdlMzBiMWQ1MDQwNDI4MDdjMWQ4MTljNzY3ODM0ZTE0YzRjMDI5MGRhYTVjYTJiOWM5Yzk3ZGE2NmEifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/plan-directory-membership.ts#L109-L113",
+          "version": "repo-lines-v1:sha256:70c6de156e2f52d9eb833b9e6aa46318c650efae8214f1a740a0df57c6282cad:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdlYWRjNjYzM2VjMjNjMWQ5NzdmOGQ3YjQ5MDhmZGI3MTQ1ZjhmYzEwMTBmYWVmNjc5OGYxMTE4NDFlNTc4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRkZTgyYWMwMDg3M2ExODI1ZDFmM2ViMDYzMWQ3ZjAyOGViNjE3ZTg2YzkyNjhlOThhMjZlOTE4MWRmNTI4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGJjZjExMTc1Nzc3ZGQyMmFkMjEyMDBiNWJhNDU2OGJkODcyNjhkZTk3MmYwMmIwM2ExNzMyMjg2NzNhOTBlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzg0OTAxMWNiOGMwNzRhZTVhODNmZmQwMTVjYWNkMzg5NTI0MDZhN2QxMDA4YWUzMDBjYmFhZTI5MzM2ZjA2NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ca43e222448409d98f2a3a41e13d1c3",
+      "statement": "Planned revocations cover memberships in managed groups (groups targeted by an active, non-admin mapping) that no active mapping matches, excluding baseline groups. A group is never revoked while any of its active mappings depends on unfetched directory data (googleGroups not an array for GROUP mappings, or orgUnitPath null for other mappings). Revocations are planned only when sync status is synced or throttled and the revoke mode is not off.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/apply-directory-mappings.ts#L164-L167",
+          "version": "repo-lines-v1:sha256:498e12da0abdf3f047b8edb1556330c9dc33f770178f3708486df4da5ae58404:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM0MGZkMjFhNWFmOTY3MDVhM2Q1NjQxYjkzMWM0MDk2YWUxYzcwY2VjZWJhNGEwYWEwYjhjODgzODZjZDVmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEzN2RmY2IzMzZjNTM4ZWQzYjkzMDNkYTM4ZDc0MzRlNTA2OTEzOGI5MDJiODAxMDljMDE0N2JjNmMxY2Y5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmY4OWQwMWM2MmZiM2VhZmI0YTZiMWQ5NmM2ZDFlZjRiMTdhYmU0NjI2OGJkOTI2OTNlMGRlZDJkZjcyY2VhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA2NTljYzYyNmI1NWVjNmJhZGFlMDNlZTkzOWU5NjU0MmZkYThiODFhOTIzZTVmZjJjZTk3NTkzYjU1ZmQwMiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/plan-directory-membership.ts#L61-L127",
+          "version": "repo-lines-v1:sha256:112672d98ef9647c9d3bad87c6a60918ff9bbe2cae6149a36976d0d80fd6333d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjNzQ2ZWEyODM0MTgzOTIzYjViNGIxY2EwOThmMmM0MWE1NWMyY2NkNGVkZWRiZjMyZWM1OTQ1MWUxYWE5NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyMDdmOGFiNzJjYzU3M2QxZTBkNzIzMTY3MDc0NDBjOGZlMmNmNDc2MmI2OGFiZTVhZmRmYWZkZTRhNzdlNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxYWViN2IzNTdiZDUyMzY3ZGMxMjFmMjJiNzQ3ZDJlM2QzOGE1MGZiZDc1NDdkZjRiMGZhZDNjMjA5ODE1MjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a082886d675e43cd8ceedee9c1e8c367",
+      "statement": "Directory mapping matching is case-insensitive for GROUP against Google group emails, exact for DEPARTMENT, and a normalised org-unit path prefix match for ORG_UNIT where a rule of '/' matches any user with a non-null orgUnitPath.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/mapping-matching.ts#L5-L53",
+          "version": "repo-lines-v1:sha256:1ab47d519f8fd22c4134581f5f03e20e3f6c074e418d7ae77c515338131c31f2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NGI4YWU0ZWUzZDA4MDliYzFmNzYzYjE4NzBmMmM4YmZkNDdlOTNjZmI5ODYwN2I1YjViZDQ2NjhjMjc4NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5NTE5MzdiZDI1NjNiYzY2NTcyNWI1MjM1MGE1MjdiMzIxMGRmZTBlMmI2ZmUzNTVkYmQ1NjJmOTczMjEzOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe80939950d543b4971760b53c35be3d",
+      "statement": "DIRECTORY_SYNC_REVOKE_MODE 'enforce' deletes planned OrganisationGroupMember rows and writes MEMBERSHIP_REVOKED per deleted row, 'log' deletes nothing and writes MEMBERSHIP_REVOKE_DRY_RUN rows, and 'off' plans no revocations. Any other value, including unset, resolves to 'log', which is the default.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/apply-directory-mappings.ts#L183-L239",
+          "version": "repo-lines-v1:sha256:e28b7097cdcddd7cdd8207f80732af6629ad17173e32e75c64a46c57f65bbeaa:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0NDZhMjNiNzQ0ZWViNDc5ZGZhNjNjNzQ0M2QzN2ZkNTE2OTJkMzAxZmFlYjUzOTc5YWRiZTk2ZjhlZjM5NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/apply-directory-mappings.ts#L23-L29",
+          "version": "repo-lines-v1:sha256:e794507f60bbaeded1d4b4c75706680a6cc42015f41d81d9a8c87cbfec3c6210:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTRlNjhlOWY4MjdmN2Y3Y2RiOWRhNzA2YWU5MTZmZTI5MDVhN2UwN2JhY2U4Y2RlMTNjNzY0NzE1YTk1ZTA1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFiMzZmMGYxMjRmMzQ4YWIwM2NkNDVlZmUyMmFkMmQ0MWU0YWRkZjA1ZGE1YjhhMTQzZWE0OGNmZDFhYjNhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2ZlY2E5ZDZkMjc3MTAxMDUwMmJjODVkODdkM2E2YmMxY2I0MjUwYTllMGY4MWUwNDhkMGQxNTQxY2Q3NWRhOSJ9"
+        },
+        {
+          "resource": "repo://packages/tsconfig/process-env.d.ts#L143-L149",
+          "version": "repo-lines-v1:sha256:310cbde8772db050c073c53ba8df85582b325bf0bac2b28105bda3f1d3411728:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYmJjNjU0NjlkYjFjYTI4NDJlZmQ5N2RmN2VlMmNlNmNjMTU3MTQ4MmQwMWExOGI3OTBhMTBjN2M1MTBmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzMyZGUxYzNmZmQ0MzYwYTFhYTM0NzlmOGMyZGQ4MzU0OTJmYzA3ZjlkNTEwNWZjM2YyNDcwNDlkMDNjNTFlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDliNGJiNjZiMzZmNTgxZjc3MjFmNzc0OTI1MzYwZWNlMGEyZjBhNzkxZjhkN2MyMjIwOWNkMzJmMTEyYzYzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGY3MzlhMDZjMWNiYjEyNDRlMzM2M2QzOGJjZjlmYTUwY2U4NGZlZDM5OWMyMTkzYTNjN2YwOGQ1OTkxOGIyYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9e5dce5271d4a83871f3e86cf2dcc3a",
+      "statement": "The sweep's revocation circuit breaker skips all revocations for the run and writes a REVOKE_CIRCUIT_BREAKER audit row when planned revocations exceed both 10 and 5% of managed memberships org-wide, or when any single group exceeds the same thresholds against its own membership count.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/directory-sync-sweep.handler.ts#L142-L195",
+          "version": "repo-lines-v1:sha256:8acc40eb3862b8fdac5b3268dddae6e267ca052f6a9fcd5776c0977100370d64:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNmZkOTYxNWZjY2MzODRmMDYxMTczMDA5MGFiNWI3NmE4YzlhZDg3MWZkNzE5MGNiNWJlZWEyM2YwZTJmMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxOWYzNzJiZDZhZTg3ZjJiOGRiZjcwNGRiZjFjNGZmMGMyNzMxZWU2Njk0MWRiNzgxMDFkY2FhZGY4ZmQ0NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzMzlkZTgyN2U3MWUwZWRlZDE2N2FkNjI4YTY0ZWRkYmEzZGQ3NTgwZWIxNWFiY2M2MzYyM2MzYTBhNzczNjcifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/plan-directory-membership.ts#L132-L151",
+          "version": "repo-lines-v1:sha256:0927474d611e2e633bc03c17cc7a0c78ea6e428086b8eb508410f353dd0ee032:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjYTJmM2ZiYTBhZTAzZjYxYTY3ZGZhMzlhNzk2NDllMDU1ZmUyYjRhYzA0NWU2NzQwYTdhNjQ1YTM3MjM3MWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ZmNkOGRiNGFiODRkMzdlYjIwMWNiY2QzNDNlMjk0NjQ1N2I4ODRkODc4NDJlMjcxNjFiMTAyZDlmMjkxOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3be4962b23bc4b6f98482bd81e8f34aa",
+      "statement": "Directory data cannot confer ADMIN: mapping create and update reject admin-granting target groups, the planner ignores such mappings, organisation group update and team group create/update reject granting ADMIN to a group targeted by an active mapping, and the sweep logs active mappings it ignores for this reason.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/directory-sync-sweep.handler.ts#L45-L66",
+          "version": "repo-lines-v1:sha256:e77f8c418e901ef8f13b8cddc8cb171f59be3ccee438fa8739e6f0072dde74ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNjI0M2FkZGFiOTA1NjhlNTU2ZDU3YzA3MDk5OTQwNmEyMjJlNzJmNzVmYzhlOTQ5NjRhMjYyMGY0YThlOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxYmUyODQ4OGZiZTY3YjgwOGVjYWM0NGFmMmY4ZWQwYmQwNDE3MjgzMDI5MGUwNDc5NDFjZDhkYjE2MDUwNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzYmRkZTI4MTdkMWM0NmFhNWVlOWYwMzMzMjI3NWFhMzlkYzFmOGQ5MWFkZmYxNDk3ODY4NDYyNzkxM2ViYTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/assert-mapping-target-allowed.ts#L8-L48",
+          "version": "repo-lines-v1:sha256:fcaf5fe011590c43a1a44644fb267d3dfed1f534fdf8a1df40b9c35b36c85efd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiY2Q2NzIwM2Y1YTcxMWUzOTU5ZTc5ZGQ0NWU0ZDFkMWViMzUwNTU2ZDg0Yjc5ODEwMmZkN2Y1MTQxZWI4MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4YTFkMmJiYThlM2ZhMmFjZDgzZTczMWVlMDJjZDRlZTRmODkzOTM1ODM3ZGQyN2NkNDVhMDg5MWM1MjExMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/create-directory-mapping.ts#L18-L23",
+          "version": "repo-lines-v1:sha256:960720c7dd2ba5efb7b85aa6a178653982953b4cfb13a44d406b12d8cf5301c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRiOWE5ZTNmMTY5YThlOWNiMjAyODM3Y2JkMzdhNGZjY2Q4NDE3MjA1ZTNmM2IyODQwOWY1YTc4Y2NmZjM1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdmY2M3MjNlOTY2MjliYmRkNThiOGE3ZjVhNDE5MjllMmZkYmQzMzkzODI5YmU2MjA3NDQxYTE4MjEyNDBhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGYwMzE5ZWUyOGM0NTYyYzc2YTg5NjI1ZGY3NDhkZTdkMGU3NjM4OTRiZDRjOGJmZjZhZGNmM2MzMmIzMzc5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmNmYTY0NGU0ZTg1ODcyMjQ5ZGI5NDExZWU1NGRhNDU1ODhkMDAwNDhlNTg3NTQwNzlkNjMyYWQ0MTljNTRiYSJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/team-router/update-team-group.ts#L79-L79",
+          "version": "repo-lines-v1:sha256:feffb787fdc9569c0d91042a21bae16a9730216086a3fa713801e37eb1205f88:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVmZmI3ODdmZGM5NTY5YzBkOTEwNDJhMjFiYWUxNmE5NzMwMjE2MDg2YTNmYTcxMzgwMWUzN2ViMTIwNWY4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVmZmI3ODdmZGM5NTY5YzBkOTEwNDJhMjFiYWUxNmE5NzMwMjE2MDg2YTNmYTcxMzgwMWUzN2ViMTIwNWY4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhhYWVlYWE5ZjU5OGQ2YjFlZDExOTFlNWNmZjVjZWJhNmY5N2NkZDNmNjUzZTdhZjIyZGRjNDkwZWU4N2VlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjFkMDdiMGU2MmY3YmIzNDQ1OGQ2YmI2ZGM3NWE2NjFmMThmYTJhMjc4YWE2MzYzYmE1MDFlNTRiMDA4MTJkNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_de7bdea8550041e48722766b03e0ac8e",
+      "statement": "A DirectoryGroupMapping grants membership in an OrganisationGroup via a foreign key on organisationGroupId, not a direct team link; team access requires the group to be separately linked to a team through a TeamGroup row.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/directory-sync/apply-directory-mappings.ts#L85-L99",
+          "version": "repo-lines-v1:sha256:08116b6d5a4fe18a9f010536a2c858de00aebc5c93fb04f6f979a290caf50704:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMjQwOWE3M2RiZDZkNzY2YzYzOTM2Mjg1OTJmNTRlNDQ3ZmFiODZiN2Q2MDg0YWVjOGQzZTc4MGQ0MGQ0ZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOTgzNTQ5OWU1YmE5MWY4NzI2N2M5NTJiNzhlYWVkZDZjNDY2Zjk1YjY4ODFiMDdiNDZjY2FlYzBjZGYxNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlMjZiYjZlMmRjYmI4NWRmOGRhYWNiYjRmYWY4MjJkNDdmMzI1MDk0NDNiZGQ0YWMzOTk4ZDUyMTRkOThhM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjOWRhMTNkNzk4ZmZlZDg4OTU2MDc2OTVhMmY0Zjk4MmEwNGQ1MGRlZWY3NGQ4MjdlZTczZTMwZjBlODFlNDQifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/migrations/20260812000000_add_directory_group_mapping/migration.sql#L5-L40",
+          "version": "repo-lines-v1:sha256:791ef33d7d7b27c4ed513e6441ee543485b67ab6bec7359d4ac9d622962cd1cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MjU0MzJhNjI0MGFiN2RlOTYzMmI0NjA3YjliYmJhZTUwODc2MDY3MmNmYWU0YWRhNzJiNzU0YzcxNDRkZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZGE0ZTc3MTZjMjRkNWVjNjQ4OWQ1ZmRhYWE2MzgzNzlmMWYxMzhmNDdjMDJiZGNhZjFhYjhhOWFlODIxYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4OTQ4NTA2NzZlNzY0ZDgzZmI2Nzk5ZDQ0NTk5YWU3Y2QzN2RmZmMyM2NlY2NkYjlmYTRiYjAwOWMzOTJiNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-14T08:15:33.500Z"
+  }
+}

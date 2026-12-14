@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b6939d23d6b8f92c5d667216f71d49319acae30a477530f61887b5c650c31c51",
+  "claims": [
+    {
+      "id": "claim_6fbdab23271c4d5ba2ff243398d47f50",
+      "statement": "createTrpcContext reads the x-team-id request header and coerces it to a number; a missing or non-numeric value yields an undefined teamId instead of an error.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/context.ts#L33-L45",
+          "version": "repo-lines-v1:sha256:d134b959ee0e19e550ca2a9d667521d51d6e4239334c80583a0467eb490c0df2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzMTYxZTRhYTlmZjQ3YzhkMGYxY2IwODRkMzM2NGZkNTE5NjE5ZDU2ZmQ5ZTc5OGVjMzcwODkzMDJjNmFjMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZTczMjhmYTUwOTlmNGEzYTkwNDUzY2NlZmI0YTFmNzBkYjZkMDEzMGJkNGQ5OTkzMjI3OWUyZDY4ZDA0ZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyYzRhMDRkNDBiZGI4MTczNTgyM2M3M2JiZGE0MjExZmNlYWU4OTNkYzZhZmVmNTkyMDUzZjc1ZjRjZWU2MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1NTU0ZTY3ZDI3YTA2Y2NjMDU5OTBiYjQ2ZWFmNTk0NGExNjczYTE0YTY5ZTliZDJjZjQ5YWZmYzY5OGNhZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e282821bd15472382d05c540a4dee0f",
+      "statement": "For session-authenticated tRPC calls, authenticatedMiddleware sets ctx.teamId to the x-team-id value or -1 when absent; for API-token calls it replaces teamId with the token's own teamId and ignores the header.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L115-L138",
+          "version": "repo-lines-v1:sha256:7cd4d0898fc98adf4be0625003ca879385a0c51053958341def86c6af9c3e6bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNGI1ZjRkZTEyZGE2NGY2ZGE3NDk4ODAxYjQ4NjVlODQ3YjMwZTkwMmE2MDMyODdmYmI1MWRjMjAxOGYzNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4ZTU2Y2ExOGJjMzg1ZDZhZjhhOTA0OWU4YWY3MGZiNmU0MzRlMWRhYWY4YWVmZGQ4NDRhMTA1NGRhMDZlZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1MDE3NzFjZWNmMTAzNTVjMzg2N2I2ZjA3NmI3NzQxMDczYTQ5YTc5MTc1YTNkM2VmMTBjZjA1NjhlMGJkYjkifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L168-L185",
+          "version": "repo-lines-v1:sha256:61bb6ec07c1f931f44b1c3a4d3825b8e9f7e8c8011d22abe365e9e87fca4def0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTQwNjI2ZTVhNmY1Y2RlODVkODAyOTdjODMzMzZkZmExNTg3N2Q5OTg0YmYyMTE2OGE1Zjk0ZDhiNTJjZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlNDE2MWY2ZDJmOWJiOTgwMGU0M2MxYjA0MmZmMjQ3MWVlMjg4NzE5N2I5YmUzZDU1ZDY5MDAxNzVlYmI2NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2MTJiNmVjN2UxODhiNWIwNzFlNjUxNTEyNGU4MjVkOGNhYmI2MDEwYjY2NGY3OTQxMzAyZTc4ZjQzN2NjNzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_972d5b79a78b4b7ab73927f5834f85e6",
+      "statement": "The x-team-id header never grants team access by itself: team-scoped lookups use buildTeamWhereQuery and getTeam, which require a TeamGroup reachable through one of the caller's organisation group memberships, and the e2e suite verifies that a spoofed team id returns 404.",
+      "evidence": [
+        {
+          "resource": "repo://packages/app-tests/e2e/api/v2/find-envelopes.spec.ts#L797-L820",
+          "version": "repo-lines-v1:sha256:9c5d01754bb206346419b5794bee116ce5364153e1e08985579ae5ae6bb4b559:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhOTk3MGYzYjFlMTQ0ZjE5MWRlNWZmOTcwMmVlYjk5NmQ5NTFjNjBkYjU4ZGU5ZDI1MTQ4MzJjYjI1NTFhMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3M2IwZGJlMjE4Yzc4NWI4YWY4MDNhOGJlZDBlZWVmNTc3NmUxNTNkM2FjOTFlMzFiYzlhOTJmNTJlYTIxMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMGUzYTg1MWY5N2Y2MmNjNTMxNjNmMDJmYWUzMWU0ZWRjM2JmYmZiMTAxZjM0Nzc3ZDI2MDNkOGQ0NDNkZTEifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/team/get-team.ts#L38-L59",
+          "version": "repo-lines-v1:sha256:e99932d8150891b4b0cb8bc6f7dbb95cc57e69d1d58443e7614c610ffb466845:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMjExNDczYzEzODcyNzFjZjNhYWZiOTQ3MDI4N2UwZDRkMzQ5MmU1YjE1MTdjYmJjYzE2NWU2YzJmMTBkZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzhlMjUwM2I4Y2YzN2EwNmY3ZDZmMGEzYTZiNmZlMzU2OTFmYmNhYjUwYjg3NzVjYWI2ZmFiYzcxYzU5MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0MmU5YzEyNjk0MTIwMDQ3ZjFhYzQwZTkyOGI5ODBhYzM3MDc1YjMxYzE1M2Y1MjU3ZmNkMjM1MDc4OGU2ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2MWM3ZTc0ODEwZDdiZTIwMmZiNzMxYTBiZDdmMDI1NWY5ZmE4YjYwOTBiYTE1OTMwZDZiMWRlZjFlZWI2OTYifQ"
+        },
+        {
+          "resource": "repo://packages/lib/utils/teams.ts#L125-L148",
+          "version": "repo-lines-v1:sha256:c4b3b19168fd621a7c3700c68c553211962e1dd63bd70505b0537876ea18ad92:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2Y2UwNTQ4NGE1ODc3NjE1YmZiMmQwMDRjN2ZlMmJkOGE2ZmFhMDMwMzc2ODgzMmZjMmEzZjQ0MTEyODQzYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NzQ4Mzg3OTFhZWZjZDM5OTNlNzU3NTc5MWVlMTg5NzljYjFiYmM5ZDlhMTZmZDM2ZTRmODdiYmJmMGRiNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YzFhYzUxYzY1NzllZGM0ZjRhOTU2MDZhMjBlOWFhZTYyODUzZjIyNmNhNDg1NjYyMDdkMTIyNGNkYzAyNmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1268f888cfcc4be1ae498224bde469d4",
+      "statement": "The team-router procedures take teamId in their input and do not read ctx.teamId, while the envelope and webhook routers do read ctx.teamId.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/team-router/router.ts#L35-L59",
+          "version": "repo-lines-v1:sha256:fcf2e708a77634ae9e7158bbe65c99629a1dcf7e3490eec477c2083f6eb7d77b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmY2M5ZGRhYjc5MDJhYjNhYjdhOTY4NjMyYmNlZGRiMWI1MzQ5MzJkMzAyY2I4MDdkNzI2MjA3NGY1ZGQ3OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkYzZmOWRiZjg4M2YzMzkwN2U3N2Y2Zjk2MWMwYWVmNTk3OWI3NWJkOTUzMDA3YTY0MDFmZTU1Y2Y5NTgxMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyNWEzMmQwYzZjZDczZTI0Njc5OTRkMDRkMDY3MTYwYjlhMWQ4YjAzNmVmN2UwMDJhNTVmN2Y4Y2E1MzQyYWYifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/webhook-router/router.ts#L28-L36",
+          "version": "repo-lines-v1:sha256:9543824ebf036b0c560b9242a2ce9c5787731aa6eb506c6a039e1180fea7b55f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzMzY3OTk0MzhjYjkwMDA0MTAwZWRhNGE5ZmU1NTc3MzY4Yjk2NTdjMmUzMWI0NDg2Y2EzNTllZGY4OGU4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJlNmZjZGQ0ZDcyNzQ4N2U4YjhkN2E0Mzc3ZjA2MmNkMWJjZTU5NDQ0ZDZkNzNhYTg4Y2E1ODQ4Zjk0YjRlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDcwMzgwYTQxNDk2MGExNTEwMmUyNjcwNzEwNGMxMGQ5NTZjYmNjZmY4Zjg3YzhhNzUwNTM3ZTlkYjBiNjJiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmRlYzZiYTU0YWMzZTUwNzYyNTA1MmViOWNlYmFhNzExYWViZmNkNGE2NGEzMDQ5MzhiNWZjOTQxOTg1YmU2MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_72fd6a71a9e34cfb9094b404465bc4b4",
+      "statement": "authenticatedProcedure rejects requests that have neither a session nor a valid API token with UNAUTHORIZED, and rejects disabled users on both the session and API-token paths.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L141-L151",
+          "version": "repo-lines-v1:sha256:646075fa92f2e660490b72d538d91dad220aaa9ed0ca27c6aa315eb6d59b1144:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYjc4MGFlYTg4OWU0YmI3NThkZjY5ZDQzZDkwNWQ3NTBhMmNkYjAzYzgxYWQ2ZDUyNmU0Y2I3ZTkzNWU2ZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMDg1OThlZGU1Y2ZhNDhmMjYzNjBlMmVjZWU3MTg5OTcwNmVmNTVlN2I3ZDNjMjg2NjRiNzFmYzIyMmUzYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2MDEyY2E4ZGZlNTc4MDE2M2E4ODNkNjlmNDQyNTdkOTcyOWZkMmNhMDMxZDczMGE2YmVmYWNiNThkZjE3ZjgifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L98-L102",
+          "version": "repo-lines-v1:sha256:36366942fc7c562b363191b848622ceb3d2fb4c6c314748d248b14a22cd68db6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg3NDY5ZDUzM2VhY2ZmMWVkNzU0ZWZjYWNmZWQ3ZTI3Y2Y2MDFiZWZmODlmMmE5NzU3NjQ3NmE4YWRhOTU4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM2NjY5YTg5NGRjNzMyM2ZjNjY2ZDZjMTdhNjNhZDNiMzYzZmFmMTg2YjNlNzMzYjQ5YmYyNzk4ZTU4NTkzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTI4M2RhODBhZGMwNzVjOTczOTcxMmQ1NjQ0MTM2MzlhNGIzMjNkZDVhNWIwYWQwMjU2NjQ4NTA1ZWE1M2UxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTFiMzkzYTQyY2M4OWQ3MGM1YmVlODAzZWNkYmYxNGVhNDYzYmNmZDA2MDdjZTYxMjJmMjFkYzNlYzhjMjI4MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_65956fe58cfd4c4f9600a4ceacd37fd3",
+      "statement": "maybeAuthenticatedProcedure treats a disabled session user as anonymous (user null) so signer and invite routes keep working, but rejects a request that presents a disabled API-token user.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L212-L215",
+          "version": "repo-lines-v1:sha256:35bb7de8b8b97c8e15746d50e41bcbfcc15f447deca1401292fb1795948f72d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2VmY2Y0ZTU0NTc5NDVhMWEzY2EyM2VkMDMyZjgxMjhjZmExMWU2MDRmNWI4NWMxNWNkOTEwM2Y0NDc4OGUxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM2NjY5YTg5NGRjNzMyM2ZjNjY2ZDZjMTdhNjNhZDNiMzYzZmFmMTg2YjNlNzMzYjQ5YmYyNzk4ZTU4NTkzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDZjN2M5NjEwOWQ4NGY2YmFkOTAxOTMyMzdjMDNlMDNkMThiOGNlYjM5NmQyYTZhN2M3NGE1N2I4YTIxM2I2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTlmNjJkOWU1YzkwZWRhZWViMzhhMmIzOGUyMTAwZjY3NGFhMjM4Nzg1ZjhiNDJjYjRhMmMyODFhMjM4N2ZjYiJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L256-L262",
+          "version": "repo-lines-v1:sha256:bed64096aa5d0d096f8f5dc11f9e7c1e13b55263d0a60cde29961e5de89dcab2:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU3N2Y0ZDQ2MjM1ODdiMWU0ZDIyYjRjZjA2MDRmYWQ2ZTViZDZmYjE5MjRlODMxYTliZGNmMjE4OTljODEyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZjOWM3MWUwYTFmNmY0NzkwYWVjYWM5NmU4NWU5YWFjNTFiZGU0ZGM4NGI0NDA1NGMwYjUxMDBhOTBhNWNlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMmI2MTE4OTQzZTMwYzAwNjgzM2U3ODE2MzBhNTNiMzJmNDE3ZWY1Zjk3OTVjM2YxMmYzMzA4MDI0YzVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTAzOTJiNTBkNTFlNmQ1YzE4YmRjMWYxMTAzNDBkMGE3NTkzNDZkZTVlOGZlOWI2OTE5ZDRlODZkMWQ5NTlmMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcc04bd8686f4b72b0b52e915cf1c8e4",
+      "statement": "adminProcedure requires a session user who is not disabled and whose system roles include Role.ADMIN; it does not consult organisation or team membership, and isAdmin checks only User.roles.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/utils/is-admin.ts#L1-L4",
+          "version": "repo-lines-v1:sha256:796510c3164785500f4de5154d962f3aa81f76dcadcd8d2499ed41c40e669e9e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ5NjNhMmQ1NmFkYWYwNTY5MzI0Y2IxODY2ZjA3MDA1Yzk5NTQxODM2MWJmMzY1YWM2NWU3MGZjZTU2OWE4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNjMTdjNTI2YjViMWQzYzY3ZTI4YWU0MGFmM2VhYjNhMjE0MWUwNTZjZjEzMzRhMzEyMDM4Mjg2OTJmZDA4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L304-L322",
+          "version": "repo-lines-v1:sha256:8aa273671d2f3da295cfc2fa2a021330cf9e737513c7438b6c710d5a6e2fb3f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NGI4OTYxNjJkYmE5YjU4ZGY2OTNkMjc4MTlkNTZiNDY4ZDQyZDkzYTFmNDM0YTJiZTVhNmM4MzM4MGIyODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2MDEyY2E4ZGZlNTc4MDE2M2E4ODNkNjlmNDQyNTdkOTcyOWZkMmNhMDMxZDczMGE2YmVmYWNiNThkZjE3ZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_468c1046bb8949dea0aa7470f12b48a1",
+      "statement": "Every route in the admin router is built on adminProcedure and addresses organisations, teams, and users by id, so a system admin can read and change any organisation, team, or user; findUserTeams lists every team a given user belongs to without an organisation check.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/admin-router/find-user-teams.ts#L9-L21",
+          "version": "repo-lines-v1:sha256:68bf71a7e177eaf03b460bb9c04f3d66872fba6415c16c056acd0afad4732c5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0OWU5YzA4ZTc4YmQ5MmFmNzU0MWE5OGZkOTNlYzJmNmUxNTc4ODE3ZWE4OTQ1YzdiNzJlNDRlNGM4OTdlY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmYjVmNWY2ZTQ0YTU2NDkxMTVjNTNhYjY3ODY0NzlhYzU1NWFkYWIyMTVlZjcwYzJjYjRlN2I3OWYwYjhkZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1ZDUwNjgwOGU0ZmYxZWVlYjZkYTNkOTVlMmE4NjIyYWEyNTZiMzU5YmIxMGQ4MDFmOTdkZjNkNWMyMjhhYzEifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/admin-router/router.ts#L54-L100",
+          "version": "repo-lines-v1:sha256:938a3ec50787c0d7cb5d465ee848694794dcd8e571b775878cdcbceefebcad27:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3M2ZhODQwNWU0MWUxNWJiNjg2Njc2MTY3OTEwMzQ5ZWIzYTMzZTBmNmJhMzM1Yjk4NjdlZWI2MmI0NDE0MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MDdjZWM4ZGY0MmRkZWVlZjk1ZjI4Nzk2NzY0NzRlYTE0ODJhYWNjOWU5MmEzZWUxODE5ODY0YWU0NTYxMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjZjIzMTkyZTk3ZjJlM2E3OTcxZTZlZWM1NTlhZTY0NjFjZGMwMzhmYmY4NTMxYTZiMDY5NjAyZjE3MWRiMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzYzhjNzZmM2UyZDA1NWE3YjE2MzRkOGQzYmQ4YmQ3MmJmYTlkYjVkMGVmNWY0YzgwZjI5NjJlYjc1MmFkY2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6df75eab0be4f37b61d0701bfa9a499",
+      "statement": "Only authentication, disabled-user rejection, and system-admin checks run in tRPC middleware; organisation-role and team-role permission checks run inside procedure bodies or library functions via buildOrganisationWhereQuery or buildTeamWhereQuery.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/utils/organisations.ts#L71-L103",
+          "version": "repo-lines-v1:sha256:087ee5754720937c164d7c6f2adfc6d51c203b3555182cf0cc9ca63d53a51b51:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzOTI4MjY0MWI3MDBiZGRjMjY0ZTEyMTMwODA1MDljYzRjNDkyN2YxYjkwNGJlNzYyODBkMzZlNmZkNjE5MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkOWI5ZWUwYjljNTNmMzZmN2NhZTIwMWRlNzZjYTdiNTc0NDhiYTk1ZWNjM2ZlNjQxNDhiMGEzZDAyMmVjMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YTc2MDI3ZDY4ZTM2ZDRiYTczYmE0ZTJkNzRjNTczMjJjMTQwMWZjZTg0NzNhOWJjMWUxZWEyNmI3ZmQ2NjAifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/organisation-router/update-organisation-members.ts#L33-L38",
+          "version": "repo-lines-v1:sha256:532a170a58d6d87791271e63f3b3b4dde3bd5ef4574d1119cad4042b838e8239:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYxMDMxMzY0ZmY2NzUzYmYxNWE0NTlkYjE2N2NhMzEwNDk1MmEzOGM5MWJmODU2YThiNDY2ZTU5YmE5NGU0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY3N2QyZjAzMWU5OGI1ZTkxMWM1YWQ0ZmI5YjIxODZhOTMyNTIyZThmNDZlZTQwYmFiZmFlM2RhMDBmYzEyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzVhY2Q2NmIxOWQ4ZjlhODQ2NjczZGNjM2ZiOWY3MjI1NGNjOGQ3MjFmZGY0OTNhYWJmYmFmZTZjMmQ1YzlkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzM4M2I0Y2IxNGRhZWNmMTkxZWNmMjE0NDkwM2M3YzE3YjI1Y2EzNmFjODJkZTY1OGVhNzJlMjYzZjI3YmY3ZSJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/team-router/delete-team-member.ts#L26-L31",
+          "version": "repo-lines-v1:sha256:1f3b1a44b222c4fbced344f545fdbafa8bdab6cfc034343d9134e9c77cec5621:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQxNTk1NmQyOGIxOGRiY2Y1MGNhZTkwMDc0NjE1YWNmMDlkYjg4MWU1MjViMWExMzBjZGM3ZjJiYTgxZjJiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY3N2QyZjAzMWU5OGI1ZTkxMWM1YWQ0ZmI5YjIxODZhOTMyNTIyZThmNDZlZTQwYmFiZmFlM2RhMDBmYzEyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzVhY2Q2NmIxOWQ4ZjlhODQ2NjczZGNjM2ZiOWY3MjI1NGNjOGQ3MjFmZGY0OTNhYWJmYmFmZTZjMmQ1YzlkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTBkNWEwMDQyNzE1MjYzMDI2ZjU2NmVlZTRjMzJjMTExZGNiN2Q0ZTIzZThiN2E2Y2MzM2U1YTQ3NGQyOGFmNyJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L73-L186",
+          "version": "repo-lines-v1:sha256:5d36c966fa206db74a56f081563abdaa2360801d78fc576e60e5f77ed7f7bfd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0OTRmMjc2ODViNzk0NzRlZjUzM2MyYzhjNzBjMTIwNTVjMTZhMjMzNDk0Yjg3NDkyNWE0ODFmNjk0NWUyMTQ2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkM2VhYmNmNzNiNWNiMjgxMmQ4YjU5YzJkOGRiZDY1NjViN2Q2ZWUzMTMxMmIwOGQ4MzczNTI3ODdmYzE5ZGYwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3ZTAzYzk1YjY1YTU4YzIwMDAxZmM4MTk2ZjhjNGExZjQwOWM0ZTA1OTc2Y2I3YzEwMDBiMThjYmNmOWE4NWIzIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_5110563f740842a5bac32063066fe7b7",
+      "statement": "OrganisationMemberRole has ADMIN, MANAGER and MEMBER; MANAGE_ORGANISATION is allowed for ADMIN and MANAGER, while DELETE_ORGANISATION and MANAGE_BILLING are ADMIN-only.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/constants/organisations.ts#L24-L34",
+          "version": "repo-lines-v1:sha256:1d730e7fb2ae63e6b203c53d66d42674ba773476e9094166b2ae77dba031e6bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNjRjZTE2MzRiMGIxOTcxNGU4MGE5NmU1NmVjZWM2NWNjMWIyY2M1MDdmYzJlOWZiOGViYjE2MDY2MjNiMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZjZlMzc5YzdhNDQwMmU1OWJjNGQ2MmMxZTNhNTY2MTQ1NzFlN2M5MWQ0ZDE4ODI1MTQ0NmUwNDE0YmI4Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiZDMxZjEyZDEzNWI3ODhiNzNlMmUyNjA1OTlhMjkxZTNjOThmOTBkZTUyZTVlZWZhYTZlZWVlY2U0YjIxZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlODNjMDVjYTkxMjI5MzE0NzYyMzNmMjUzMjQ5ZmVlOGU0OGExMTMwNTI3Yzg0NGY5Yjc0ZTRlZDllNTBlYzcifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L989-L993",
+          "version": "repo-lines-v1:sha256:bdcd5159d4dcf6fcb7318d537e5c41b301690103153429dc996abfa00ad21f54:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhkNDllMmEyMGVmZTczOWMyMzIxYTM4MDI5MDljNDhhZWRiZGEyNDUzZjgxMWQzZGUzNWJkOTZkNDZkYTg4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWEyZTk5M2ZjMjg1ZTkyM2YxNjRiNjA4NDNmMTgwNDhlOGM3ZDYxZmQxYzllZDZmMGU5YmZmOTUzNmY1YjJjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGYzOWYzMzJhMjM2MGZhMGMwYzMzMWFiYTUyY2RjZWVmYTAxMDQzZDk2MzAzMDM5MzcxNThkZDc0N2JiOWU1ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4982ceee3084fef89bb38df065cb80d",
+      "statement": "TeamMemberRole has ADMIN, MANAGER and MEMBER; DELETE_TEAM is ADMIN-only and MANAGE_TEAM is allowed for ADMIN and MANAGER, and a member's team role defaults to MEMBER when no TeamGroup role is higher.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/constants/teams.ts#L31-L34",
+          "version": "repo-lines-v1:sha256:e3e20c398cc87d4294a1a04d17b656f2d9d85ea8a81d1468ae0de7fd8aab5651:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNkMDRhMjdmNDQ5ODgyMjg5YzFhNTJiOThkODc5NjAxZDIzOTY0ZGRiMTMwYjEwMjc4ODFjYjA0YTRiMmY5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk4ZmVhZDgwM2EzZDdkY2FiMjNhMDQ3ZTQ0NWQ5ZDJkMzFmNmIxYjgxNDFkYWFhNzA5ZjA2NzVjZTc4OTFiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmJkMzFmMTJkMTM1Yjc4OGI3M2UyZTI2MDU5OWEyOTFlM2M5OGY5MGRlNTJlNWVlZmFhNmVlZWVjZTRiMjFkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FiZGVmZWEyZmVlYzM4N2NiNDEwZDRmNGE5OGMzOWFiN2M3NzZjNTlkOTFmN2E3ZGQ4Njk1MDNjMjQ5ZDY2ZiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/utils/teams.ts#L76-L89",
+          "version": "repo-lines-v1:sha256:3ef6c0019380588ed013cb31838c91af7f480c6fc81dc05cdd48d721b4bfdf42:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZDJkYjU0YjkxZjc3ZDdkODkyYjY1MzllODlmMWJkZDljNTlkMGMxNzU3Yjk4N2Y5ZjAwZjdmYzhkY2MyYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4MWMzMjFlNjkxZmRkMTY4N2MwNTdiMTBhMGMxZGMzMGY2OTc1NjY3NTA3MWY2M2QyZjI2MGU2ZjJjNDE0YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhYmMzYWZkOGNjN2EwZDE3NTk3Y2NiNDkyNzk1OWExOGIxMjAwNjRjYjAwNGRlMjY5MTdhNTJmZGEzYmY1NTEifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L995-L999",
+          "version": "repo-lines-v1:sha256:5a12b73873f82e5f15376bc17a7c549cf1441505e156a32d8c429ff287b7fe07:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY5OTQzODBmYTM0NTY5NTE4YmFjMWUzYzA3N2MxODFlYTMyZmEzNzcxZDMwODIxMTczYWUwMjBiOGEyOTM5YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjIyYWM1MTJjZTQ5OTkxNGI0OTljZWI2Y2Y4ODhmMmJlNTMxZjNkMjM1MmIzZjRkZWViNzNiZmZjZWNmNGI1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmNmZmM0N2UzMDY5MWU0MDY2YTk5NDA4ZWRkYzEwYzFhMTVhYmE1NzgxYzkzZjEzMTJlZTk5MmNjZjU5YTc1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_74df63a993664d0e8f5217fae001ab8f",
+      "statement": "An organisation member's effective organisation role is the highest organisationRole among their groups, and buildOrganisationWhereQuery matches an organisation role on any group membership rather than only INTERNAL_ORGANISATION groups, whereas update-organisation-members requires exactly one INTERNAL_ORGANISATION group to derive the caller's role.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/utils/organisations.ts#L48-L63",
+          "version": "repo-lines-v1:sha256:c3ef96f6c83554c1fbe392e87e49caca522204a6786781e603622b71e33039cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmOWViOWNjNjY5MzZiZWIyNjQ2ZjJkYzk0NjkwMTE1MjZmYjJjZjBjMDZlZjlhNjRjY2Y5NzFkMDY4Y2YyY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmYjBmOTI5MTExYWM0NmMzZWMxMmVjYWY4OWE0MzVmMjZjMDcyZWIyMDU3ZDVlYWU1NThiYjNjMDZiZWQ1MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjZmQyMjI0NzM3MmY0YmExMzkwZTRjNTYxODU2MjBmMDQ3ZWY4ZjJlNGM3OGViMjc2YzE1NmQwMmU1MGRiNjAifQ"
+        },
+        {
+          "resource": "repo://packages/lib/utils/organisations.ts#L71-L103",
+          "version": "repo-lines-v1:sha256:087ee5754720937c164d7c6f2adfc6d51c203b3555182cf0cc9ca63d53a51b51:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzOTI4MjY0MWI3MDBiZGRjMjY0ZTEyMTMwODA1MDljYzRjNDkyN2YxYjkwNGJlNzYyODBkMzZlNmZkNjE5MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkOWI5ZWUwYjljNTNmMzZmN2NhZTIwMWRlNzZjYTdiNTc0NDhiYTk1ZWNjM2ZlNjQxNDhiMGEzZDAyMmVjMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YTc2MDI3ZDY4ZTM2ZDRiYTczYmE0ZTJkNzRjNTczMjJjMTQwMWZjZTg0NzNhOWJjMWUxZWEyNmI3ZmQ2NjAifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/organisation-router/update-organisation-members.ts#L80-L90",
+          "version": "repo-lines-v1:sha256:4069a40506d2b5ab4ca64d37e694b6f364edb7c36861c26aac9675c13a469be6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNzQ4YmNmNWU5ZGYzYTc3MjUxMjRkZTlmOGEzYjYzYWY2ZmNlOTRjZDUwZjdiODQyNDY3OGY1YTJiMmQyYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YTM1NmIwNmUwMTc2OTY2MjBkYWQ5YTQwN2MyMmZkYTZiMmFkNDc1YjBiNTI5Y2ZhNjY3N2ZlMmQwOTZiYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkMGZjYTA5MTIyOGIxMzcwY2Q2YTY1ODlmYmE5YjVhYTlmMDYxNDVlMDNhNGI3YWE3ZDQzOWI4NjM4YWI4MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmMzIzZDk2YmUxYTA5ZDExYmEwNmZlMzYwYTlkYzM4NGMyNDIwMGQyMjFmNWZjNjFhM2Q3M2IwNDE1YzVhY2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2750657622f48a2a6ed146e0b75d684",
+      "statement": "Team access flows only through TeamGroup: an OrganisationGroup linked to a Team with a teamRole, unique per team and group, and a user gains team access by being an OrganisationGroupMember of a linked group.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/utils/teams.ts#L125-L148",
+          "version": "repo-lines-v1:sha256:c4b3b19168fd621a7c3700c68c553211962e1dd63bd70505b0537876ea18ad92:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2Y2UwNTQ4NGE1ODc3NjE1YmZiMmQwMDRjN2ZlMmJkOGE2ZmFhMDMwMzc2ODgzMmZjMmEzZjQ0MTEyODQzYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NzQ4Mzg3OTFhZWZjZDM5OTNlNzU3NTc5MWVlMTg5NzljYjFiYmM5ZDlhMTZmZDM2ZTRmODdiYmJmMGRiNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YzFhYzUxYzY1NzllZGM0ZjRhOTU2MDZhMjBlOWFhZTYyODUzZjIyNmNhNDg1NjYyMDdkMTIyNGNkYzAyNmIifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L935-L948",
+          "version": "repo-lines-v1:sha256:ada3b629c6d34f94a7b261479a45dcd65bf2e80e8e45609ce0826320a0f40c5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMDc2ZjYzMjgwNzU4MzJiNzRhOWZmMzk4YzViMjZiYzkxNTQ2NTQ3NmM0ODZhYjQ4Y2FlNThmNzVlZTk4ZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZjc2MWFmODgzMmRiNmMxNDA0ZTdhMDFkOWIzOWQ5ZGRmZmU3MWFmODE0YWQ1YWNlZjJlNmM2OTE3YWRkZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4NDA0ZTQxMzUyNTZjNDEyZDhkNzhkYzI2OTk1YTQ3MzRlNGI4MGZkOWZkMDU1YjYxMzAxZGFiY2JjZDgzZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkMjhkZDE4MjUyNDVmNDczNWZmMDcyZDU5ZGY4N2MxNTQ3OWNjOTQ4MDY1N2FjMmZlODUxODk4MzEwZmY4NGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b811e1c6034341e88487491abd9c77b9",
+      "statement": "Organisation membership, organisation-group membership, and team-group links are each unique per their pair of ids: OrganisationMember per (userId, organisationId), OrganisationGroupMember per (organisationMemberId, groupId).",
+      "evidence": [
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L884-L884",
+          "version": "repo-lines-v1:sha256:d16fdc99d37aac51922017f687ac351c8a0badfe0e258dbadbf101d578896fb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE2ZmRjOTlkMzdhYWM1MTkyMjAxN2Y2ODdhYzM1MWM4YTBiYWRmZTBlMjU4ZGJhZGJmMTAxZDU3ODg5NmZiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE2ZmRjOTlkMzdhYWM1MTkyMjAxN2Y2ODdhYzM1MWM4YTBiYWRmZTBlMjU4ZGJhZGJmMTAxZDU3ODg5NmZiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNkYTYyMWM0YjY0ZGRmMWMzYmExZjEwODJiMDI1MDNlMGYwMWRmODcyMGQ1ZTc4YWFlMWM3NWI1ZDNmZWIzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTMzYWQzYzc4OWQwM2I1YTMxYTM2YjM0Y2E5NjIyMjcxYWFkZjY1YmM3M2VmYThiNDEzMmM4NWU0OGJkY2ZmNiJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L930-L930",
+          "version": "repo-lines-v1:sha256:8f5acff5f085fd2a346120d3f38b83080b2753ddcff032931a5388e38cfba224:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY1YWNmZjVmMDg1ZmQyYTM0NjEyMGQzZjM4YjgzMDgwYjI3NTNkZGNmZjAzMjkzMWE1Mzg4ZTM4Y2ZiYTIyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY1YWNmZjVmMDg1ZmQyYTM0NjEyMGQzZjM4YjgzMDgwYjI3NTNkZGNmZjAzMjkzMWE1Mzg4ZTM4Y2ZiYTIyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE5OTVjNWQzYmM4MWUxNjQ5MTJmNGI5ZmM4NjJmZmE4ZGYwNmRkMTIyODM3NTI1NTM1MWY0ZDg0OGJhZjdmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjdmZGQwZDY1NzUzODkxMGYxZjc5NDU0NDRmYzMzZDk4NTQ0MDliZDVlZWYwY2Q4YmMyYWY0ZTNhYzUwM2I1NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_889737d1c81e4e759d84e95b20921c82",
+      "statement": "An organisation role alone does not confer team-scoped reads: getTeam and the team membership filter use buildTeamWhereQuery with no organisation-role bypass, so an organisation admin without a TeamGroup link to a team cannot load that team.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/team/get-team.ts#L38-L44",
+          "version": "repo-lines-v1:sha256:c6402f0c40f8f7e3818421d83e108dc3e3dc93ff100ab97688416b4520b3a674:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUyMTE0NzNjMTM4NzI3MWNmM2FhZmI5NDcwMjg3ZTBkNGQzNDkyZTViMTUxN2NiYmNjMTY1ZTZjMmYxMGRmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQyZTljMTI2OTQxMjAwNDdmMWFjNDBlOTI4Yjk4MGFjMzcwNzViMzFjMTUzZjUyNTdmY2QyMzUwNzg4ZTZkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZkNGUzNTBjZmE2YTdlYWYyY2Q2NmVkMDM1MDY2NzgxN2NjN2E3MmUxYjYxM2U2MDZmZDU3ZmQ2ZTVlNjBjNSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/utils/teams.ts#L125-L148",
+          "version": "repo-lines-v1:sha256:c4b3b19168fd621a7c3700c68c553211962e1dd63bd70505b0537876ea18ad92:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2Y2UwNTQ4NGE1ODc3NjE1YmZiMmQwMDRjN2ZlMmJkOGE2ZmFhMDMwMzc2ODgzMmZjMmEzZjQ0MTEyODQzYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NzQ4Mzg3OTFhZWZjZDM5OTNlNzU3NTc5MWVlMTg5NzljYjFiYmM5ZDlhMTZmZDM2ZTRmODdiYmJmMGRiNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YzFhYzUxYzY1NzllZGM0ZjRhOTU2MDZhMjBlOWFhZTYyODUzZjIyNmNhNDg1NjYyMDdkMTIyNGNkYzAyNmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8835c229d57f44128b88e9dd8e463d10",
+      "statement": "createTeam requires MANAGE_ORGANISATION and seeds the new team's TeamGroup rows from the organisation's INTERNAL_ORGANISATION groups: ADMIN and MANAGER organisation groups always become team ADMIN links, and MEMBER groups are attached only when inheritMembers is set.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/team/create-team.ts#L135-L154",
+          "version": "repo-lines-v1:sha256:d5a8699902bdf183cfd6950fd4bae56c8b5ce67bab4427f81299c2dfbd4a94ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYjBhNmRlNjk2NDI3NWM2Mjk4MDU5MjcxMDQwNTRmMjcxZWQ5YWI4YTlmM2FhMDcwNzgwMGNjMTI2MDZiNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YzEzNTkwNjY1NjMyM2QxYzVlYTQxNjU0ZWU2NmFmYjU4NWFjZGNmYWVhY2ExMjFkNWUzMGJmMTkzZWVkZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1ZDYyODFhODNjZTQyODA2NTczM2EzMjM1YzY5ODg0NWYwMmE1NDBkYzc2OGU3YzEwMjk5OGM0ZDhiMzQ5OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1MTZmMTlkMWVlZTM3MmU4MTVlNThiMjJhNWZjOWZiOTFhNjE1ZThlOTMyOGU1Y2M5MTJjOTkwNzg2NTQzOWIifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/team/create-team.ts#L50-L56",
+          "version": "repo-lines-v1:sha256:704ddd76761edc2a733a683e8ef1348e07a7487cb364d2ac8a53c257d194d715:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBmMDc1ODFhZDE4ZTA3MjhkMzZjYzkwYzg3Y2Y4NTM4MWYyYWM1NjM4OTM0ZmQyYzI0NTVjNWVjOTAxZWJlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5MGViNmNjZGIwZmVmY2MzYzlhODgzYzg3OWM5ODY2YmUzMzkzMWNhYWFiZjM2NjJkN2FjNGM0MTNlYzhiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDdjMzllMzFlZTIwYWEyNTNlYzUwNjEyYjlhOTY4NzJhOTExZmY4NDI4NzY4YTIxMDk4NGUwOGU0MGQzNGIzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRjMjdkODU3YTIzMTZhMGI1ZTQ5MDU5ZGM2MGRmOTkwNDZiNDc5OTVmMDNjNmQ2ZTI2ODBiN2RlN2VkNjM5ZCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/team/create-team.ts#L92-L122",
+          "version": "repo-lines-v1:sha256:5f6f183908309d84d10f1434fe809e86ee3c17179c8d3bbc80165254a6c4e2fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ODlhNWUzM2Q0NjlmN2VkNDI2MmE5ODY4YzJkNjgxMmI1MjM3OTM3YjIwMjJkMGIzMzI4M2VhNjE3MWI0ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5NTE5NTFkNTM1NjYxZjc2OWVmZmIzMDBjYmUyYjZkOGI1Y2RhZjM2ZmEwYmFiYTg5NzBhNDhlOThhOWY3NGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_332452674f0d4bf7b9d5c0ee086afb45",
+      "statement": "Team member removal requires MANAGE_TEAM and refuses to remove a member whose team role is higher than the caller's; when the member does not have exactly one internal team group it logs an error and still removes the first group link, and before removal it reassigns that member's envelopes in the team to the organisation owner.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/team-router/delete-team-member.ts#L120-L142",
+          "version": "repo-lines-v1:sha256:7ad81126cea9026737fff0b7d693696cf2d701c221d743768944983c81927a7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhZjJjZDBiNzk0MTM4YzljOTM3Y2U5Yzk4NDQ1NTEzOTcwZDRhMTlhYmFhZGI3MjUzNDU5NzMxMWI2MzJhYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNjNiZjJlNzlmMDBjMDliZmUwNGExMzVkZmRjNmY4NTk1ZjUyODU2MmIzMWFlNDIzY2ZkN2MxNGI2MDlhNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwOWM1OWIzYzg4YTg5Y2I3Njg0MjI5MDgwZTE3NTNjZTU2NTMyNjE0MzJhM2Q2ZjA1MzQyMTlhMmRhMzA5ZTAifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/team-router/delete-team-member.ts#L26-L31",
+          "version": "repo-lines-v1:sha256:1f3b1a44b222c4fbced344f545fdbafa8bdab6cfc034343d9134e9c77cec5621:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQxNTk1NmQyOGIxOGRiY2Y1MGNhZTkwMDc0NjE1YWNmMDlkYjg4MWU1MjViMWExMzBjZGM3ZjJiYTgxZjJiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY3N2QyZjAzMWU5OGI1ZTkxMWM1YWQ0ZmI5YjIxODZhOTMyNTIyZThmNDZlZTQwYmFiZmFlM2RhMDBmYzEyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzVhY2Q2NmIxOWQ4ZjlhODQ2NjczZGNjM2ZiOWY3MjI1NGNjOGQ3MjFmZGY0OTNhYWJmYmFmZTZjMmQ1YzlkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTBkNWEwMDQyNzE1MjYzMDI2ZjU2NmVlZTRjMzJjMTExZGNiN2Q0ZTIzZThiN2E2Y2MzM2U1YTQ3NGQyOGFmNyJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/team-router/delete-team-member.ts#L86-L108",
+          "version": "repo-lines-v1:sha256:ba19c77977311ea07c00728ea61d884bd5732824df9315decd36850bb450dc7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMDUxNzBjNWQyOGUzZDZmOWJkMzNmYWY0MDQzOWRjOTliMmRmZWY1NGYzYzYxMjRiMjU4MDQzNTczYjJhZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1YWNkNjZiMTlkOGY5YTg0NjY3M2RjYzNmYjlmNzIyNTRjYzhkNzIxZmRmNDkzYWFiZmJhZmU2YzJkNWM5ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwZDA5YTY3YjZhYzdlMzdhMTlmMDNmNTUyZGQ0MDg4ODYwNjEzOTA4MWJmOWNjMzE0MjBkMmNlMzI1NWUzYzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eabe5dc2c6554f699a090119a028d4f5",
+      "statement": "Organisation member updates require MANAGE_ORGANISATION, refuse to change the organisation owner, refuse to change a member whose role is above the caller's, and refuse to assign a role above the caller's own.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/organisation-router/update-organisation-members.ts#L76-L110",
+          "version": "repo-lines-v1:sha256:955988fccf563191107176f22d6f3fca2688f92dc87b800f4980fb8e83744353:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZDg2Y2YyMGFiN2FiZWM0Y2RkNmU1MjNhMThhZWY0YjU1ZTVkMjExNzA1NWRjMGE5YjNlN2Y0NjY0Y2FkOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3MDdjNmQ2ZjFkNTAzMmI1NTUzOGI2N2RjYzdjNmU3NDBiMDAwMzA4NmRiZGZhNjk3ZjYyYmU3OThlNzZiZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxYzUxNzk4YjE5YTk4MWI4NGU2YTUyNGFlNDk3YWRkYjBiZDQ1YzU3ZmRiZGNmNjQ4YWExZWQ3NzJlYzVkMmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3c9e10709194c6086df206aad1bfcee",
+      "statement": "Admin role updates bypass the organisation hierarchy: the admin update-organisation-member-role procedure documents that admin privileges bypass normal hierarchy restrictions and can transfer ownership.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/admin-router/update-organisation-member-role.ts#L13-L21",
+          "version": "repo-lines-v1:sha256:79b253a162df07c95787120403b7da0214ee2a3071c8d3d064bffca0895555a7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI1ZDJkMmUyMjViMTk1NGVkNmZjMjNiZjUzNzFjM2YzN2VhNTlkMmI4MTY5YzJiMGQxZWNmYzRkNjY4OTMzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTU1Yzk3ZTNmZGY1MDU3NjE3NmEwNjRjNGViOTJmOThjYzQwOWJmM2I2YzgyYjFmZTlmZGJhY2JmZWJmYWM5NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbfb46d6076041259376bffa38feab4d",
+      "statement": "Admin removal of a team member requires the member to be directly assigned to the team, reassigns that member's envelopes in the team to the organisation owner, then deletes the INTERNAL_TEAM organisation group membership; admin removal of an organisation member refuses the owner, reassigns envelopes across the organisation's teams, deletes the membership, and then queues seat-sync and member-left email jobs.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/admin-router/delete-organisation-member.ts#L57-L100",
+          "version": "repo-lines-v1:sha256:f48331a8dca01df86c2f428119589832f968162d4ac2276ef27b667170d5710e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNzlmZGVhMDk1OGIyMmE1YTg0YWE3YmM4MTYzY2M4ODVlM2Q1NTQyNDVmMTY3YzdlNDIyMWZjNjk3ZjBkMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3OWNhMTlmOTM0Y2ZmMTk4OGE3YmQ1ZWEzN2E2MzVjMzJmOWFlNjI2ZTc0NTBkOTQ3Yjc2MzdkOGQ5ZmVlOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNjNiZjJlNzlmMDBjMDliZmUwNGExMzVkZmRjNmY4NTk1ZjUyODU2MmIzMWFlNDIzY2ZkN2MxNGI2MDlhNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmMzIyNzRjNTg1MDg1YWU2MTY0NmEwNTYzN2E5NmYxNzIwMjU1NDY5YjJmZjIyZDUxZWVmYjA3NzYwZmViNGIifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/admin-router/delete-team-member.ts#L54-L100",
+          "version": "repo-lines-v1:sha256:148db3386957ca653664dc43f1274d03e2de82fc891e9f628d4f31d1f511f896:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyNjFiYmJjMDMxYjg2YTM4NjdlZWVjMmFiZTU0ODA4M2ViNzBmNTg2Yjg4OWNmZWM3NGEyNjVjZDA4MDJiZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNjNiZjJlNzlmMDBjMDliZmUwNGExMzVkZmRjNmY4NTk1ZjUyODU2MmIzMWFlNDIzY2ZkN2MxNGI2MDlhNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_abe61955cedb40cdaf0b10793f5b0e6e",
+      "statement": "The create-organisation tRPC route throws UNAUTHORIZED unless the caller has system Role.ADMIN whenever billing is disabled, while the underlying library createOrganisation function performs no role check of its own.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/organisation/create-organisation.ts",
+          "version": "repo-file-v1:sha256:cae303531e54d38de1c018d5b783b8acf66367b1682b4226a361f504ec3e81d3"
+        },
+        {
+          "resource": "repo://packages/trpc/server/organisation-router/create-organisation.ts#L21-L32",
+          "version": "repo-lines-v1:sha256:3b87ef36deae2d9910f8fcbe0bdb7b5bacfd917e7a8eb4f2680e915209cc2708:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllNmVlODA4M2I2MjM3MDYwMDI5ZGY4YTMzMWM3NzM5MTQyN2UyOGE4YWNlNGY3NWQ5ZTUzMzhhMGNkNzRlMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxM2FhZDdiODdmZTkxZDFjM2I2MzgyNDE5YzlmM2UyNWYxMDllY2I5NTAwYTk1ZjhlNTAwMzlmOGVmYzI2MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliNTJjZjQwMzc2YWYwYTI0MmVlODJjMDlmNDJhNTA1ZTZkNTViMmI3NmNjNDBmOWVlNjJiOTBkYTBjZjIzNTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ed8e0d2aa0d49c2a0a476a14ab8fa2b",
+      "statement": "Accepting an organisation invite adds the user to the INTERNAL_ORGANISATION group whose organisationRole equals the invited role, and throws if that group is missing.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/organisation/accept-organisation-invitation.ts#L110-L149",
+          "version": "repo-lines-v1:sha256:1d909bd9afca5828e4eda197e49fd8f4c96333fe61ea20760d886d95d5246fbc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiOWI1YmRjZTBkM2U5MjUxNDMyZTI5MGZkZGYyZGJjMTEzYmE1YTZiZWVhZmM3ZmRjMjQ2MTBiYTMxMGY1ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZTk2NmY2MTQ1Mjk4ZTFiMmY0NTczMDA5MWM3NWFkZjNhZjU4ZTNiZjljOTc0NDFmZWMzYjBjZWM3MzI3OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1NWQ1YmU4NDlmYTNiNDliNzM5M2M0YjRmYmJlMTgyZWU4Yzg5YjU1NzJhMTc5NjZjMjRjYmZmNjc3ZTg0ZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_694c88117e734b5685931c5f6b44d657",
+      "statement": "TEAM_DOCUMENT_VISIBILITY_MAP maps team ADMIN to ADMIN, MANAGER_AND_ABOVE and EVERYONE visibility, team MANAGER to MANAGER_AND_ABOVE and EVERYONE, and team MEMBER to EVERYONE only.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/constants/teams.ts#L36-L40",
+          "version": "repo-lines-v1:sha256:267b8df57b93fa1879136acaeaf2355df56c5125d189a4b2ba082e8893324452:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRhZWExMjYxOTE0MzdhYWFiZjYwYjg4NjEwZGI1MWEyZWExNTg5ODgyNTc5MWE4YmY1OTg1ZTA0YWQ5NWQ5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM2ZWUzYzI2YzM3ODdiZjZiZDQwNjZjYzUxZTZhYzdhMzQ3YjgzYjZjYjg3OGYzOTU0ZjkzODA0OTMxODE2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDVjZWJiNmIyYTkxYjY1ODA2ZDgzOTMxMWI0ZDY5MzNmMzdjMTU2MmY0ZmQzYzMxYzkxZmFlZGZmNGZmZDBkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODlhZTI3ZmQzN2U0Y2ExNDkyZmY4YTdiNDQyYmZlODUxMmEzZjU0MzE5MmU3OWQ0NzUwODc0MmJmNzdjODg4MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f07b485a49c49658d4f639bfcd3aeaf",
+      "statement": "Team-level document visibility is nullable in TeamGlobalSettings, and extractDerivedTeamSettings lets a non-null team value override the organisation value; Envelope and Folder visibility default to EVERYONE.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/utils/teams.ts#L219-L238",
+          "version": "repo-lines-v1:sha256:2ad21ce6f684bc6a528b1ac9fac9b6afc39cfaa30a815fdd509344892d81cf5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxZTIwNmY3ZjU5OGU4ZDlmN2MzMjM5Yzk0MTljZThhOTY0OWM0NTRjN2VkZmU3ZGY1ZTM0YTdhNGY1ZDM4MWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyY2ZiMWYxOWFjODA2YWE1MGMwZGNlNGUzYWMzMzVlMzhkMGZlNmFiMWYxOWEwODUzMTEwNmMwMDc5MjdiMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0N2M4MzE2ODYxYjM2ODYyMjkwMzk4ODVlZDEwODQwMDhjZmFlNDk1YTU4YWE2ZWJlZmEzMTAyNGEzOTMzY2YifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L1052-L1056",
+          "version": "repo-lines-v1:sha256:c583325a98a837a01784b3b88c61eed5ac1831acb7daf8781b72add9e620b968:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzgyNjI4NGVjODk0YjM2N2MwNzNlMGI0NjE2ZGNhODc0OTA0MzdkYTY5ZGE5YzYxMjA3YTlhNmM2N2YzYTQwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJlMzc4YTQyNjg5OWUxNmUxMzY3N2ExMjQwMDVlMmI4OGQzNDYzODdlMGEyMGEzYjcxYjdmZGJhYmM1MThkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE2YzZkMTNmZDY5YjFiM2U3NzdhNThiOTA5YTBiN2E2M2ZiY2VlNDVhMTI4OTNiN2Y1NWNjMzBkYWViYjFjYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmJmOWRhMGVlYTY1MWQ5NWZjODBlYjM2ZDc4YmQ0ZmFlY2ZkZWE3MDk2OWI1ZjlhOGQ4ZTQxMzg2NWM3YWMwMSJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L426-L426",
+          "version": "repo-lines-v1:sha256:ed93efd3a0768fb82b2d75fa4eebaeef880d8853f654ba10cd441ad4c35dc20d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ5M2VmZDNhMDc2OGZiODJiMmQ3NWZhNGVlYmFlZWY4ODBkODg1M2Y2NTRiYTEwY2Q0NDFhZDRjMzVkYzIwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ5M2VmZDNhMDc2OGZiODJiMmQ3NWZhNGVlYmFlZWY4ODBkODg1M2Y2NTRiYTEwY2Q0NDFhZDRjMzVkYzIwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTUwNGRhYzI1MjVhMjQ4YmZlZTYwMTJmMmZjYjI5NzYyNzZiMDA5MTk5NWIyY2IzN2Q2OWU2M2UyNzFjNjc3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWExZWY4MjNkMDVmMjIwYzYwN2NmYjEyOWEyYmRlZTI1OTMwODg2ZTBkMDFlMjlkNjJjMmU5OGYzN2FkMTZkMSJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L477-L477",
+          "version": "repo-lines-v1:sha256:df3819611c6a662ea3888d373443f8e39008758e64dcf3cb6ae73cf0eef6e396:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGYzODE5NjExYzZhNjYyZWEzODg4ZDM3MzQ0M2Y4ZTM5MDA4NzU4ZTY0ZGNmM2NiNmFlNzNjZjBlZWY2ZTM5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGYzODE5NjExYzZhNjYyZWEzODg4ZDM3MzQ0M2Y4ZTM5MDA4NzU4ZTY0ZGNmM2NiNmFlNzNjZjBlZWY2ZTM5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjk1OTI1MjJhNjM2YmZjMmJjODQ5NjkxNGJmYzA3ZTE2ZWU2M2M0YjhlMzNkNDZjYzg3YjA2N2MxOTJiMDhkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWU2YzAyNGE1MjFjNWJjMWE5NzViYmViY2I2NTdmMTQ3ZmI5MDkwYWI4YWI4Mjg3MjljYjk0OGMxY2Y5YzhhNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_236396e6ff714ac4bddcf8e91bee673f",
+      "statement": "findEnvelopes (the API path) shows a team envelope only when its visibility is within the caller's team-role threshold or the caller owns it; being a recipient does not widen access, and the team-email sender and recipient branches apply only when a team email is configured.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/find-envelopes.ts#L197-L229",
+          "version": "repo-lines-v1:sha256:a1e31e5604bf62dde3d4b136a0e78f28601cef9c359fce5738f9e2b0835a8106:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYjY4ZTJlZTk2MTQ3YzJmOTA4MmRhNmQ5ZDllNWMyNWVjOGU4YzA2MTdkZmMyNGY3ZjQ3MDg4MjUyZjU0MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYjZiMjZlMjYyNTczYTI1NTA4NGI5ZTA0N2IyODYwZTcyNjY4NzVmMmQyM2FkMzRiY2E3YzM4NDY0NDE5ZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0N2JlY2YxNTg2M2ZhZmYyZjRmODk2Mjk2Y2RiMWRiMzIyYTdiYzY0YWRlYTY2MTQ0YzZlZjZmYjRjN2I1NjkifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/envelope/find-envelopes.ts#L97-L102",
+          "version": "repo-lines-v1:sha256:c6b19d2ecda6e38a887a118bec14488391054456dfaceafd3ab0b43b79df82c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGViNDI3YTRiNTk0OGE5MmM5NDQ3NWI0YmFjZmQyNDliNGVmMzEyZTU1NDlhODNmZjYwOTgwMjQ5YmMzOWRlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTcyYTQyOTM4MmIyZTE0NzE4ZTBlMzdiMDU3MGE4YTE3MDI5OTFmY2Q4NDk4Y2Q4NDA2MGE4YmY0ZjA1MDE3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWZiMjg1NzQzMWU2YmEzZDQ3OTA0NTM4ZGQxN2UyNDA5ZDc3ZDhmNmYzMjM0NDIxZDBhY2E3MTc0YTM0MDAzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjk1MmIxOGM4ZTJjMWUzYjI1ZmVjZDJiOGY2ZGY3NWVmYzViOWNjYzkyZTVjMjQ5N2U2ZTM2NDAwNTE3N2YxMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_da85d9058d224531bb80d42b86663b0c",
+      "statement": "The UI document listing findDocuments adds a recipient-email branch to its visibility filter, so a direct recipient sees the envelope regardless of the team-role visibility threshold.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/find-documents.ts#L349-L359",
+          "version": "repo-lines-v1:sha256:a812bf36d3ac780e548027c090417879e05a92408dfd65964d6887ac4a7f27fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMjgyYWI5ZGEyOWZmMWUzZDI4MjMyMzJiODU3N2QyMTNiMDhjODMzMDMzNDM5ODM1OGQ1ZWNjOGZlMTFlZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNTkwMGQzMzAzZGUxNjE3MzQ0MThkZjZiM2IwMjBkNmY1MWE0MTNhOTI2OWMyY2E4ZDYzZGI0ZGIxM2UxNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNTQxNDRmODljZTQ1OGM1YjUyZGY4MDhiN2VjOTNkZTUzY2ZkNGE3MWJhZWIwODY1YWM5ODE4ZTgwMDlmNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyZTYxMzg1ZDVjMWM0ZGNlMDUzZmE3MzcyMjgzNjIyZmQ1MmQxZmZkYjRjODU2OTdiNDhiOGRhZjAyYTQwODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f8a44b2c7e34845bebda1719dd8cc71",
+      "statement": "Folder access uses Folder visibility plus allowedUserIds and allowedGroupIds; buildFolderAccessFilter lets team ADMINs use a plain visibility filter, and lets other members see a folder when it has no allow-lists and its visibility is within their tier, or when they are on the allow-list, own the folder, or belong to an allowed group.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/utils/folder-access.ts#L22-L50",
+          "version": "repo-lines-v1:sha256:84ceda0ec4d52332615cc39da20f0a6c8019f6bd190b1611e5e9f2dc654f8394:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzNWI5ZmYyOTM0MDFhNzFlNzAwNjIyMzAzMWFlYzhhZGRkZjI0OTQ2MWYxODExZDEzZTAzMTUxODQ1NjJmOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExMzJhMDdiM2ZiZWE3YjI5MGJlMDc3Y2E3MWRmNGUxYTQ3NTg4NzVhMjYyODQzYWI0ODIxMjMzNzA1Y2I0MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L426-L429",
+          "version": "repo-lines-v1:sha256:7e362e0af379f90b758c544d40d8340b35a65c25323d901ad761fce142ad9206:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ5M2VmZDNhMDc2OGZiODJiMmQ3NWZhNGVlYmFlZWY4ODBkODg1M2Y2NTRiYTEwY2Q0NDFhZDRjMzVkYzIwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRlZTViZTAwZGZkMGE1MGJjYjEzMzJkMWY1NzEzMjZkZTU3MDZlMzI0ZTUwNTMzMjM3MTAyNWJjMTNjZmQyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTUwNGRhYzI1MjVhMjQ4YmZlZTYwMTJmMmZjYjI5NzYyNzZiMDA5MTk5NWIyY2IzN2Q2OWU2M2UyNzFjNjc3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzVjZTE1MzcwNjQyZWE2NGIxN2QxOTczNGY4ZjhmOGMyODk3Y2JhYmY5Mzg1MmQwNTQxZGJkOTdmZWY4YmNjOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e8a532b13a743019c4af33f36b90e16",
+      "statement": "The folder access filter is applied to folder listing and lookup operations including find-folders, find-folders-internal, get-folder-by-id, get-folder-breadcrumbs, update-folder and delete-folder.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/folder/find-folders.ts#L19-L28",
+          "version": "repo-lines-v1:sha256:8df4fdf8408f0137da11e6d42e08f9e85f1111d5110619fabfeb60b5f75c468a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMTA4YWU1OTAwMGFiZTNjYTQ1OWY0MzA3ZTI5MmU0Nzc0YzJlNmRiZDQ2NGE3MTBmMGU3MDA0YmRlNGFjMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNzQ4ZDdlMGE2MjJiNTYxNDA2MmVjNzQ1NDM2MmYyMGU3NDE4ODkzYTQ3Y2ExMjE0YWExOTY1YmI5MzBmMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhZWVmNGMyNTNmMGU0MzljODNmNDgyMDhmZjcxODgyYjlhNDVjOGVhOTAwZmU3MDQyYWExZGEyZWJiMTQ1YWQifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/folder/get-folder-by-id.ts",
+          "version": "repo-file-v1:sha256:b5e90edce4c8c71a32c01a18d18000e2511425887d106c96611114c87653b413"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/folder/update-folder.ts",
+          "version": "repo-file-v1:sha256:d2f8f8056f676c428ad7b885328b89e5809671a05f45e3c14870647e236b3e53"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a0fcb6c102f4e53a3bc26850b8abd1d",
+      "statement": "Folder allow-lists are not applied to envelopes inside a folder: findEnvelopes, findDocuments and getStats filter by folderId and envelope visibility only, so a user who cannot browse a folder can still list its envelopes when the envelope's visibility admits them.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/find-documents.ts#L148-L160",
+          "version": "repo-lines-v1:sha256:e8794802315e4e5a08209c77a94af3c0813eb173f83fb6ab05112f6d9033aeb6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNjlmZGExNGNjOWMyOTMzMjllOGI0YTI4YjU1ZGVhMzRlMzNmYzBhYjNkZTdmNDU1YTE1OWZlODFjODNhNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMzE1NjkxNjU2YmE1OTAyYzBmMTc3OGUwODRjN2ZiZDg2MzNkMmNiZjRhYTU4OThmZWM1NTIyYjdhMjk5MTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0MGRkODZjOWY4NDYwOGZkNTQyN2I2ODBkN2U2ZmJjNTdjYTAwYzRkMjU1ZTJhNzc4ODFmNTFlZDg3Y2UzNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1NTQ0ODE0NGFmNTVlOGRiMmFkMjZlOWZjOTNhZWVkM2Q4MjUwODA4NzBiNTA1ZDY1MDM5ZDBiYzNhYWNkMTIifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/document/get-stats.ts#L105-L112",
+          "version": "repo-lines-v1:sha256:ce6a759bec7232d10d88fc56320681ece060af44ab56fe2bfd2fbd4505c635af:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc4ZTE4YjQ1MzkwNTNhNmNhODc1ZWE1Zjk1MDg3YTFjMzM5ZjNlYjYwOTJjYmM4YjFkMDZmMTAyMmY4N2QxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMzMTU2OTE2NTZiYTU5MDJjMGYxNzc4ZTA4NGM3ZmJkODYzM2QyY2JmNGFhNTg5OGZlYzU1MjJiN2EyOTkxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2YwMGEzMGZmNWRkYTY0NjMyYTA4ZWRhNjIxZjMxYzg0YTIxOTZmMjdhMmY3YWMzNGI5YzY4ZDk4OWQ2NTczNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU1NDQ4MTQ0YWY1NWU4ZGIyYWQyNmU5ZmM5M2FlZWQzZDgyNTA4MDg3MGI1MDVkNjUwMzlkMGJjM2FhY2QxMiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/envelope/find-envelopes.ts#L136-L146",
+          "version": "repo-lines-v1:sha256:e8732bb7cd105fb494d58928a2cf0f5027f8fb919b3bd6af77a2398b0c6eccf3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NTc0MWI1ZjE5ZTgyNDhkOTE3NDY4MzZlOTNiZDliOGI1NGI0NTlkMGE3ODkwMzBiNWMwZmFhMThiOTBhZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxYTE0NTQyMjdlMmU5MGVkNzI0NjFkOGFkZjFjMWI2MTQ0ZGU1MGUxM2ExN2UzYzgwOGI4ZDY0YmYzNTBhOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjY2I5OWZiOGM0MDkyNWQ1MWVkMTNlYTI5YzAzYTVjNjdlNGFlZTEyNjk1OGEwNmRhM2ViOWRjM2YzNDk3YjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_241a9313a2d84482938ffce4563f7dfa",
+      "statement": "mergeTeams runs in one Prisma transaction with a 30-second timeout: it requires MANAGE_ORGANISATION, requires every source team to belong to the organisation, resolves an existing destination (locking its row) or creates a new team with settings, and reparents source envelopes and folders to the destination.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/team/merge-teams.ts#L185-L290",
+          "version": "repo-lines-v1:sha256:d71af97e746509aa91fb7574f531059a6c9a9a9d4dc92a88ff0dca064cd6eba6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmYjU5MmRhYjM3MWFjM2FlYzIyNzZhM2U1NTgwMWU4YWRjZjZmOTYwM2UzMjJjOGY5NmY5YzgxYWY5MWZlN2YwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3MTdhZjExMDFjOTdiN2MyZjUyNTQwNzgyZTYzNGNjNDQ0MGYwZTk3MDM0MWU1MmY5NzUyMzExZDc4YjdkN2QwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3ZGM2ZDk2MmE0MGQ3N2EyNTdmOWIyZDIxYWNiMTI0MTQ4MTEwOGEwMTFiNjU5NDNiNmM2NmY1YjFhNjRiMjA2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyYWRmMDVkOTU5MWVkN2Y4YWViOGFhY2Y3MzQ2NGM5ZjM5ZmI5NmJkMzcwYzVhNDIyZDNkOWMzYzk4MWYxZTRjIn0"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/team/merge-teams.ts#L351-L354",
+          "version": "repo-lines-v1:sha256:3e8554801eb10b9ce71dad6de71b13da036ca08633977c8c65e42192c897e247:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBlYzJkMThlZGRiN2U4OTE1NWU4ZmIyOWI3MjYxZGNmZDQwMWY1YTg3MzZjYTFiZmU0NDZjMzllYzE2MjEyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlZjAxYmMwOGRiYzNiNjNlNGU3NWVhM2QyNmE1Yjk0MTg5MTg3N2UyN2FkODkxMzI5Yzg0MTFkN2Q4ZGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTBjY2FjMGRiZGZlMzBmMzE1ZWQ5NzJlY2U3MTc4MjNkNTg4YzliZmMzNjJmNzNhNzNiNWRmOWJiNjY1YzNlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ecf9f4bbe8354896b410e1be793a1539",
+      "statement": "During a team merge, non-INTERNAL_TEAM organisation groups from the source teams are attached to the destination with teamRole MEMBER (skipping groups already attached), so source team roles are not carried over; deleting source teams cascades their TeamGroup links.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/team/merge-teams.ts#L293-L326",
+          "version": "repo-lines-v1:sha256:521ab92fde46120131caf0a2bab9ae293dfd96f150826400fc18d1e18972f105:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwN2UzMjhlNWViMjU3ZTEyODRmNWVkMTg2YzdiMDRhYTRmYTZhZDgzMjMyZWZhNDQ4M2I3NTI0MDFkNWJkOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0ZjY4OTdlZjA5MGVkNjAzZDY3MjQ3ZmFiYjZiYWI0NzZmMDAzNWVlOWMxNGU5N2Y0ODBjZGNkMWExMTU5MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiY2I4OWI5ZWI2Nzk0MDgwYTQ0N2E0NzFjYWNjNmNlZjc2YmY1NDRjN2UxYTgwNTUzYjY1YTY3YjY5ZTU2Y2QifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L939-L944",
+          "version": "repo-lines-v1:sha256:6ec6352cde98afe47202215222637f6526ebea9023685fe19356a8c49cc3193d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E4NDJkNTc4NzNkOGRjMjQ4NmMxYTI1YzAyM2YxYzA2ZGQ1MDIxY2ZlYTE3NWUxODNkNTcwZGM0ZTgzYjIzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjlhOGFhNTAwNzY4ODUxODkzNzllMDVkOGE0ZDRhZTdlYzZmMmM4MmYzZDY4ZDBmNDc1ZDZmMGVhMzMwNjEwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjcyYzQwOGNkMTMyOTI4NTQxY2I5M2VkYjYwM2VhYjZhY2QxMTA0MGU0NzhhZGYwMmJhNzA2NWQ0OTMyZmJmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUzMTdkMDlmZGY2NDFiZjVmOWI4NzY1MGI0ZjUyMjg5ZGRlZmYwNmM1ZmQ0YmM4Y2ViMGU0NzkxYzMxOWYxNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7969ee8aae8e43bfb5c7fb5ae8f324e5",
+      "statement": "A team merge discards the source teams' webhooks, API tokens, team email and team global settings: the impact counts report them under discarding, and the source team deletion removes webhooks and API tokens by cascade.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/team/merge-teams.ts#L334-L341",
+          "version": "repo-lines-v1:sha256:095faa2d36f43690efb876292bc13d428f7449f82af5eb9d511300241cd3db6d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODMxZjQ1ZmYwYmE2ZWQ3ZjY1MTlhNTk1ODRkODc3NjcwMGEzYWNhNjM2NTg3M2Y5Zjg3ZDdiOTQ5YjJkOGIyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE3YWYxMTAxYzk3YjdjMmY1MjU0MDc4MmU2MzRjYzQ0NDBmMGU5NzAzNDFlNTJmOTc1MjMxMWQ3OGI3ZDdkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGM3NTM4ODgzY2ZiMjkyNmQ3NmMzOWYwYWUxMjdjMTIxODEyMzEyMTkzM2M3MWFlM2JhZjI5YjZhZmE5N2NhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzE4MWM5YzEwZmFiZTUyMThhNzRjYTU1YmFlNmY3ODNhZWExOWRkODRjZTY4MTNhNGUyNDYxNGI1YjNhNDdkZCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/team/merge-teams.ts#L62-L73",
+          "version": "repo-lines-v1:sha256:70a8340914022d2a6e24978f4a5b5246f4201bf14acef048d7f30a7d0402dae2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlNmFiNjk2NjYzMGRlOGQxNGViZWNjNDY0ZDg2NTQzNTc4NzYyMWIxMGY5M2ZlOGU0ODE0ZGU1MjFmOTk1YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTBlYjZjY2RiMGZlZmNjM2M5YTg4M2M4NzljOTg2NmJlMzM5MzFjYWFhYmYzNjYyZDdhYzRjNDEzZWM4YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1ZjRmNTA2NTQ4YjNjODA0M2FmMzhlNTY4NDhjMWZkMDViNjAxYzZiYzM2MmJjZjFmMzhlN2ViM2Q0OWVlMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkNGVhMTQ1OGQwOWI2ZjA1YWE2ZDFkMmNkNGJlYjMzNmZhNzQ1ODQ3OWRkMzZiOTgwNTkwNGU5OGNjZGM2MGYifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/migrations/20240221055920_support_team_tokens/migration.sql#L6-L6",
+          "version": "repo-lines-v1:sha256:5792321f6176bd22de401b550bfce693f3f2c64ae34b5acaf3f39d1526d01739:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc5MjMyMWY2MTc2YmQyMmRlNDAxYjU1MGJmY2U2OTNmM2YyYzY0YWUzNGI1YWNhZjNmMzlkMTUyNmQwMTczOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc5MjMyMWY2MTc2YmQyMmRlNDAxYjU1MGJmY2U2OTNmM2YyYzY0YWUzNGI1YWNhZjNmMzlkMTUyNmQwMTczOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzEzY2Y4NGIxYzUxYTRiYmU0Njc3MDdjMGQ2OTAzMWMyOGQwNWY3ZWRkODU2MDQ1ZDFhZWUxNzZjNDRlMzkyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/migrations/20240227023747_add_team_webhooks/migration.sql#L5-L5",
+          "version": "repo-lines-v1:sha256:c767a6ce1fb552d54d43dd275105ff3bf2b8f7a5aab6e81cedc23fea03c277eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc2N2E2Y2UxZmI1NTJkNTRkNDNkZDI3NTEwNWZmM2JmMmI4ZjdhNWFhYjZlODFjZWRjMjNmZWEwM2MyNzdlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc2N2E2Y2UxZmI1NTJkNTRkNDNkZDI3NTEwNWZmM2JmMmI4ZjdhNWFhYjZlODFjZWRjMjNmZWEwM2MyNzdlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg4YTQxN2M3ZDdjNWU1Mzk4ZDliN2E4M2Q0NTNkZDJmYjJjNTI0NTAyNDc3YTc1NTBhZThmNzY1MTU2Yjk1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_34670e8d7baf49a4a4063a906d1d105a",
+      "statement": "The team merge preview (mergeTeamsPreview) checks MANAGE_ORGANISATION and source and destination membership and returns impact counts without writing; the team.merge and team.mergePreview tRPC routes are plain authenticatedProcedure calls that perform no role check themselves, so the organisation role check lives in the library functions, not the route.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/team/merge-teams.ts#L108-L126",
+          "version": "repo-lines-v1:sha256:a9c5049b0dda126764bc2ea423df53b12562fab0866095d660d2281d0d92aa64:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYjkwZGI1YmZjYjYwODc5ZWIzNTdmNTYxM2QzZWE5ZDc0M2QzMzA2NWFkZGQzNmNlZGRmMWZkOWU5N2FkNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMThkYzIxNGFiZGEwZTdmYmQ5OWFhNGVlZTY0MGVhMjY0ZmZkMmJhNGYxYTcyYjBhYzZlMTkwMWE4MGFhMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwMzkwOTA5YmFhZDdhNDg1ZTJiOWMwZjZkOWE0OTI2ZWZiMDE5ZTliNmVlZGNlYzQ1MDA1ZTY4MGU5MWMzNTYifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/team-router/merge-teams-preview.ts#L11-L27",
+          "version": "repo-lines-v1:sha256:e8dd6ee982d4479a1bae3e0ad3d53bfc8e91a65b3787fac6700c5428778d3a3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMzY2OWNjMTNiYjg2ZTc3YTkwYmFiM2MzNGVkOGQwMDkxY2RmMzFhMmZhZTJlNWMxMDY1M2RlZDhhMmM4ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkZmVjMjMxM2U5ZDEzZGI3ZDhhOTkwM2QwYjViM2MzNmI3ZTdmZTM0Mjk0NGIyYTk1ZGVlNjBkNTc5ZDk2ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/team-router/merge-teams.ts#L8-L26",
+          "version": "repo-lines-v1:sha256:7b496ab977efdfe8b60a15a3a63fa652b8464f70193afa2521c18d83979d7354:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MDE3ZGE4YjU0M2MwYmQ1YzVlZmZiNzBhY2M1NThlMjA2NzViZDE3YjU5ZWE1Yjg4MzE5MmIzNjllMTgwNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzNDI4ODk5MDEzMmMzNjNlNmNjMWI4YjM1YTc2MzRiM2Y5ZmZkYzUxZWQzNWQzYTgwMGFjZDhkNjg0Mjg3OTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_abfacd87322c4940b3924e7575cf9a79",
+      "statement": "The final step of mergeTeams deletes every INTERNAL_TEAM organisation group with no team links without an organisationId filter, whereas deleteTeam scopes the equivalent orphan cleanup to the team's organisation.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/team/delete-team.ts#L85-L94",
+          "version": "repo-lines-v1:sha256:0cf155396278df675247ea64b0cfbdd460ee51f8862b10b33f957340f7a66301:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNzcyMTJiOWI5OTcyMTJhYWIzYzI5Y2Q3ZWI5ZGViODk4NjVkYjNmN2MwMWIwNzliZmMzZDg0MGMxYjViMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1YWNkNjZiMTlkOGY5YTg0NjY3M2RjYzNmYjlmNzIyNTRjYzhkNzIxZmRmNDkzYWFiZmJhZmU2YzJkNWM5ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzZDIwMzg3MGQyOTBkODk0Y2RhYWIxNjFmYWZjNmVjNzIyZDk5MDI3NDJhMjlhMmE5ZWYwZjdlMmZhMWE1ZjMifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/team/merge-teams.ts#L343-L349",
+          "version": "repo-lines-v1:sha256:d912d80db7eb78bf51ba5e6e5ba2acada6fee03d20d5971cd9fb59e2a02bcff7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ5NjQ4ZjA0ZThmN2FlOTQ2ZDg4ZWM5N2NmZWNhMzYyOThmOWRlZWY4NmVjZjY1MjYwZTExZjJmZjA1MThhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE3YWYxMTAxYzk3YjdjMmY1MjU0MDc4MmU2MzRjYzQ0NDBmMGU5NzAzNDFlNTJmOTc1MjMxMWQ3OGI3ZDdkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhiYjYyMmM2NDI5ZWNjNjI1NWZhODcyM2FlMjhmMDg1YTQ0ZDMwZmQyNzViMzZlNmFlYWZkYzA2NjgzZGVkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2E4OTVjZTkxODNkZjEwNjJmNzM4MDc2MDFhYjQ4ZTJlODUyNzc4YWI1Y2NlNGY0ODYwYTJmOTFmMGViZTJkYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8e00a9848c44a5d9539eb8d0135408e",
+      "statement": "Team merge has unit tests with mocked Prisma for impact counting, group deduplication, organisation validation and rejection of an empty source set, and the app-tests e2e teams suite has no merge spec.",
+      "evidence": [
+        {
+          "resource": "repo://packages/app-tests/e2e/teams/manage-team.spec.ts",
+          "version": "repo-file-v1:sha256:2ff1e8b3ff7c0de3fc3a788d5de01173e3f59a12dd65e6d9e00f68c877c05200"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/team/merge-teams.test.ts#L154-L228",
+          "version": "repo-lines-v1:sha256:92215e0f18ce59ca0761b7d3da0c9808015d18150167822ac67b043a29a9b947:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNzJkODUwM2ZmNGE5N2Y2ZTYxMmZkY2QzZDcxMGVkODY2N2U5Y2QzNzlmNDI5YzY2ZDIwMTk5NjAzZTBkNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViYmY1YzQ0Njg3NWYxYjk0OGEzYmIwMTg2ODNiMWVhYzkwN2ExNzU1MWU4MzE3OTFjMWM1YjgwMzdlNDAzYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa8c5a0bceb645bab541db8ba3e73d1f",
+      "statement": "The team merge dialog is wired into the organisation teams settings route.",
+      "evidence": [
+        {
+          "resource": "repo://apps/remix/app/components/dialogs/team-merge-dialog.tsx",
+          "version": "repo-file-v1:sha256:a52e5118e8e9847b5e35cbc5ae35fd476ed3466fbb0b276600a2d039c340f3d1"
+        },
+        {
+          "resource": "repo://apps/remix/app/routes/_authenticated%2B/o.%24orgUrl.settings.teams.tsx",
+          "version": "repo-file-v1:sha256:631ff143ee3586cdaa35af59624eaccd01acba7904146982abb4e80360efc1c8"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b974501367d47f892df23f7232fd40d",
+      "statement": "In this self-hosted build, getServerLimits ignores the user and team and always returns SELFHOSTED_PLAN_LIMITS, where documents, recipients and direct templates are unlimited, and the same function is used by document, envelope, template and API v1 code to compute remaining quota.",
+      "evidence": [
+        {
+          "resource": "repo://packages/ee/server-only/limits/constants.ts#L15-L19",
+          "version": "repo-lines-v1:sha256:2fed16c2b8916cd3d33924a2948827d4765bd25e6c2a89b3ad389ffd0f2821ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdlMTk0ZDZjZTMzNmFiZjExNTRiYWNlNWQ2YjA0MjA1ZGQ3MWY0NTI2NzNiODU0NTZhNzQ4OTIxOGJkOWE0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzQ4YjhkNmM3NGNlMDJmOGIzMmQzMDk4NjFlMTkxNTliOTUyYjg3MjA2NjllYjAyMDdjZmIwNDNiZDZlMzM1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGE3NGQzM2EwYThjMjMyMTg3MjFhZjA1NDdiMjdhMjlhNzM0MzllMWU2NDcwZWM4YmUwNDkwNzE5NGRiY2I1NSJ9"
+        },
+        {
+          "resource": "repo://packages/ee/server-only/limits/server.ts#L11-L19",
+          "version": "repo-lines-v1:sha256:aea4c801458937971d78f3ab97b3269272c5e8ac7728f1fce0522b1de144ded9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc5ZGEzN2IzNzhiOGY3ZmE5NDk2ZmZhNzAwODI4MzA3YThjMWIxNjQ4YWEyMmFlOWRmMDY0ZGQ1NzE4NDE3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTYyYmQ3NzFkOWZkZDU0ZGM5MTNkYTVjYWUwYjI1YzAwZTdmMDdiMjdmYjBmYThjOTM0MDk5YTEzM2ZiNDUxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/document-router/create-document.ts#L60-L60",
+          "version": "repo-lines-v1:sha256:e1b9b9eaeeadc66d9f9eb058f51021bc89758e9708f792824253b5ef7d975dc1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTFiOWI5ZWFlZWFkYzY2ZDlmOWViMDU4ZjUxMDIxYmM4OTc1OGU5NzA4Zjc5MjgyNDI1M2I1ZWY3ZDk3NWRjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTFiOWI5ZWFlZWFkYzY2ZDlmOWViMDU4ZjUxMDIxYmM4OTc1OGU5NzA4Zjc5MjgyNDI1M2I1ZWY3ZDk3NWRjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzVhY2Q2NmIxOWQ4ZjlhODQ2NjczZGNjM2ZiOWY3MjI1NGNjOGQ3MjFmZGY0OTNhYWJmYmFmZTZjMmQ1YzlkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGE1YjZiOTkxZjg1MmMyZTQ5ZWFmYzg4MWQ4MTgyZTNkMTg1OWY3MDY4NjhmZTdhMmI0ZDY1Y2VlOTAxYTdjMSJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/template-router/router.ts#L577-L577",
+          "version": "repo-lines-v1:sha256:52d9ab574034653b1363c855752deebd20dce8a83b7a93d4a1ef1d3713d67d38:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJkOWFiNTc0MDM0NjUzYjEzNjNjODU1NzUyZGVlYmQyMGRjZThhODNiN2E5M2Q0YTFlZjFkMzcxM2Q2N2QzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJkOWFiNTc0MDM0NjUzYjEzNjNjODU1NzUyZGVlYmQyMGRjZThhODNiN2E5M2Q0YTFlZjFkMzcxM2Q2N2QzOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTBjY2FjMGRiZGZlMzBmMzE1ZWQ5NzJlY2U3MTc4MjNkNTg4YzliZmMzNjJmNzNhNzNiNWRmOWJiNjY1YzNlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGYwN2Y5NDRhYWI2ZTc5NDEzNjllN2JkZmEwMGQxZjUwN2YyMjljM2VhY2UwZGQxYmUwN2Q5MzdkNWM5NDIxOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4fb63112cec4fd886c2a1f052702309",
+      "statement": "The limits HTTP handler reads the team id from a team-id request header, not x-team-id, and rejects requests without a numeric team id, while the tRPC client and context use x-team-id.",
+      "evidence": [
+        {
+          "resource": "repo://packages/ee/server-only/limits/handler.ts#L11-L21",
+          "version": "repo-lines-v1:sha256:41c99fcae8ecec7a6d61d1d8ba62f44f9c5ad5f4a9f725737e142188cb8a1551:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZTgyOWFkZmE1YTkzYjdlMTFiODI2Mjk5ZDBmMDQ0MTdiYTQ1ZmEzOGUyNmM5ZjAwMjkwMmE4NjUwYjk2YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmODk3ZTc0Mjc2ZTZhMmJkYTkyM2EzOTY2MmU4NzdlZDEyNzhjZWFlZDM5M2I5ZDgxMWUzNTEwZTllYWM0NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5NTY1NGY3NTNiODAxNzUzNTMzYTdkZGI5MjFhMzkxNzVjMWZiMWJkYWE0NTkwNTViNjc3Nzk1YWMxYmQ5MTgifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/client/index.ts#L14-L22",
+          "version": "repo-lines-v1:sha256:6715fce2462f98feadb0345dd39e9690129a0c99eedc0bf10eb96d4b42113276:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRiODljNGM2MzZjNjk0ODBhMjUxNGU0NmRhY2NkMjNiOGJiNGE3M2E3ZGQ0ZmM2M2JkMWQ1NjhmOWQ2MzllZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU2NzNhYmQ0NTdhOTdlZWExN2E2MDA2MmViMGZhZWE2YmRmMDk0ODY4Y2M2YjhmOGMwZWJkYTJmNjFlZDQyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE1Y2VhZTI5MjllZTU5MjU5ZmE5YzE2Yjk0ZDlmNjkzOTFlMThhNThjZDljM2E4ZTFiOWQ3OGUzOTBjOTEzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjY3NjBhODIzOGNlMDQyM2FjY2YxZmExMTY3MWQzOGM2ZWU5OThkMWJlMzMxY2I3MDJhOGY5ODFjYjBlNjRmMyJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/context.ts#L33-L33",
+          "version": "repo-lines-v1:sha256:63161e4aa9ff47c8d0f1cb084d3364fd519619d56fd9e798ec37089302c6ac0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjMxNjFlNGFhOWZmNDdjOGQwZjFjYjA4NGQzMzY0ZmQ1MTk2MTlkNTZmZDllNzk4ZWMzNzA4OTMwMmM2YWMwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjMxNjFlNGFhOWZmNDdjOGQwZjFjYjA4NGQzMzY0ZmQ1MTk2MTlkNTZmZDllNzk4ZWMzNzA4OTMwMmM2YWMwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzJjNGEwNGQ0MGJkYjgxNzM1ODIzYzczYmJkYTQyMTFmY2VhZTg5M2RjNmFmZWY1OTIwNTNmNzVmNGNlZTYxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTIwMGM5Y2VmNzYzODkzNjg0MmQxNzFmOGYyNzVhMGE4MWM5MGQ5ZWMxN2YyYzg3NzI5NzhkODRhZTllMmU2MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_44923c8f50a64922a6a818239297a27b",
+      "statement": "PSD401 is a hardcoded organisation id, org_psd401district, exported from the psd401 constants module.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/constants/psd401.ts#L4-L4",
+          "version": "repo-lines-v1:sha256:f1213e9550e5432e79b625c45c5235ec90f788efd6457aa17ceb5b9a770ecfd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjEyMTNlOTU1MGU1NDMyZTc5YjYyNWM0NWM1MjM1ZWM5MGY3ODhlZmQ2NDU3YWExN2NlYjViOWE3NzBlY2ZkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjEyMTNlOTU1MGU1NDMyZTc5YjYyNWM0NWM1MjM1ZWM5MGY3ODhlZmQ2NDU3YWExN2NlYjViOWE3NzBlY2ZkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTk4NjA1NmZlNjJiMDM2OWExMmI5MzljNGU0MDM3NDFiMjI3ZDcxNGQwNDk4Y2QzMzdlMTJjZmIxZTljNTdhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjIwN2M4ZjFjZmNlYjBkZTI3N2UyZjUzYTRjNTlkMDZkNmFmMGJhMDdkMTY1NjUxZTkyNjBkMTRmYTBjYzM1MiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-14T08:15:33.500Z"
+  }
+}

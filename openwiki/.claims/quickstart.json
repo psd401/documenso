@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:aba4bde2a43c9c2f7613f7e17cebcd0e1387ca0170845c07468a18aa4afb2bdb",
+  "claims": [
+    {
+      "id": "claim_71c9126e6d8747beadb1bdd67456e7ef",
+      "statement": "The root package.json defines no plain `test` script; unit and integration tests are run per package, for example `npm run test -w @documenso/lib` runs `vitest run` in packages/lib, so `npm run test` at the root is not a valid command.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L9-L43",
+          "version": "repo-lines-v1:sha256:a831299333dec642aff03e063a08dcf5d609fa20ba85cc79b6455aa682c4e23a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ODMzZDU5NDljMDNhNDBjYTk1MjQ5MTYxMGE2NjU5NjQ0YjNhYTQ2NjM2MmY3OTkwMjBkYmYxOTgxNTQ3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5NjgxMDIwNTQ0ZTJmNmJjN2UyYzI3NDVmNzYyZDBmOTE1MWVmNzhhZGQ3MTQ3N2I2YzA4ZjQ0OWU1MTVhOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2NjM1NTViZjBhNjI0MDRmNjczYmI4YTljYmJkMjkwNmU1ZjA5YTkzNGQ3Zjk5YWY4Y2Y4NmI5ZTEzMjQ3NjEifQ"
+        },
+        {
+          "resource": "repo://packages/lib/package.json",
+          "version": "repo-file-v1:sha256:b105608a5d0f45cef4518da2723d67d77aded05802d9e7c3df6535669fd6fcbd"
+        }
+      ]
+    },
+    {
+      "id": "claim_5028c3fdb87c4be8a5d8200a4b00cd5c",
+      "statement": "The root package.json has no `test:e2e` script; Playwright E2E runs through `npm run test:e2e -w @documenso/app-tests`, which uses start-server-and-test to launch the Remix server and then `playwright test`.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:bc74df38a4005a254c238762af3e2e2918bbae115093d2cf9b66dde8c88be534"
+        },
+        {
+          "resource": "repo://packages/app-tests/package.json#L8-L10",
+          "version": "repo-lines-v1:sha256:86a40cbc5bd3c7ca9fe823f1e51c01ef8fa2969fc7855b594c0a73c8f183c9e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZmNTJkMjY1MmQ1YzIwNDMzODBhOWQ2MDEzMWE0YjNhNWFlYTljMTc3ODIxZDQ3YjgwMDYzY2RhMjI1ZGU2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA1ZTNhYzZhN2YxMWY2NzlhMDQ3MTFiNmM4M2I4ODJjZDNlY2NiMmYxMmQyMTBiMjlkMWEwMmU4ZWE4ZDFlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDUwZDg4YmY1MDk2MjY0MzAwY2M0MDVkZWYxZWY1ZTM3NTdhYmQ3MTc5ODU2MTI3YzJmNDQ2MTAzMzU0YWE0YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmU3NDlhOTViOWFjYmJkMmZhMzEwMjg0NTc0NDc2ZGYxYjM2NWM0NDQ4NzAyZGU3ZTU4M2Q2NzNhMWYwZGQ5NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e80e32af22a4c959bee9898896a8cd7",
+      "statement": "The E2E script serves the built Remix app: `npm run start -w @documenso/remix` runs `node build/server/main.js`, so a Remix build must exist before `test:e2e` can pass, and CI runs `npm run ci` (build of @documenso/remix followed by test:e2e).",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/e2e-tests.yml#L38-L51",
+          "version": "repo-lines-v1:sha256:f27547a659a92e1780dc37ac386a0a16ab920b717588356a894ec7c25f680fea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMzQ4ODRiYWE2YjJmMGMxMmI2MzczYmJhNTFhYmVlMWUwYWVmODNiZTA0ZDMwNWQ5NzZmNWUyZWM2NDBhY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4YWFkNDA3NDgzMDk1NTc2MGFiMzM1YjUwNTFjNzRmNTE5NTBlYzg3MmUyMWRhMDllYTU2YzI4M2UxZGIwNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwZTFiZjc0Mzc0NTFmOTYxYTBlYmU2Y2Y0ZGU3YTUxODFiMTlhODFjMWE3NWMzNWZlNTc4ZDIwNGU3ODExZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2NmIwMWRhMDgwNzAyZDkyNDdiYTQ1N2ViOTIwOTNlMmE0MjhlNDNiZWJiMzI3Mjg2NDgyMWNjZDYxNDRmYTMifQ"
+        },
+        {
+          "resource": "repo://apps/remix/package.json",
+          "version": "repo-file-v1:sha256:14f3b50babf7553d126f7507df635157ee5020f64d17ae4757060416f7348aaf"
+        },
+        {
+          "resource": "repo://package.json#L28-L28",
+          "version": "repo-lines-v1:sha256:fc3c4cb052cf88a1af124d754c35642134f7a3ee78b653a6a8bd27381e1d2569:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmMzYzRjYjA1MmNmODhhMWFmMTI0ZDc1NGMzNTY0MjEzNGY3YTNlZTc4YjY1M2E2YThiZDI3MzgxZTFkMjU2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmMzYzRjYjA1MmNmODhhMWFmMTI0ZDc1NGMzNTY0MjEzNGY3YTNlZTc4YjY1M2E2YThiZDI3MzgxZTFkMjU2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTlkZDI1NzZiNTNhYjg2YzY2NTA4NWUwNWQwMzcyOWZkOWU3NWZkNWFiZGVlZjhiN2E2MWRkODFkMDEzNGE4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWVmMDRlMGI1NGJkNDFjNTRiZmM4YjQ2MzA5OGY5Nzc4MjI2ZjgxMDk0NDg4NzQ1MDhiMWZhYzEzODYxZTMyOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_813c684aae584cfab923bcce88528087",
+      "statement": "The packages/lib vitest configuration defines two projects: `unit` includes *.test.ts and excludes integration tests with a 5-second timeout, and `integration` includes *.integration.test.ts with a 60-second test timeout and 30-second hook timeout.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/vitest.config.ts#L10-L31",
+          "version": "repo-lines-v1:sha256:800ba528571d435507e645b9015fa13ecb5ccedcde8ccbb3cac50d6710612c68:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MzZkZjdhNWEzYWFmMTgwY2ZmZDFkNjVjNjQ2ZWY2YWVhMzUyY2MyNzc3NDY4NjE5OWNkOGZiM2U4OTljN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2M2Q1MzVjZTM4MDYzZDZiNGM1MWQ4YzM4NmE3ZjliM2U1ODBhMTRhMTBjMDdiMTk4ZGZhZjE5YzkzYTNiZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxNGM0ZGYyNjVjMzc3MzRiZDc3ODk4NTU4YTk5M2Y2YWMwOTM0ZmViNjYxZThhZjliYTc2YmJhZDlhZjY2Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4M2MwM2ZiZGY5YjM0NmFhNTUyNzg2YjVlZWJiM2FhZDRmYWM4M2FiOWU1YzZiNWQ1MTVhM2ViNTljZWVkNTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8eeeb52450924e3192db6cae8fa1a1a0",
+      "statement": "Integration tests that require system binaries skip themselves when the binary is not on PATH: `binaryExists` runs `which <name>` and tests wrap themselves in `describe.skipIf(!binaryExists(...))`, so a skipped suite does not prove the LibreOffice or qpdf path works.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/utils/convert-to-pdf.integration.test.ts#L13-L13",
+          "version": "repo-lines-v1:sha256:e9e902b640e69a81701e5dfb6603321e7801cf70d176c6b26077fde3aa7ba89f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTllOTAyYjY0MGU2OWE4MTcwMWU1ZGZiNjYwMzMyMWU3ODAxY2Y3MGQxNzZjNmIyNjA3N2ZkZTNhYTdiYTg5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTllOTAyYjY0MGU2OWE4MTcwMWU1ZGZiNjYwMzMyMWU3ODAxY2Y3MGQxNzZjNmIyNjA3N2ZkZTNhYTdiYTg5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgxZjgxZWZjZDAyN2Y4ZjNkNGMyZjQzNWVlYjMzY2Y1ZTUyZDBhMDE2YmJjNjZhODNmMGRjZTA0MmZhZDEwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDNlOTFmOTMzZjllNDA3ZDQ4ZjNmOTJkMjg3NjU1ZTljZjVjOWRjMmNmZTI5OWFlYzE4MDkyYmExMmY5OTkyYiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/utils/test-helpers.ts#L5-L17",
+          "version": "repo-lines-v1:sha256:1629d962be873b0959734cb03017fa3b1a4adfea372ec9282bd7d3ce796d5c91:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NTU1ODI5MjZhYTkwYzUxOTQyOTZiY2RmMjczZjYyZDFiZDA0ZGExZmFiYzNjYzY0MTQzMjgzYjE2ODc5ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_34d2a10d106c4d68ad613b6a3ee8a4fb",
+      "statement": "The Playwright configuration runs three projects: `api` for e2e/api specs with 10 workers, a serial `license` project for license specs that share a license file, and a `ui` project for all other specs; the default fixture logs in by email and password as example@documenso.com with password 'password', bypassing Google OAuth.",
+      "evidence": [
+        {
+          "resource": "repo://packages/app-tests/e2e/fixtures/authentication.ts#L15-L20",
+          "version": "repo-lines-v1:sha256:144bf70c84a39193a7508134a451ebeedb1b59112882fc09faf6e1a092668d91:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U5NGQ5ZDMxNmJlNTc3ZjBjMDI2YTI1NmVjMmE0MjhlZWVlZDBjMzczODc2NTMwMjM3NTU1ZWJhMTBmNDE3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODBhNTUzN2Y0YWZjYzYwOWIwZWU5ZWY3ODkzODhlODFjYWI2MTUzZmU2Mzc2Y2Q0MGVhMDUyZTFlZDgzODU1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM1NzNhMjkyYzA4YTdjMWFlMmRmYWVmNzI5MmQzYmNmMmNmMWIzMDNkNGUxYzdmOGVjMmQ3MWIzMDQ2MGExOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU2ZjAxOWNiZjlkYjMxMmNmM2QyZmJiMDc3NGE4NjZlYTFmM2UwM2E0Mzg2Njg3OGVhZGQ0NmQwNWQ4YmM5OCJ9"
+        },
+        {
+          "resource": "repo://packages/app-tests/playwright.config.ts#L79-L106",
+          "version": "repo-lines-v1:sha256:8011eb3ccf104e6a68d6dfa79a66e77b6314eeef918b26cd9bc8912acbdb6e5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhODE1MmM0YTRiMzFkZjE2YTJlYzc1YWM2YTIxOThiNDZlZjMzMWU1Y2M1ZjUwYWZiMjViYjQxODJiODMyYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmZWRhNTgyYzliZWM3OWI0NzRkYjZlYzFmYjVhZGJiZjQ0YjljMDBjOTM0ZGYyN2EzZDUxMjdmMTgwYTZmNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5N2UxMzY3ODEyN2RlNTZhNzZiYjdlOTNmYjIwOWU2YWEyYjlhZDcyMmQ2YzJlZmE5YWU2MTU0ODVkMDM3NDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10f08a0e44ce400c9ad50e330fd5284d",
+      "statement": "The dev compose file starts Postgres 15 on host port 54320, Inbucket for SMTP catching, Redis 8 on host port 63790, and a Gotenberg service on host port 3005 with HTTP basic auth enabled; MinIO is only started under the opt-in `s3` compose profile, and PSD401 stores uploads in the database.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/e2e-tests.yml#L47-L48",
+          "version": "repo-lines-v1:sha256:5a96c972de1bc5e8a7a72fe01b5f28ffcb0a9ef2ced2857c4a9ee04d73c5d3ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiZDNlNDE0YmI1MDA1NzQ5ZTc4YzA4ZjNiMTk5ZmJkODg5NDM0MjUwM2JhYzAzNTkwYzJlZTRhMTk2MTVhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAzMGZkZjk4NGU2ZThhMmM4YjY1NmFjMDdkM2FkNmJlODhhODJkM2ZhZWI5YTUyMDk4N2NiYzQ5NjE0MjlhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTgxYmE3OTZiZjljMTFjYjViZmZhMDIxNGVlYjhkZDUwNGI2YjQzMzU3YjhkZWQxYmJjMDFiNDU5OTdiMzI3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQyNDQ4NGFkMWZiZDA0YWE1ZmM0M2Q5OTlhODIzMDYxODUzNTZhYTg0ZGU4YzQ0YmU2NWIyOGJlZTM5NGJhYSJ9"
+        },
+        {
+          "resource": "repo://docker/development/compose.yml#L4-L62",
+          "version": "repo-lines-v1:sha256:29cbf6cbee4a04e8dcdac9ab58c6fc8cf92e6169389a2c7350c09f4f2b06d1d6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjZTBmZTRhNTM2ZWI1ZDFlYmUyZjY5ODVlODRiYThiYjk2ZDI2NGVjZjAzYWQ3YWZmZmU5ZWQxYmRhYThlNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNjk0MjlhMmRiOWE4YjM0YmM4MDkyY2UyMmEyOTkyZjA0MjY3ODQ0OThjM2M3OTM1MWUwNjU5MWVjMDNjNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllYWVkMjgzZGY5NGMxZDc3YmU3NTY0YWU2MGVjNzRiZGI3ZWI4Y2QxZTExMzkyN2E4NTIzZTg0NTM2YzgzM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3OTIwOTUwN2JiZTc1ZmYzMmRlOTc4ODc3Zjg2MmE5MTM2NmQ3ZWMyMDZmODJhNmQ2ZTE3OTIwNGE0YTQ2MTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f838f8e921b4d2499677b118895c430",
+      "statement": "The root npm scripts chain local setup: `dx` runs `npm ci`, `dx:up` (docker compose up for docker/development/compose.yml), `prisma:migrate-dev`, and `prisma:seed`; `d` runs `dx`, then `translate:compile`, then `dev`, which starts the Remix dev server through turbo.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L12-L26",
+          "version": "repo-lines-v1:sha256:b4fe7317f24989d903e81aaf337a604e4056fdcaf41a2f5747cff945640d14d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjNDE3ZWUxNjkwODZkNzI4ZDYyODA2NTU1YzQwMDE2OTZjYTAzMGZiODUwZWFjOGM5N2UzNmI1ZTU2YzVmYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NmI2YjE5MWQyY2JhZDRmNWEwODllMmUzMGJhZjQwYWRmMDdlNzUxZTBhOTY1NGM5ZDUzYzFjOTgyMTg4ZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiNzgzMzUwZmJjYjVkNzg2YTdlODUyOTE3NzQ1ZGYxMmM5ZGRiNGZmMGExOWQ3ZjEwOWIwOTM5ZWFjODQ5MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0N2Y2YzUwZGU2Mjk2ZTM2NjllYTRhZTNmN2RiZDk4OGI3Yzg4MDMxYTU4NjZmYmUzOTk5NWU2OTNlZTE3NGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4764e53836e0407e9c07908e2c4e9623",
+      "statement": "The root package.json requires Node >=24.0.0 and npm >=11.17.0 and pins packageManager to npm@11.19.1, while the repository also contains a bun.lock; the project scripts and CI invoke npm.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L5-L14",
+          "version": "repo-lines-v1:sha256:e91ce39ce561e57c0a0792a4ddfa6926908be12dd20f2204c49627bb59ba1cc4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxNjkyZjY0Y2IzYjFlNjEwNTM2OThmOTQ1NWZjMDE3OGVkNTAyY2YzMjZmZTBmNzYzZGQ0NDI4YjE1YjY1MmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjODkyYWZiNGNiNDFlNzNkNWJiMzM3YmNmODFmZjZlYjQwYWNmZWUwOTM4N2NlZDBlODhiMGJhNmU3NGM2YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyZGRmZGMyNTkwZmQ0NWJiM2YxNDkwMGU2YTVkNjA0ZWQzMWQ0ZTBkYzZkNGIzMDg1MGFmMWFiOGNhNzE2ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNTE4Y2EzNzRhOWI1YmU0MjI0Mjk0ZWY4NjA2MmU5ZDMyZWJhZTJjYzRhMWUxZTI4NDMwNTM5MzhkZTlhYzMifQ"
+        },
+        {
+          "resource": "repo://package.json#L44-L48",
+          "version": "repo-lines-v1:sha256:138ed1a33f699ecde120bf035aafc3609cd43b81e92d4918908b00fe3161a685:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY4YjI3NzI0NzIyZTAyOGIwODVlMmQzODEyOTE4OWViN2IxZmUzZjQ4MzVjNTk2YjM2ZjQxYmIzNDY1YTdmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTg5Y2MzMGZiNmQ2YmI1MTZkNTRkOWE0MmIxMTg2NjJkNGZiMmU1MjRkMDdkZTIyOGQwZjA5M2M5YmE0ZDEzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmY4ZjVhNzc5YmVlY2Y0NmQ5ZWNiMTBmODdiNDNhM2JhZjM1MmFiNzEwZjE1OTliYzM5NTA2ZTMyZjVkNGRhYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4df7570f8c7942929517c13e239b5d82",
+      "statement": "The deploy/docker-compose.dev.yml stack builds the production docker/Dockerfile image, runs Postgres 17 and Inbucket, enables billing with NEXT_PUBLIC_FEATURE_BILLING_ENABLED so enterprise feature gates can be exercised, and embeds hard-coded development secrets that must not be reused in production.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/docker-compose.dev.yml#L3-L56",
+          "version": "repo-lines-v1:sha256:59cd3e7495a35febd0e5ba36c0bbb31008200393fc0eda61833dc6e23efe1ef3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzNmY2NkYzk5ZWE4MzU5NjdjN2RlZTdlZmJlZDFmM2NhODcyNjBkOTI5MzE4NTBmZGQ2NmRhOGNiMTJmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NGQzOTZiZmIzYzdmN2JlMzJmMDk4MzIyNzAzMGJiNzE4NGYzNzYyYzljN2Y1Njc4YWM2NWZiZTkxMjA2MzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4NzQxNjllMWFkYzY4YTU2NTM2N2JhYTk5ZDY5OGFiNWZkM2UwNmM4ODZkMWQ3MDI2YzQzZjgwZDk3ZWQzZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwM2UwNDY5OGRmODIwYTdkMDkzNDk4MDA2ZjBlNTUxMDk1YjI4NDZiMDk0ODEwNWYwZWNiMGU4ZTlkYWQ1MWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b58f66dbd60741d5844a5b551e56835e",
+      "statement": "Office document uploads (.docx and .doc) are converted by convertToPdf, which runs a local soffice binary located through findBinary; the upload entry points put-file.server.ts and create-envelope.ts both call convertToPdf, and the Gotenberg-based document-conversion client has no callers outside its own index module.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document-conversion/index.ts",
+          "version": "repo-file-v1:sha256:0881623eb6406a29027e3ae9a08577edf419ffd75eb0e979b6a8513af9cab03c"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/utils/convert-to-pdf.ts#L61-L61",
+          "version": "repo-lines-v1:sha256:429fc434743fc2e299583b90eea73a7a6eca07981e6c2773e329b7f1d0b619d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI5ZmM0MzQ3NDNmYzJlMjk5NTgzYjkwZWVhNzNhN2E2ZWNhMDc5ODFlNmMyNzczZTMyOWI3ZjFkMGI2MTlkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI5ZmM0MzQ3NDNmYzJlMjk5NTgzYjkwZWVhNzNhN2E2ZWNhMDc5ODFlNmMyNzczZTMyOWI3ZjFkMGI2MTlkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMmI2MTE4OTQzZTMwYzAwNjgzM2U3ODE2MzBhNTNiMzJmNDE3ZWY1Zjk3OTVjM2YxMmYzMzA4MDI0YzVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjNkMjQzZWNhZTIyNmJlZjU2ODE1YWI1ZWEwMDI1MTY2NDlmYjE0Mjk5MmNmNWExZmJjZjFkNDdhZmE2YWFiOSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/universal/upload/put-file.server.ts#L12-L49",
+          "version": "repo-lines-v1:sha256:66c94a520e2d8c75654531dcafacf1884feb75c7e8862c59cdc9e78a5659abba:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhNGQ1YWI2ZDFjMzRkZjhiYTZjZDgxMWZkMGRjNjQ1MmFhNDJmYjI2YjdlNWNhYjI0OWQ5MTg0ZmFlZTBmMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNjg2OTJhN2YxNzk2OGEwNTM1ZWNhNTA0ZjU0NjhhMWY2Y2UwNWUyNDAwZjM3OTA3MzA1NDU4MjU4MjQzMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3YzMxZTgyOGFhZWFhNDYyZTk1MTUwODJhYTQyZWFiOTMwYzM1MTg4NmUyYWE4YTVlYjc5YTEzMzUwMjJjNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOGMxMjk1YzMyZjhjZjFhMDBkYzQ4NGE2N2I0Zjc0NDk3ODZlZTdkY2ZlZDgyYTFjNDk1YzIzZGFmODA5NzcifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/envelope-router/create-envelope.ts#L131-L131",
+          "version": "repo-lines-v1:sha256:aee5e5ed9a754cae57629927661b3fbd8cc99cde13715c70902bef888475e3dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVlNWU1ZWQ5YTc1NGNhZTU3NjI5OTI3NjYxYjNmYmQ4Y2M5OWNkZTEzNzE1YzcwOTAyYmVmODg4NDc1ZTNkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVlNWU1ZWQ5YTc1NGNhZTU3NjI5OTI3NjYxYjNmYmQ4Y2M5OWNkZTEzNzE1YzcwOTAyYmVmODg4NDc1ZTNkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTNjYjhhYzc5Yzc5YTIyZGE0OTY5M2I5YWQ3N2I5ZTY5MzVkNTc3ZWFlZTVhOTFlYzdiYTEwNzQzNGNjYWM3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDk5ODUyYzA1YzA2NGU1MGY4ZGMwNDBmYjFjYzMyZmMyNzE4MjJmNzViZTc2ZmQ4NWY5N2M5NTk4OWEyZDEzMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_73edf87bc1a04d87bcf5979c8a7fc558",
+      "statement": "Setting NEXT_PRIVATE_DOCUMENT_CONVERSION_URL enables the document-conversion feature flag that decides whether DOCX is included in the allowed upload MIME types, and the public flag NEXT_PUBLIC_DOCUMENT_CONVERSION_ENABLED is derived from that URL.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/constants/document-conversion.ts#L15-L31",
+          "version": "repo-lines-v1:sha256:ef3d9780c649aa1ea66269aa732a47aaed57f564f548268e10342602b7e41063:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZTJhYTgwNjVlM2VhOGViYjk4NzY0MmVjMWYzMzZhMzc0YjRkNGZkOWE3YTEzNTI3ZDkwYjZjZTYzMjdkYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1ZjVhNjk5YzcwOTY1MzQ0YjQ0OGJjMTNiYTNmNmI1YTVmMzRlNDlmMTMzZjI3YThlZWUwYjY4NWRjMGM3NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNTE5YzRhMzRkOGMxMjUzZTExNDQ2NTUzNzZkOTQ0OTkyMWMwNDhhZTUyZWFhYjZhOGY5YTc1YWUwZGE4NzAifQ"
+        },
+        {
+          "resource": "repo://packages/lib/constants/document-conversion.ts#L73-L90",
+          "version": "repo-lines-v1:sha256:29465cbddc97981173b35b177c065f4dc371ebbf9be8cf74e875843f64e3ac77:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1M2U4OTVlZDJjOTVmZjEzN2E1OWYxNjcyNGU1ZmQ0NzA2NTIxOWIxYjNjOTYxNmMwYWU2Mzc5YzJkMTQ3YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/utils/env.ts#L55-L55",
+          "version": "repo-lines-v1:sha256:f35774c5a29ccd8f008583cbe04c89770486d1aa60819f78964520721975369f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM1Nzc0YzVhMjljY2Q4ZjAwODU4M2NiZTA0Yzg5NzcwNDg2ZDFhYTYwODE5Zjc4OTY0NTIwNzIxOTc1MzY5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjM1Nzc0YzVhMjljY2Q4ZjAwODU4M2NiZTA0Yzg5NzcwNDg2ZDFhYTYwODE5Zjc4OTY0NTIwNzIxOTc1MzY5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTY3NTU0ODBlMThkNjVlYTk1NGQwMzUwMzc0ZGUxYTBmNWNkMmRlOTVjNTEwNWQ1NWZlNzBhODFjZGIxNjUwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGYzOThiNDRhZTI3YzljM2ViY2U2OWFlMDc0NTAxMmIwNzNjZTAxYjEzYjAxZDU5ZGFkMTAwNDAwNmJjMmNmZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_95cf086ce6ca4041916396b56e5d983b",
+      "statement": "The CI build_docker job smoke-tests the runtime image for `soffice`, `qpdf`, and Liberation fonts, because DOCX upload and encrypted-PDF decryption fail with DEPENDENCY_MISSING without them; the Dockerfile installs libreoffice-writer, font-liberation, and qpdf in the runtime image.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L53-L61",
+          "version": "repo-lines-v1:sha256:d9e073f116e31a5c4a61bf3070921537e747d3c400ad3f647b8150f58a175713:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhhMzMxN2U2NzAyNTNhZmQxOTE2YjFkODg3NjUzZjU0MWRkMzM3Zjk1ZWE1ZWUxYjE4ZWZmMDNlZTkxYTIxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg0MjhjNmQxZDY3NmQ4NTU2Yjg5MzE4YWI4ZWY5NjczZWVjMzRiNDlkZDEzYWUxYjM0N2Q1ZTdjMzQ0MjMzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzNjMzk3M2E0OWFmOGQwYmZjNTE3NjBkYmQxZTE2ZTAwZDQ0MWI2MWYyNmMyOTMzYjljZWNjMTJiYTBlNjQ3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://docker/Dockerfile#L119-L122",
+          "version": "repo-lines-v1:sha256:6d8c7412c08c8aa0fb2dfebda81485bf861a49fd32ea5d7a09ec341026590a4a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTNkZDA1YjIwZjYzOTlmNjUzN2RhODQ4ZjZiNWM5ODdjYTQ1NWU3ZDNkMzg5MWZkMTkxZjhmMzkyMzY1YTgzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2MzQ0MDAyYzA4ZGY1OWQ3ZWYwMDNlMDM2MjFmNDI1ZTJmMDZhYzIxODZmMzZmYmQwNmMxMmNkMDEyMWViNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTU5ZjAwOTg4OGJmYmI4NDU1ZDYyMmRiNmUwMGI5YTllMmE2MmUyOTc4MDVmYjRmOTI3OTVmZjZhYjI3NTRkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTZhY2M4NGRiNDkzNmFmZDgwNTM4NzdlNGUxMDdlNWEzM2Q2ZjA4NzVkNTIwNjA4ZjhkYWM0YWY4ODg2ZjMzYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4648c91a55cc48dea9355d0da8b825b4",
+      "statement": "The fork's billing is controlled by the NEXT_PUBLIC_FEATURE_BILLING_ENABLED flag rather than removed from the codebase, as the dev compose comment shows billing turned on to test enterprise feature gates.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/docker-compose.dev.yml#L53-L54",
+          "version": "repo-lines-v1:sha256:eb91c8a450a66e2abcbd93e7ec68a227cefb7b2b37f9986feed008c6d29bd197:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ3MjEzNzVkZjEzZDJiZTYzZWYwODRmNzdiYjZjNzRmNzk2MmViZjc5MGQ5MTkxOTBhNGZkODFlMTU4MGUzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTU1MGMwYWNlY2YyNWNjOWQzZmU1ODA0OWRjYTIwNzY0YWQ1NzhkMTAxYjY3NTAwYmI5NjgwMzA1MTEzYzY1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGFlNTE5YzBkOGM3NmI5NTllYjkyMDYxMGUwNmRlMWQyMjJkNTFmZDhjNDgwZTkxZjI3YWRiNjA4NzQ5N2M4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJhMmI1NjMxMjcxMDQ2MDdjZWIwZjRhYzdiOWI1NDA1ZDM4NGYzOGNkMDQxNmIxZjQ2NWMyZDNlZDgxOTZjYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_39b2648fa156401abe604cbed9fe46b5",
+      "statement": "The repository has no CLAUDE.md at its root; agent guidance lives in AGENTS.md, and design history lives in ARCHITECTURE.md and docs/superpowers specs and plans.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:03e8eef5aa9cce683fc4522e983951549077fad54cca5a3443f5c97ac0c7b7ae"
+        },
+        {
+          "resource": "repo://docs/superpowers/plans/2026-05-19-google-directory-sync.md",
+          "version": "repo-file-v1:sha256:90813dea2f3dbca3971487e01a541363c647a0d4c6040e51d65bc22fe0a42c7d"
+        },
+        {
+          "resource": "repo://docs/superpowers/specs/2026-05-19-google-directory-sync-design.md",
+          "version": "repo-file-v1:sha256:40074bc2dd6177343b3ce2690f83b04979823cbd9230f0a9a6977c27b9cf9b9b"
+        }
+      ]
+    },
+    {
+      "id": "claim_d20af40e1bcd47ed897b7575ff446631",
+      "statement": "AGENTS.md instructs contributors not to run `npm run build` to verify changes because builds take about two minutes, recommending `npx tsc --noEmit` for type checks instead.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L14-L14",
+          "version": "repo-lines-v1:sha256:cc892afb4cb41e73d5bb337bcf81ff6eb40acfee09387ced0e88b0ba6e74c6c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M4OTJhZmI0Y2I0MWU3M2Q1YmIzMzdiY2Y4MWZmNmViNDBhY2ZlZTA5Mzg3Y2VkMGU4OGIwYmE2ZTc0YzZjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M4OTJhZmI0Y2I0MWU3M2Q1YmIzMzdiY2Y4MWZmNmViNDBhY2ZlZTA5Mzg3Y2VkMGU4OGIwYmE2ZTc0YzZjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTU4OWYyMWE4OTQ0MGE4M2Y3Yzg0ZmJlNDBhZjgyNTU0ZTcwNjJmMzdjN2VkMjE3MGYzNjFhY2RiZDY1NTU3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQ1MThjYTM3NGE5YjViZTQyMjQyOTRlZjg2MDYyZTlkMzJlYmFlMmNjNGExZTFlMjg0MzA1MzkzOGRlOWFjMyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-14T08:15:33.500Z"
+  }
+}

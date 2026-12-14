@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cabedf803ccc495d8bfaba1f4d45f2bdea1cc0b0f911dc5fc79d3bc128152514",
+  "claims": [
+    {
+      "id": "claim_f461bef2eda2434ea2d470b6e1f7e133",
+      "statement": "The job client selects one provider at first use from NEXT_PRIVATE_JOBS_PROVIDER: inngest loads the Inngest provider, bullmq loads the BullMQ provider, and any other value including unset uses the local provider singleton; all definitions in the jobsClient array are then passed to that provider's defineJob.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client.ts#L42-L78",
+          "version": "repo-lines-v1:sha256:c69ac7a0c9d86d1f4dedd286493d9e24e8a21d0aad3ca2a7db2c8ffbc14c7b5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNjVmMzA2ODU4MjBmNDQ3YzFiNTkyZWQ1ZGU2NTYzMzc5ZjEzNzI0OWE4MTQ2YzQ0MjMzNGE3ZWY3OWRjN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMGM5OGYzNDcwNzc1YzU2ZmNjOTQ4MzQyMWJlYmNlYjhhODkwN2I0ZTA5NTdhMGM3ZjcxYTdhMjNlZGU3ZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5Zjk3MTEyMjdhMDM2N2JmMmU4Zjk2Y2VmNTU1OGM3YTk4YWNmMDMxNGJjM2M1ZDdmYTliNjhiOThiNTRhNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkZTlhZTZlYTZlNTFlYmJkODQwMGEwZDZlMGQ3ZTVkYmYzNjFmMjc4YTBmNmEzNzE5NzJjY2EwODVkNjY0MWIifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/client.ts#L54-L75",
+          "version": "repo-lines-v1:sha256:cf904ae92e18becb2f203910909ca1caa461a5211009f7df5b4c2c13d6dd6874:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4NTg5ODBjOTNhYTlhMWMyZWYwNDg3ODE5Mjg5NDU5YmYwN2U3MTg0MDEyYWVkNTZjNTg1NmYwZmFhZDhmMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlYjczYTM1YzhjMzlkMThhY2ViYjc3MDU4ZjAyYmExNzkwZDQ5YTQxMTU1MWFiYWYxZDg0NTE1MThkOWE2MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e1e6345b9c6c4318a64f3b9a64752f3e",
+      "statement": "Each internal job is declared as a JobDefinition with an id, a trigger name, an optional zod payload schema, and an optional cron expression, and its handler lazy-imports a sibling .handler.ts file only when the job runs.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/_internal/job.ts#L30-L46",
+          "version": "repo-lines-v1:sha256:2f7033353e3871173094d21339b002c44634f3ae811786f4302e46b417f0a9c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYWVjNGFiYzZmZmJkZDZhMzgwOWNkMWZhYzdkZWM1M2I0OTI3OGU5NmU1YTI5MDM4NWNjNmU2Y2UzZTcxMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzYmJjZjNiOWUxYzA0NTUzMzRkMGUyOWQxNDA0MzRkZmUyZmQ0NWJlOWRkYjNjNTlkZGE0NDZiZmFlOTNkOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MjkwMDQyYmVmZjhkZDAzNzhmNjhmNmJiZTUzYzVjNmU2OWVjYmE0ZGE5ZDM3NDkxYzcxNzg1YjU5ZTFiNTAifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document-sweep.ts#L11-L25",
+          "version": "repo-lines-v1:sha256:ed0b98f3954158ad99dafaf78a41376a737825f8e07eb5729b125e2917b3dd28:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNTk4NDg5MjMzZmU5MDc0MmEwMmI3YWI3ODBmOWNkMWJhZDMzYWYwOTA3MTFmMjI1ZDRjYzVkZjU0ZDg5MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMTYwZGJhODRiZjBkOTdjNTM2NGFiODQ3YTJkZWM5NDg1YzNlNWM4MTI0Y2JhMmY2OTljZWY1YjFkN2E3ZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5MjExNmRkZmRkYmVmMTBkMDU4ODUxN2IyMzFlZjk3MTNkMjk0OTQ1NmYwYTViNWI1NDU4MDNhNjdhYjM0MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.ts#L24-L38",
+          "version": "repo-lines-v1:sha256:4ae01cd4cdba0f83877177ea16d32b795aefd848a6a08444568f691fd86144f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MTBkZjE2MTFmYjU5NjgxNmI5MTg3Y2MzMTRjZGU2MGY0ZTI2MmZkNDdhOTNkYTcxNTQyOWZjZjVkYjJlMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNmE2YjQ1OTU0N2JmNjgzNDc3NTZkMzhkOTdiZDBiNDFkNzYyYjQwYmZlNDE0N2U5YWUwYzZkMjc4MWU1YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNjUyYjI4ZDdiM2E0OGZiMTVkZTBmOTliZDBjZjdjZDQxYjgzZmM0MDVjYjIxNGM5MjBkMmE0ZjA3ODdkMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d104cdc83a2b4c209368b518483e9234",
+      "statement": "Local triggerJob creates one BackgroundJob row per matching definition and then submits it with a signed POST to the app's /api/jobs route, racing the fetch against a 150 ms timer, so the trigger call returns after at most about 150 ms regardless of whether the HTTP request finished and fetch errors are swallowed.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L193-L218",
+          "version": "repo-lines-v1:sha256:0d6f00e85308d9ca335187793404771790c6660c7464d246572d989f66d7d35c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNTI2ZDFhMjIwYTk1NjUzY2RjMTI3ZDE4NjdlMjRmMzlkN2FhZTdiYWJmYmY1ODVjMTFhNGE3ZmYxZjFkZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTUzNGE4ZTk0OTczMDBiMjU4Y2Q5Mzc5YWVlM2JiMGVjZTMwNGM1NzhjZWM4NjA1YTMzMGE2Yzk1NjBkZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzMjYzZGI4Mzk1YTMzODVkYjdjMTEwNDNlOGNjNjQ3NDcxODI5YjRlMjc2ZmMxYTVhZDk4NTU1MTI5YTIwMDMifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L357-L389",
+          "version": "repo-lines-v1:sha256:f01f6516585bfea52595d59a3cd50f321af7da4fd582a3963ced30223100a7a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNDQ4MDcyZTA0MGRkZjNkYzEyMGIyNDM4NmEzYTI0YmQ1NThjNzE4YmFhNGEwZTljNTc4NWEyZWZmNjViNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlZWVmZGQ1MTEzZDk5MDU2ZjFlMTlkZTFiN2Q1YmVkZTZlMGEzMDFmOWU4ZjdiZTRlYWQzZjhmOGRhODY2YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3NmM3YjQyMDU1ZDE3NGM3MGQ1NDlkNjNmZDc5NzczMzAwYTk4NzNhMTY1M2Q2YWJmODA2ZTg2NDBhMWEyNGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_735c35da215c479ab851308064842795",
+      "statement": "The local job endpoint rejects a request before claiming the row with 400 for a missing or malformed body, 404 for an unknown or disabled definition, 401 for a failed signature check, and 400 for a payload that fails the definition's trigger schema, so a row created by triggerJob stays PENDING when the endpoint rejects the request.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L220-L295",
+          "version": "repo-lines-v1:sha256:5a8f5a0468974b0dc66ca2c2faa28fbdf7a61cee8941dc4d9d4b6f9b0a2a27d1:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYzM1NTA3NzRkYWFlNDdiMWQ2YWViMjRlMDg4YTBkOGI2YjkxMDA3MmIwZThhYmQ4NWZlMmU2NzBjYjc0NzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlYTAzMmQxMjllZGM2MTczNzc2YTc0YjkxNDA2MTJmYzBhZGUzYTFkMTgzYThkYjZlZDczYjM3MDBlZjI4NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_77e2000f07064eabb042fbbd374fec0a",
+      "statement": "The local provider claims a job with a conditional update that succeeds only when the row is still PENDING, moving it to PROCESSING, incrementing retried on a retry, and returning 404 without running the handler when no row matches.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L277-L295",
+          "version": "repo-lines-v1:sha256:c068ad80f0aa2e1a7b37b81d9cd74c33d983bb4089f525f37499658b708c6659:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNDJiNTFjY2ZlYzhiZDY0MTBjOTkwNTU2Mjk3OGEzZTVlMGEwNzJlNDU0NGZiYTY5YzFjZTIyMGM0MWYwMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NjMyMmRmNjYyODk1YjQ1OGFlOTQ0MTZlNWE4N2FmM2JlN2NkNTNjOTBmNDM3NmU3MDhhYmMwNzZkYTdlZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlYTAzMmQxMjllZGM2MTczNzc2YTc0YjkxNDA2MTJmYzBhZGUzYTFkMTgzYThkYjZlZDczYjM3MDBlZjI4NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_384e6f2247d344c7818353e58766e709",
+      "statement": "After a successful handler run the local provider marks the BackgroundJob COMPLETED with completedAt set and returns 200.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L297-L312",
+          "version": "repo-lines-v1:sha256:c9e915918b20c08ac5c496eb4a0b0492039fa7357a1481c78a0089e4743f6202:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YTdlNjUwNDc0YWVmNGU5Zjg1MDI0MGY5MzgzMzkwNzNiMWRjOTQxNTg2OTI0NmM5YWM5NmQ3ODdkZDY0ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YzEzNTkwNjY1NjMyM2QxYzVlYTQxNjU0ZWU2NmFmYjU4NWFjZGNmYWVhY2ExMjFkNWUzMGJmMTkzZWVkZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmYTY5MjhmN2YzYTU0NDg4NjQ5OTkzYWI2NTMxMjU1NjRmZTljZmJkZGI5OWMyZWU0YjBmZjhlODExNDM0MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWYwODRiYTg1MDEzM2FlOTQ5ZDk0ODdiN2ZhODZhM2ViMmIyYWQwNjU3MWFmOTE3ZTRkMTlhOTkzMWFlOGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_02324622b21d4ec7b5720761586b4c93",
+      "statement": "On a local handler failure the job is marked FAILED and the endpoint returns 500 'Task exceeded retries' when the error is a task-retry-exceeded error or when retried is at least maxRetries and the error is not a BackgroundTaskFailedError; otherwise the row returns to PENDING and is resubmitted with the X-Job-Retry header.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L313-L351",
+          "version": "repo-lines-v1:sha256:c22fc2d5cf03227c5df300230621c8d26b4cdb9bce9b4d519c612404b871cedf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxZGY3ZmI2NTEyZjc4MDc0NTBkYWJiYjFmODNiY2QyNjlkNTVkYzM0NGJkMzkxYTZlMTkwMWI4NTcxYjJkZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0NDkxMTUxYzQzNzEyYjMwMTc2MDI1N2FkMmU3ZTJmNTc0N2E2YzJlMmNiZWFjODVlYjY5MmNiMDc2YzY2Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwMWQ1YzQ0ZGFiNzBhMDIyNjJkYmMyMDA1NmU4MjcyNGNlZjI2ZTVkYWUwMTc1MDIwNjEwZGNjODljMmE3NmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6719e32afdf541cfb694501020f85637",
+      "statement": "BackgroundJob.maxRetries defaults to 3 in the schema and the local provider does not override it, so a plain handler failure is re-run until retried reaches 3, meaning the handler executes at most four times: the first run plus three retries.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L316-L318",
+          "version": "repo-lines-v1:sha256:b0de2d86544a8992f2d51e60ecb9b3104ef65db0a6de5ab04b6e7735cabc2978:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhhYjg1OTg5M2U2Nzg2MTY2NWNiZmQzNTBlNjU5ZmRlN2I2OWE3NTQzMGY3NWViNzE5MDY3YTNjMDU3NDgwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI2Zjk0MmRiNzgwOGJjNDc2MzQ5ZjUyYTE2YzQ0NTc5NmU5ZWFkZjE2YjFmOGI0MGI0YWM4MTAwMTZlOTgyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FlZjA4NGJhODUwMTMzYWU5NDlkOTQ4N2I3ZmE4NmEzZWIyYjJhZDA2NTcxYWY5MTdlNGQxOWE5OTMxYWU4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGMzMDMzZDExOTM2MTA0Y2ZmZTkwYWRlNjRiNDBmZTY4MzNkMzVhNmJiZjc4MjExYTA3NDgyZjk2OTM0OTAyYSJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L1179-L1197",
+          "version": "repo-lines-v1:sha256:05d7d01087e3ddb4eec74ef1bd04e12b7a28b212c2f9cce4555fd7f69bdd0873:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkZWNhYjY1ZjQ4M2UwNWVjNTQ2ZTg0ZmFmMjE3MDY1OTg0NjI3NTdjMDQ5NWMyMWVkMjRlNzBmM2FjYjdjOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2NDZmZWI4NDVlODZlMWUyNmJhMjlmMjdlN2ZkNmM3ZWEwYmFkNTE3OWZkYzg5NjcwMThjNGI1ZjY4MTk0OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4YTQ0NzVlNGI3YmY5MTQ4ZjRkZGMxODI0Yjk4NDhjZWNkODYyMWNkYTFmZTQyZTI5NDYzYzcwODdiZjMyNGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_31de6d462095413f8050ca91ad243bac",
+      "statement": "A failure raised as BackgroundTaskFailedError bypasses the row-level maxRetries check, so the job is re-queued even when retried is at or above maxRetries, and only the task-level cap ends that cycle.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L316-L318",
+          "version": "repo-lines-v1:sha256:b0de2d86544a8992f2d51e60ecb9b3104ef65db0a6de5ab04b6e7735cabc2978:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhhYjg1OTg5M2U2Nzg2MTY2NWNiZmQzNTBlNjU5ZmRlN2I2OWE3NTQzMGY3NWViNzE5MDY3YTNjMDU3NDgwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI2Zjk0MmRiNzgwOGJjNDc2MzQ5ZjUyYTE2YzQ0NTc5NmU5ZWFkZjE2YjFmOGI0MGI0YWM4MTAwMTZlOTgyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FlZjA4NGJhODUwMTMzYWU5NDlkOTQ4N2I3ZmE4NmEzZWIyYjJhZDA2NTcxYWY5MTdlNGQxOWE5OTMxYWU4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGMzMDMzZDExOTM2MTA0Y2ZmZTkwYWRlNjRiNDBmZTY4MzNkMzVhNmJiZjc4MjExYTA3NDgyZjk2OTM0OTAyYSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L474-L479",
+          "version": "repo-lines-v1:sha256:31472fb516d262fda6f434c0f7d194381647b48df9276cd51c1ed08d7387bd0e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODFiY2JiNzZkNzJlMDg2NmMxZDAxNDgxY2UwOGNmMjk2M2NmNmViZjkwZWVjYmRkZDQyMDgwMmM1OGZiMWQ4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQxM2MwOTY3MWExMWFiZTcwYjRmNjczMWIzZTc5ZDMzNmQwNDdjMGNhNzgxNDA5OGVhYTYwN2VjYmIzYTc1YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a1d619880654ea0a41b226e76eb62aa",
+      "statement": "Local runTask memoizes completed steps: its task row id is derived from a SHA-256 of the cache key and the job id, a COMPLETED task returns its stored result without re-running the callback, and a task whose retried count is at least 3 throws BackgroundTaskExceededRetriesError, which fails the job.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L393-L421",
+          "version": "repo-lines-v1:sha256:4fb2ecd3ef76cdc9125fc235d937afaa383909e117a79e1f49937b52d171ebe4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MGUyODU4YmY2N2UwMDJkNzgyOWQyOGE1YmIxZTgzYmU4ODM4OTUxMWEzMTVkOTMzMjhiYWQ4MDY2MjliOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NmM3YjQyMDU1ZDE3NGM3MGQ1NDlkNjNmZDc5NzczMzAwYTk4NzNhMTY1M2Q2YWJmODA2ZTg2NDBhMWEyNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMzJiZDk0N2VlMWViZjk5ODY4MWE2YTk5MDA3OTA3NmYwOWNjYzFjMjc5Y2I1NjhhMjY4ODFkZDc2MTdjNWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e463bf745c1e441193d3e26273cea9dc",
+      "statement": "When a local runTask callback throws, the task row returns to PENDING with retried incremented and the call throws BackgroundTaskFailedError, so one task callback runs at most three times per BackgroundJob row; the hardcoded cap of 3 in runTask is used and the BackgroundJobTask.maxRetries column is not read.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L423-L456",
+          "version": "repo-lines-v1:sha256:fc269221af2d25e92de2b2a738e64961bfe55082420c7dd7d101d5ec431e035f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NzhhMDdmNWU3MGFhMjU1NTZlYTAwYWVkZmVhNGRmOWVmOTllZTg2ZDI3NDI3NWUwM2I3ZTk3YjRmY2FkNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyODFkY2RmM2M3YzgyNGYxODRjYjY5NWY1NDE4YmRmZjY0MDM1ODhhNWJjMzJhM2IzNGM1YTMzMWQ2Y2Y4NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ODNjZTNmYmY5MmUzZDlmZjhlOWQyYWYyZGFlNDYxZjY3NDVjYmE1ZmU1ZDQwMzBiMGNmN2I1NTgzNTM1MGQifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L1205-L1220",
+          "version": "repo-lines-v1:sha256:d0f731c206ee6d56ba5fb63486b1dc067142c0b209911af23278e9dfe4e19630:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMTM3NjY5MjkxNWEyNGVmNzM1MTFjMDcyY2Y4MWZiNDYzMDU4MmNjNWNiN2ZkNzA3OWJlMTQ2MTJiODdjMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2NDZmZWI4NDVlODZlMWUyNmJhMjlmMjdlN2ZkNmM3ZWEwYmFkNTE3OWZkYzg5NjcwMThjNGI1ZjY4MTk0OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzNzRjOWFiOTY2MTBkNzE5ZDI1NGZiNDM3NmQyODUzMjkzMzQzMTVkOTcwOWJlODY4MmFkZDAyNWEyNjcyODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0e1cbe9e28745a5a28ac08ecdb3e359",
+      "statement": "Nothing in the local provider re-dispatches a BackgroundJob row left in PENDING after a dropped or rejected POST; the only re-drive in the codebase is the seal-document sweep, which works at the envelope level.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L357-L389",
+          "version": "repo-lines-v1:sha256:f01f6516585bfea52595d59a3cd50f321af7da4fd582a3963ced30223100a7a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNDQ4MDcyZTA0MGRkZjNkYzEyMGIyNDM4NmEzYTI0YmQ1NThjNzE4YmFhNGEwZTljNTc4NWEyZWZmNjViNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlZWVmZGQ1MTEzZDk5MDU2ZjFlMTlkZTFiN2Q1YmVkZTZlMGEzMDFmOWU4ZjdiZTRlYWQzZjhmOGRhODY2YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3NmM3YjQyMDU1ZDE3NGM3MGQ1NDlkNjNmZDc5NzczMzAwYTk4NzNhMTY1M2Q2YWJmODA2ZTg2NDBhMWEyNGYifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document-sweep.handler.ts#L14-L18",
+          "version": "repo-lines-v1:sha256:fe5f1d6cdf2f9149579caa9a15c17987503e7b951c7987f12d29ce32f303f39b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQzYzEzZTNhNTU4NzU5NzEwNDM3YTFiZjdkNjM0YTM1YjVlNjc1ZDI4NjEwMjgyMzMwNWFmNGYwMjVhMWZhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTExYjA0YTk1OGE4ZDMyYjg4N2I5NjUwMGJkM2QzYTRiMzU1NmY3MzFjN2QzYWYxZDFjZWFlOGVlNTk1NjgxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZmMmIxMGUxNDU3MWU1MzYzZjZkM2RjNjA5YTlhYmFjMzljZjM5YTRjMmYzN2MyMjQ4N2I1ZTI3MDRmZjMzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmZhZDlhOGFlNmY0NmVjMmU1NjA2YTgwZjA1M2ViMmYyOGE3NmYyNWRlNDg4MGEyMDQ1ODAwYjFjMmFiMzdkOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_27af4329830747d7b6eefe215dc034dc",
+      "statement": "The local cron poller is a single setTimeout loop that waits 30 seconds plus a random 0 to 5 second jitter between ticks, and it is started only by an explicit startCron call after all definitions are registered.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L37-L38",
+          "version": "repo-lines-v1:sha256:19e117c60d6ce4c688cc1414d4128c8912d31e81cd3743192cb3edddb383fe08:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkwZTJjOWFlMmIxZTkwYjYzNzMyOWM5MGJmMmU2ZDNhYjIzY2I1ZDlmYWE4NTI1MmUxYmU0MGMxOGQyNjhlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZiYzQxMzE0ZGNlN2Q3NjYxZWExOWZhZTdiMDFmOGQ3NmFjNDY4MDQzYWJiY2U5NDc1NzU0N2U3MDQwOGIzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDFkZTdkOTE1MWNkZWY0OTFhN2NjZWE3MjZiMjJjZGQ1ZTI4MzlkMjNjYmEzZDQzYzI2ODBiYzkxNmZiZjUwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzU1YzA5ZjM0MzBjZDFiNmIxOTI1YzkxOWMyMmY0MTVjNDZkMzk3YjAxZTNiNTAyYWI3MDczZjY4ODg3OTliZSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L59-L115",
+          "version": "repo-lines-v1:sha256:dba2b007cbaf4fbf80483e9ae46b6d33e15957c888c8f6df6730d1da4ee591a7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiZjgxOTE4ZmQzMzhkNzFkMzgxZDkxNWNjMDg5MjYwYTdkN2IzNDlhZDZiNjkwOWE3Y2U5MWFkMWM4YzZkYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1YzljODEwYjY5YzFiN2I2ZmU3OWU4NjlkY2E0YTA4Nzc5ZjQxNDNjYjJmODVlNDE4ZTdlYTg4YjRkNDhmNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1MTkzNTk2ZWI3ZmE0MzFhZDU5MjZiNzk3MTMxN2E3ZTI1MjllZjVhNjE3ZTgwYjk1OGM0ZDVjZTNiMjQ5NDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c097675835594a91be508648ab68fd60",
+      "statement": "Each cron tick dispatches only the most recent due slot, not missed slots, using a deterministic cron_ row id derived from the job id and slot time, and a Prisma P2002 unique-constraint collision skips the dispatch so concurrent instances dispatch each slot at most once.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L117-L169",
+          "version": "repo-lines-v1:sha256:5ff4389c2937a124b2a5fe085ac31576bb6e1b9cf113c7bdee81bc155f03716b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YzYyMzQyNTE1Y2E5YzY4MGExYjNjYWE3OGY1ZTYzMjZjZjg5NGM1NWFmMjU1NTg4ZmIzNTBlMWIwOGFhNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4Y2E0ODUzYTI5NWY0YmZjMWUwNzhiZTliZDJiNTIyZmE0MTA1ZjRjNTcyMTFiN2RhNTY3NmQ4NGYyYmU1OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwNDQ5NmUwZTIyYWRhMDU5OWMyODJlNjk3MzUyMjJiMmJkYjAyNDBiNWViMGU2YTE2YmI1NWMwODNmOWEzY2QifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L24-L29",
+          "version": "repo-lines-v1:sha256:0db935db9a9ead6ebec393976a509e89f64ebeca06d99c8728a97cf7682bbec1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNmOWZkYTYwMzI3YjNkMGUzMTczOTBmYjI1YzFkN2YwMjJiZGE1YjVjNTVlNTc2NDA2ZWQ0ODEyNWU2ODEwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTI2MTIyN2QxNGI0MTAwZjhiODBlYzZkZWQ2YjUwNDU1YWU2MzQzNWJhZGQ3OTg3YjExYzlmYmNjZjc5MDA0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjNlNGQ1NDYzNTkxZDRkMmEzZTVlNzE4YjM4OTE3YTJkMzQ0Yjc0MGQ0MjE4OGJkZGUyNzI0N2JhOTliZWU0MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8313d6a39a7b4cf8a4a78e9e89ef5fed",
+      "statement": "The Remix server calls jobsClient.startCron once at startup and mounts the jobs endpoint at /api/jobs/*, and JobClient.startCron rethrows provider initialization failures so the process does not run silently without its sweeps.",
+      "evidence": [
+        {
+          "resource": "repo://apps/remix/server/router.ts#L121-L121",
+          "version": "repo-lines-v1:sha256:d3ce2df7734c8e36ca53e8a5ac433ae52203bde69fcd42c4327a329798c7654b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNjZTJkZjc3MzRjOGUzNmNhNTNlOGE1YWM0MzNhZTUyMjAzYmRlNjlmY2Q0MmM0MzI3YTMyOTc5OGM3NjU0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNjZTJkZjc3MzRjOGUzNmNhNTNlOGE1YWM0MzNhZTUyMjAzYmRlNjlmY2Q0MmM0MzI3YTMyOTc5OGM3NjU0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDBhZjdlMGQwYTE3MzQyNmY0MWYwY2ZmMDY3MjcyNzBkNzA3MmViMDI4M2MzMjBiZGZhYmU3ZGM1MDFhODU5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTc0OGIyYzgzZmZlZjE2YmUwYjZiODc1NDE3NjRjMmFkYzU0M2QzYTM0YTMyOWFjNmJjZTViNWZhOWMyMWY4ZCJ9"
+        },
+        {
+          "resource": "repo://apps/remix/server/router.ts#L155-L159",
+          "version": "repo-lines-v1:sha256:651f7e6aa3e0ba71f1c1eee2210d294b26b6d72b8a19da13860c20b5b0cc4387:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ4ZmU1MTM1MjU5NDQyNWFjZGY2ZjZkZDdlYWIxZDg2NGIyYzBiZjk0ZmQ3MDU0YjIwYjdjNjdmZDRiNGFhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ4NTJkOTMwNzE5ZTQxZDQ5OTU3M2U2NjBiODA3MmNiNDAzZjk3NDhjMGM5NGNjNGY3MGVkMDYxZjYxYzUyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjc1NjAzOTM5Njc1ZDkxNTk0NTZiNGVkYjVjM2Q0OGViYmE3ZWEzY2VlNzZkYzk3NzczZjBiOWI2ZTQ0M2JkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWYxMWFiZWM4MmMwYjNiYmFkMzcwZGU1ZDZhOTJlMzc2NmE0ZGMxYTVkM2QwMjNmMjJiOTBlMGE1NWExMTkxYiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/client.ts#L36-L52",
+          "version": "repo-lines-v1:sha256:bce4ca362b1a7fb6442bf1daaba2b2208984789767ec09202138c39b127db518:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MzhiYjRiNWExMTgwZmVlMmM5MmMxYWEzN2QzNWRkN2RhNTlhM2IwNmNkODNlMzJiNDc3NDU2OWZmNjhlZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwODE4MzBmYmUxNTIxM2E1MWZmMTUxODA3MDlkZmE0ODAxMjg3MzEwYTMzZjE0NDU2M2ZhNWEwZjc5NDIxNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNzdhYjZlYzliMjczNjA4NzRiMjk2NThhMmZjNzZiMzBhMTMxNDhlYTU4M2M1MzJhY2E3OGQ4Nzg1M2EyZGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c56723267bb4771825ef14f6e4a0525",
+      "statement": "Eight internal jobs run on cron schedules: the seal-document sweep, cleanup-rate-limits, expire-recipients-sweep, and send-signing-reminders-sweep every 15 minutes; scheduled-send-sweep every minute; sync-email-domains hourly; directory-sync-sweep daily at 09:00 UTC; and alert-organisation-seat-drift daily at midnight.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/alert-organisation-seat-drift.ts#L17-L21",
+          "version": "repo-lines-v1:sha256:97c23578f0176820c156c59d7a89c8299844aab86d4cde4cf4a5950821692adf:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMyZjkzMGM2YjBhMGI4OTRiYzk2YmE2MmU1ZWU1YTRhOThhMjI3ZmJmOTQ4ODk3NjQyN2MyOTIyMGY1OWViMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDcyNWFmNzIzZDk4ZjkyZWM2MWQwNjQ1ZjYxMDA4MDNiMDVmNGE0NWFhYjM3YTVlZDAyMzRiNjkyMDhmZWMzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmI2OWJiODY4ZTZjYmZkZmE0NTYxNDk0M2Y3Zjg4YTFmMjUzNWVhMjk2MjI3M2EyNGRkYzVhZmRiNjg3NWM5NCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/cleanup-rate-limits.ts#L15-L19",
+          "version": "repo-lines-v1:sha256:83a875a6fa0422abafbb8d6dcd07a41fcbce1b9c254e67ecedcf0e90d0a1470f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMyZjkzMGM2YjBhMGI4OTRiYzk2YmE2MmU1ZWU1YTRhOThhMjI3ZmJmOTQ4ODk3NjQyN2MyOTIyMGY1OWViMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODZhNWRkMjU0MGRiOGI3ZTZiNTE5MzZiY2JlY2IxM2RhNmRhYjIxOWZmYTA0MzM2NDg3YWIzZDBlMThlOTQ5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdiZGY1MjU3Y2RhM2ZiZDdlZTljYzhhNjNjMGVlNDg0NGFhM2YzNGVhZmM3ODI1Y2QyNTc4MzY1N2IyMDg2OSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/directory-sync-sweep.ts#L17-L21",
+          "version": "repo-lines-v1:sha256:873b63274a5fa588e2befc72033537929348a3c4d6a655b93674c2e0af7ef9e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMyZjkzMGM2YjBhMGI4OTRiYzk2YmE2MmU1ZWU1YTRhOThhMjI3ZmJmOTQ4ODk3NjQyN2MyOTIyMGY1OWViMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg0NmUwNzBkY2JiMWZhYmZhNTk0NzhiODVhMGMyMjIxZGFkZjQ1N2Q4YjFlYzk4N2RmNzVkOWQ0MDQyNjdjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGU1ZTU5ZDc5Y2IwYWMwYTk1MGMzODEyNTcxMTgxNzdmNGRlOTUxYjgzYWQxNWQyZDMxODllMTUyMTkzNjc3ZCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/expire-recipients-sweep.ts#L15-L19",
+          "version": "repo-lines-v1:sha256:7090da031e090fc4bef419df4dce57911abd0fad49bb4dca028e8a851ee3c11d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMyZjkzMGM2YjBhMGI4OTRiYzk2YmE2MmU1ZWU1YTRhOThhMjI3ZmJmOTQ4ODk3NjQyN2MyOTIyMGY1OWViMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGRmOTA1NzI0NTBjZjZmNzczM2JkMGFmYjc1NmZmOWUyZWI1ZmJiYjM1NDBhNjViNTdhOGVkMTVkNDhlZDRlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjZjZGJiNmFlMTI5YjZhYWYzZmRmN2NmZGY3YmYzNThjNDlkOTc5OWI2NTYzMWY4NDM4MmNjMWE0NTFiNDNjMCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/scheduled-send-sweep.ts#L17-L21",
+          "version": "repo-lines-v1:sha256:48b960f259deb19d8c74b41213ade398ad8efd874678b570908437aba8504446:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMyZjkzMGM2YjBhMGI4OTRiYzk2YmE2MmU1ZWU1YTRhOThhMjI3ZmJmOTQ4ODk3NjQyN2MyOTIyMGY1OWViMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzNkM2EwYTljM2U4Y2Y5YTA0NGRhNjczNjM4NmZiZTUyMjMwNWI4NmI0ZTFiNzkwOWY0ZWYzZTc5NWNlMDZkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzkzYzE0OTdmNTg4ZGIzZDQ2YmMzMzdjODNjYzgxMDMwYTJjYmMzYTU4MDNkM2FkMmM5NDFhYTA0M2ExNTQ4MyJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document-sweep.ts#L15-L19",
+          "version": "repo-lines-v1:sha256:e3d7fd6622a912f556f11414e1fba55790975ff944b20d693870caad2b8c00ab:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMyZjkzMGM2YjBhMGI4OTRiYzk2YmE2MmU1ZWU1YTRhOThhMjI3ZmJmOTQ4ODk3NjQyN2MyOTIyMGY1OWViMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjA4NjFkNDUwZTJmYTk0NTBjMGI0MjljN2RjN2VlNWNmMDVkMGFiOGVlMjI4YjE1ODcxY2NiOWYyNWZhNDJlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTQ5OGEwZDY2YzZmNWJkMGJmZmViNDFiYzYwYzE2MjdjMDBiYzJjOGM3ZmZkYzY2NDM4YzI2NzJlNGY2ZGI2NyJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/send-signing-reminders-sweep.ts#L17-L21",
+          "version": "repo-lines-v1:sha256:5106c18f8b8061604bb1abc635589e5b3c4924647dc82c4ba1bf0629ba97fa3e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMyZjkzMGM2YjBhMGI4OTRiYzk2YmE2MmU1ZWU1YTRhOThhMjI3ZmJmOTQ4ODk3NjQyN2MyOTIyMGY1OWViMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGU1MjRiMmE1YjU5MzAyMmJjNWRmODQzYWEyODY0MDAxZjlkOWI0OTYzMzZmNWFjOTA5MmEzOGRlZjFjNjI4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQwNmFjYmI4YTNlNTM2ZTkwZGFkMTk1OTFmMWYyMjg3MTNlYjlhZjUxZDczNWE1ODEwNDVlMzExMDU5MjU0YiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/sync-email-domains.ts#L15-L19",
+          "version": "repo-lines-v1:sha256:81751ab043565d363926b21f6792128dbf4b049745638447bf70bda32929bc6e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMyZjkzMGM2YjBhMGI4OTRiYzk2YmE2MmU1ZWU1YTRhOThhMjI3ZmJmOTQ4ODk3NjQyN2MyOTIyMGY1OWViMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWMxZjRkZGE5YzhjMzcwY2QxZjVlNGEwODgzZWIyOWNhZThiMGYxNTdmODc2ZjgwMzliYjM2NDY0MTE3ZTU1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjkxZjk1YjQwZTViODc5ZjI4MjQ1YjQ4ZDMyYTU0MmIxNDlhNTZlMWQ1OTE3NDhjMTc1MDU1OTNhZDM5NGEwZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7096cef30c441dab42e4ee9d2501da4",
+      "statement": "The BullMQ provider enqueues to the Redis queue documenso-jobs with worker concurrency defaulting to 10, adds each job with 3 attempts and exponential backoff from 1000 ms, and decides final failure from job.opts.attempts rather than the BackgroundJob row's maxRetries column.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/bullmq.ts#L145-L160",
+          "version": "repo-lines-v1:sha256:7d64dbd41d0d58a55d393c409d78550740edb3fc8cf843ffea47e129669d839e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMThlNWM5ZGFlZTMwNDU5MzllZWRlZDBmNTIzZWExYzIzOWRjNWRjYWVjNjhhYzkwODRhMzI0MTQxYjIwMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNzVjNzBkOTQ2MzYyNWUxMDc5ZmQ4ZmM4ZWU2MmFkMmU5MmM0MmJlYWFiZmQ4NWI3OGQ4ZTBhNDk3OWI5NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1ZDYyODFhODNjZTQyODA2NTczM2EzMjM1YzY5ODg0NWYwMmE1NDBkYzc2OGU3YzEwMjk5OGM0ZDhiMzQ5OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkYWIxOGIwN2YzMGRlNmE0OTNlODkyYmQ2NGU0MjMxYjI4MTkxNzJlMGIzMDc0YjBhOTBkOTgwYjBhNWQ2ZDYifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/bullmq.ts#L17-L21",
+          "version": "repo-lines-v1:sha256:65b7683204a0b3e6fe532ee184c6153110fc1e3c9b40ee1e4ead0bc7f4634612:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ZjYjExN2VjOGNjZDFiZjg3NGJhNTU1OGJjOTIxYWQ1NDkwOGE1ZTEwZTE2NGU5ZjJiN2I5NTY4MGYyZDEyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBmOTc3YjBjNmU4MTVhODliYzlmZGJlYTJhYmFlOTRmNzFhMjVhNmVmZThkNTNmZjM2NWZkNzdiYmJkMDgzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmMzM2JlNjVhYzE4Nzk1YmQ1ZGEwOGE5ZGZiZmZlYzZkM2E4ZTBjMGZhNmU3NDMzZjJkYWI4OGFkZDk0NjM3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2VkNTEzMzUyYjZlMjAyMjgwNjZkYTVmZjhiNDUwNzMzZDI5ZWZmYmQzMzExZjkwYmM1ZjE2MWY2ZGNmNDM2MCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/bullmq.ts#L288-L305",
+          "version": "repo-lines-v1:sha256:2149862cd2b932286830e37731f3c73195aa63341f9a10b117d49a1e13b42225:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZGI3NDYwODE4MmNiN2NhNGQ5ZmJhNDlhMzk0OTlhN2YzOTA3YjRlYTAzM2IxNDkyYWQ1Y2YwYmVlZWVjZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0MDgxZDJhZmZkYjdkYTVmMTUyYzEwZDQ4MDM0MTVhMmI1Yjc3ZDg3YzI0YWQwYzY5NjIzNWM0M2Y3YWI3N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3NmM3YjQyMDU1ZDE3NGM3MGQ1NDlkNjNmZDc5NzczMzAwYTk4NzNhMTY1M2Q2YWJmODA2ZTg2NDBhMWEyNGYifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/bullmq.ts#L54-L66",
+          "version": "repo-lines-v1:sha256:27e0006eb18c69673d17da79d1da5424ac69ac3202e157e1baf0434b1ffb4f12:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNTY2NGQwMTQ0ZWI0YTYyN2Q0Yzg2OWU3NmQyNTZjN2EwNzdjY2I3N2FkMjQyYmUyZmMyZmEwNTkwMDQxOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4YTZmOTc3MGQ1NzE5NjQ4MDllMGVkMWVhN2ZmOThjMDhhYzg5OWNkYjNjYzQ5MGZiZTgxYjFmMzQxZjY0ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwNmFlN2U5OGQ5OTkxOTIwYmZlYTFkMmMwMjk0MjgzMTBlNGY2NDVhZTAxYWEyYzgyZmM0NzhkN2FhMjk4ZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_55148c881e31459db0f5abd70635719e",
+      "statement": "BullMQ runTask caps retries at DEFAULT_MAX_RETRIES of 3 and rethrows the callback error on failure, and cron jobs are registered in Redis with upsertJobScheduler so BullMQ's startCron is a no-op inherited from the base provider.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/base.ts#L20-L28",
+          "version": "repo-lines-v1:sha256:bf9157fcaaf0594d3cf42e483f643eca3dd719d92e13a74c9f6b0376799fb32e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYyYTJmOTk2ZjA4ZTY4MGJkMjkyMTM1YTZmYTQ5NzhiZGEyNmU2MDJkODRmMzNjYjFkNTk0Nzc1ZDQzMDRiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmU2ZDJlNzcyMzg2YmE1MmM5OGY3NWFiYzg2N2YxNDljZmE5ZDRmM2I5NmYwMzYyMDBlM2VkYWE0ZDMxZWRkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/bullmq.ts#L101-L127",
+          "version": "repo-lines-v1:sha256:4140230b0e8820de492634e188361d1633f38b0dc6203c3ca6bbf50496829b6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2YzJlNmQxMWZhOTVlOGMyOTRhYzY3ZWYzZThhMjJhN2MxODhiYjU2YTNlMzZlOTA5MDlhYjVjNDlhY2ZkNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhNDJmM2QzMWIwYzY4Njk3ZDFlOGI0MTJmMjZmM2RmZjliY2RhMzJlZjY2OGFlMmMwYjBhYzMyM2UxNWE5MWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlYjc3NDY2NDA5M2VkOGMzODQ0NTVmNzI0NDgzZTE4YTQ2MGM0Njg1YzJlZTcwY2EzMzY5NmJmZGI3NzRhM2UifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/bullmq.ts#L335-L337",
+          "version": "repo-lines-v1:sha256:d5fa9bd414fec87b25dd8ffa0ebc84015138cf55b839ac0025ad4a8c64539d5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWMzNmUwNDRkMzlmODVkZmY1YzM5NmY3ZDA5MjljOWJlZTg1ZGQwZDYzMjNlYzRkZGYwZjQ2OTA1ZTBmNjc3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTE5YzQzNzc5ZDU3NTI4NGRhMTg5MjdmMTZhNWQ3M2QwYTk1NGU0YWM4NDU1MmQwNzhlOWUzMTZkMGU0MWQxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQzMmJkOTQ3ZWUxZWJmOTk4NjgxYTZhOTkwMDc5MDc2ZjA5Y2NjMWMyNzljYjU2OGEyNjg4MWRkNzYxN2M1ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c92f28fc7e8945fbb833880bb6e5a46a",
+      "statement": "The BullMQ getApiHandler serves only the Bull Board UI under /api/jobs/board, admin-only outside development, and returns OK for other /api/jobs paths.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/bullmq.ts#L165-L189",
+          "version": "repo-lines-v1:sha256:83e0231321d1ec2b154e23dd1fa5d192e9b4ba40b6ec688fba6cd8494a45196a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkODZmNjIwMjI5NDFhZGM1NGU5MTRjOTgwNWIwODU5NzllNDE5NDc1NmVlYTMwNDM0MGUwZmQ0NjQ5NDM4OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNTk1ODA2M2EwYjFlZjZlMTQ2N2JhN2M2OTQwOTI0ZWVhNjMwNDc0MmIyM2JlMTJjOWU0YjNiMmFhYWVhMDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb8d089c0c5b4794839967a71990d07c",
+      "statement": "The Inngest provider registers each definition as an Inngest function triggered by cron or by event name, sends events with client.send, and maps runTask to step.run, so retries and scheduling are delegated to Inngest and the BackgroundJob table is not written.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/inngest.ts#L36-L73",
+          "version": "repo-lines-v1:sha256:08d311aa38ba63b98ee93d484cbbff4a868a761649bdb98659629504a9959591:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNzNkMjdmNDc4MGRlODkzYjc3ODgyMjgxOWZmN2QzODcyMDA0NmYwZjY1ZGY0NzAwMmJkYzk4MGQxZGMwMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNGUzMWRkNTY1NWQ5NTY0MTA0ZTZkODNhMzNkNjE0ZDFiYjk3MGFmYjMxODkzYjQwYzQ3Y2VhN2E2ODg4NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1ZTRjM2FhYmRjYmNhMTUwZTMzZjE3MjAxYWFmNjU4MTVkMjE4NDk5MWVhYjE3OWJjMDA2MTNlZTA2MzU3MGMifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/inngest.ts#L98-L104",
+          "version": "repo-lines-v1:sha256:39a553fee698aeed095506be3207d8a3e228adead4bd75a03ec4862f30e763c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDllNDcxM2ViNGI3NjlmZmUwZmI2ZmUzNzdlYTUyYWRkNTViM2YwYWZmYWVmZjM3ZGE4OGQ1OGM5MTJhNWRlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjk3OGUyNTAzYjhjZjM3YTA2ZjdkNmYwYTNhNmI2ZmUzNTY5MWZiY2FiNTBiODc3NWNhYjZmYWJjNzFjNTkyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGQyZWQ4M2JlMmFlNjAxZDk5ZGJlNzMxNDY0ZWE5YmI5NzE2NDBhYTkzNThmMWZkNzYxNDIzZjFlZDNkYTRhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjU1ZTMwOWQ0OWJlNDhkNDUwM2E1YmE5MWM4YzBlNDg2ZmY1Zjg3NmZmYzRiM2JhMDIyOGU5ZmY4ODc5ZmJmOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_370dace826264919a61b7914a6cf4fdb",
+      "statement": "The seal-document handler runs the whole sealing step inside io.runTask('seal-document'), so envelope-not-complete, unsigned-required-field, and PDF failures count as task failures, and the handler only seals when all non-CC recipients have signed or any recipient has rejected unless isEarlyCompletion is set.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L131-L136",
+          "version": "repo-lines-v1:sha256:2a10dffbfa5eb3adabf622be3851c8bbc21c92c5fcab5a71e396c299a6e85564:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI5YzQxY2JmNWVjYzY5NDhhZTJlYjNiMDBjMjNiYzAzOGQyMDljNDc1MmVlZDFhNjhkMmY0YTZmNmRhZTQxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGYzNmE1MDllNGQzMjAwZTQ4NDVlZWMzNzdkYTQ2Njk5MjcxNzBkODJlNjMwNmYwNWE0MTc4Y2U1YjBiNGZhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk2ZTM1ZDM4ZTNjZGRhOWIxYjY2ZDA3OGJjZDA3ZWU5ODUwY2JmNDBjN2I1OWE3ZWE3ZjU4OWZmYjhhY2UyMCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L40-L44",
+          "version": "repo-lines-v1:sha256:c07824793d298c6d4aee19c339d915899cf0bac60d69b741e52f6a668f727507:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE1YmUwMmE0MjFmY2YwYjNjMWNiOTcxNDRkNTdjMTIwY2ZlNzY3M2QyNzU3ZWNhOTc4YWE1NzgxMWM1Y2E2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc4ZmZjZTJlZWI5YjVmMzFiNzdiMTFlZGIyMGFkYTEwZDYzNjQwMTExNzhhY2VlZGM5OTgwMWM1YTU3MWQyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGVkOTIxNTcxM2ZiNjk4ODc2YzM5NmI3MDVmZmMzYmY2MDg4NzkxYjRmOTU3ODE3ZDA3MTY5MThkZTAzMDI5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzZmNTQ2M2MxZTVlODE5MTQzOWZiMWFjOTkyMjlhZjZhNmJiNWJkNzUzMGU0MGRlYTczMTkwNDg3NTQ1MjE4YiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L96-L109",
+          "version": "repo-lines-v1:sha256:8433c7405fe99e8661ae796b361c02d03bb1ba8ca5e5b80027b646c03987d81c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4MGJhODFkYWE5YzEzZjNiODRjNzJhNjYxOWU0OTFmYTAzMGZlMjU0MThmNDg3NDRmOGU1MWU5MzcyNDNlODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1YWNkNjZiMTlkOGY5YTg0NjY3M2RjYzNmYjlmNzIyNTRjYzhkNzIxZmRmNDkzYWFiZmJhZmU2YzJkNWM5ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNTg5MmEwNjM3NGI5YWRkOWU1YjBmNGMyZWQ2ZjEzYWY1NTVjOWQ4Nzk1YWQwZTYxYWYxMzFlODBiOTgwODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_500a49800e5a4f469706c6eca233298b",
+      "statement": "The seal handler writes the new document data, the envelope status COMPLETED or REJECTED, and the audit log in one transaction, and sends the webhook and completed-email job after the task, so a retry after a post-task failure returns the stored task result instead of re-sealing.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L305-L331",
+          "version": "repo-lines-v1:sha256:483c969656726aa1c91bdae7577407c67a0d3045ba9eef981e6f430960ac29f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhZjJjZDBiNzk0MTM4YzljOTM3Y2U5Yzk4NDQ1NTEzOTcwZDRhMTlhYmFhZGI3MjUzNDU5NzMxMWI2MzJhYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxNGEyM2Q5NDExN2ViMzczNDJiMjAxMmVjMDkyNGYwZDI2ODhmMTk4OTM5ZDM4ZDY4ZGI1Y2MwODg1ZmI3ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NWIyZGJmNTdjYTkzZDA4YmYzYmYzYjA5ZTYyZWRiM2Q0NmY3ZTk1YzlmN2VhOGQzMGQwN2I5NTBjM2E5ODEifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L350-L371",
+          "version": "repo-lines-v1:sha256:006d0c31ab15af81efa6aef24aa810832df37ef174713c7b5629ee72163ce2d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NzYyMmM1MDYwM2JlOTc1YmVkNGY4MTI4NzkzOTAxNWVlNmJiYTk2MWYwZTE2MmZmMmY0ZmE1ZTU3ZTFkMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5Y2QzM2E0OWNjY2FjYWQyN2VmMWI0MWMyMmQ2MmMyMjliY2I3NGM0N2MyNzc0OTJkYjgzNDVjZGRkYjhhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmYzJmZDBhZTBhMmI0Y2VjOWZjYWI2ZmNlNjhkNzIzMDg1MTA1YmU4ZWIxZWRhMDNkOGE1MzkyNzdlM2U2NjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9265d41d3ed409a8791b7c57a6bc90d",
+      "statement": "The seal-document sweep runs every 15 minutes, selects up to 100 PENDING DOCUMENT envelopes that have all non-CC recipients signed or any recipient rejected and no recipient signedAt in the last 15 minutes, and triggers internal.seal-document with isResealing true for each without awaiting the seal jobs.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document-sweep.handler.ts#L10-L62",
+          "version": "repo-lines-v1:sha256:1f964a4c5f13f82d4cd6ea96a7566836bf4a9c499de83f23b509390dc77b268b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMGVhYzgwZDNhN2VjNDRlOGI4N2RlN2RkNTE4NzY1YjkzMzk3MWFmZTdlMTBiZmZhZjNlMTdkYTViODVhNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMzUwYmQ5ODdlZDhiYzQ0MzE2ZTE0YTNiOTIwNzkxMzlkMGJkNGRlMmUzZjg5NDIwZTE0YWUyN2E3Mjk2ODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmMzdhODg5ZmNhMTkwMjViOWFhOTIyOWJhZWFmMGE1NGFmZjYwNzEyZDZmZThlODZiODViNDlhYWRkYjBhMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzNWYzOTMwODgzNDllZDRiMDFlNTM0NjhhMGZhN2FlZTdlYjllNzY4NGE1YWU1NDY1M2Q0MmE2NzZkNjU1YTIifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document-sweep.handler.ts#L71-L85",
+          "version": "repo-lines-v1:sha256:e762b413461ff8c3b0e04c8f4430871f0b16e1d5c40b5a0c809afd3c37037b93:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMGE5MDdkZDg2MzIzZjM0NDQzYjkzZTI0ZGRiNGExMzRmYmFhNzJlYzdhZTlhMDQxZjY2NjVhNDVlNWUxMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMzZlNGZlMTk2OTQ2YmIwZTNkYjdjNjNiN2Y3ZWNjOTQxMDFjMjVmMDJhMTcwMjkyOGU0ODgwNDljZjk3YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_460c4a695ffa4bd4832f792f40598856",
+      "statement": "Seal-document retries are unbounded across sweeps: each sweep re-trigger creates a new BackgroundJob row whose retry counter and task rows start at zero, so an envelope whose seal keeps failing is re-attempted every 15 minutes while it stays PENDING, and the handler comment's claim that the seal job's maxRetries bounds corrupt PDFs holds only within one row.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L193-L208",
+          "version": "repo-lines-v1:sha256:5b3c0266e5cc6d3a411af3c548468f3d41fa2de82c73622155fb9e04453fab38:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNTI2ZDFhMjIwYTk1NjUzY2RjMTI3ZDE4NjdlMjRmMzlkN2FhZTdiYWJmYmY1ODVjMTFhNGE3ZmYxZjFkZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YzEzNTkwNjY1NjMyM2QxYzVlYTQxNjU0ZWU2NmFmYjU4NWFjZGNmYWVhY2ExMjFkNWUzMGJmMTkzZWVkZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTUzNGE4ZTk0OTczMDBiMjU4Y2Q5Mzc5YWVlM2JiMGVjZTMwNGM1NzhjZWM4NjA1YTMzMGE2Yzk1NjBkZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZGU4NjY1ZmYyZjhmM2ZjNjQ2ZDg4OThjMTg5MzM4Mjg4MTUxM2U3ZTc2NTU1ZWU5MTJjZmJkYWY1NDk3M2UifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L396-L412",
+          "version": "repo-lines-v1:sha256:81fc280c1f43ee4c1d53bd9fa323e03b973a332019ffe8f62cce169aaa6ab263:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMWJkY2IxYzdlYzQyNWI2MTVkYmIwN2RjYjNjM2ZhZDY4ZmY1ZTkwZjlmMzUyOTJmMTRmNWNmNGQ1OGYyNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZGJmMWZjZGIwYzJiYzQ3NzFiNmIzNDU5ODQ0NWJjNmQ5YzJlYTQyYmVhYmIyYmYyODViZjA2NGM0YjA4MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1ODcxODgyODY1MWRiZGMyMjBkMDQyZTI5OTNjMWI0MDk3ZTY4NzAzYjgyZGJhZDVkYmU3MjYzOGViOTA3YzUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document-sweep.handler.ts#L14-L18",
+          "version": "repo-lines-v1:sha256:fe5f1d6cdf2f9149579caa9a15c17987503e7b951c7987f12d29ce32f303f39b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQzYzEzZTNhNTU4NzU5NzEwNDM3YTFiZjdkNjM0YTM1YjVlNjc1ZDI4NjEwMjgyMzMwNWFmNGYwMjVhMWZhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTExYjA0YTk1OGE4ZDMyYjg4N2I5NjUwMGJkM2QzYTRiMzU1NmY3MzFjN2QzYWYxZDFjZWFlOGVlNTk1NjgxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZmMmIxMGUxNDU3MWU1MzYzZjZkM2RjNjA5YTlhYmFjMzljZjM5YTRjMmYzN2MyMjQ4N2I1ZTI3MDRmZjMzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmZhZDlhOGFlNmY0NmVjMmU1NjA2YTgwZjA1M2ViMmYyOGE3NmYyNWRlNDg4MGEyMDQ1ODAwYjFjMmFiMzdkOSJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/admin-router/find-document-jobs.ts#L32-L56",
+          "version": "repo-lines-v1:sha256:3e502ceeb177af6c22d2c59cc120dfd27ceccbfb892d8ad80fe0aecd1358cbb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMzlmMGVlNWFhNTFkMjAzZGJjZWYxOTYxMmJmMzRjYWMzYWZhMmM3YjcxMDExY2M5NmE1NjJlN2I4ODQzOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwOTNlMTI5MDZhNjFmZDVjMDg5ZmVlOGZjYWZkOTUyZTU3YTU5MDlhMjQ5ZGQxMjUwOTQ5OGQyNzFhNzFjOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNjNiZjJlNzlmMDBjMDliZmUwNGExMzVkZmRjNmY4NTk1ZjUyODU2MmIzMWFlNDIzY2ZkN2MxNGI2MDlhNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjNDBmYzliYjAyZTcwMjUwMzFkN2E2ZWE1MDUzMGNjN2IyNmYyNmViNTMwZjU2NTA3NDA5OWEwY2I0NjIyMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91a320e9c6604e6daf675bb06eeefad7",
+      "statement": "The V2 seal path does not call form.flatten on the @libpdf/core document; it calls flattenAll, merges content streams, draws overlays, flattens all again, and removes the entire AcroForm dictionary before signing.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L404-L409",
+          "version": "repo-lines-v1:sha256:abbc48751c2212ecaceb16d30c7f3f2e00acf7f711b8a95e65d9779476caab3a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYzMmM0MjUzNGNiMGU3YTkwMTEyMmQ1YWQ2Y2MzYmQ1NzFiYmZmN2RhZDExYTlhNmRhZjM5Y2NkM2VmYzc2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDEzODA0YzIzYmI5NTE4MjM2ZGQ5ZGI2YTA5NzA2YTRmMTM3MDIzYjdmMzg4YmNiNDY1YjE3NTRkNWU5NzZjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2MzNzVkMDU0ZTY5YzA5OGM3ZjRkZTQ1MjZjZDVjNDAxYjU2ZWJmYzBhZGM4OGRmMzViZDQ2MzBmODNiMTc1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGEwNDI0YzBhN2NiMzdlZjU1NGZmZmRjODUxNGE0MGNkODFkMGQ3NjIxNDgwZmE0NjNjODM0NDkwYTExNGFhZiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L489-L500",
+          "version": "repo-lines-v1:sha256:7340a4bd636d42c6ee2274564bb4b0da1cb087b4188090e2130c851eb283e63c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NWVkYjgzOGVjYjhlZDk4NDJjZmY3ZjQ3ZTE1MzBmYWNjNDE4NWM1NDc1MWZkZGUxZjhmOTM2NWVkNTE2MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjMjE2MDM2OGYzMWIxZWM3NzdhYzU2NGFlMWY1NjliMmFjYTM4ZWU1YTMzMmU4MGZhMjlhMmQ4N2JiMGQ3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4OGVjNjMyMjIyYjhmNTU0YTMxMTA3YTZjNzRjMzEwM2JmOTJhNzI5NTk3OTBjNTFlODRjODQ0ZWQ2MTU0NGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_457a4fcf5a0b478baa24e79e7e33e989",
+      "statement": "The V1 legacy seal branch calls form.flatten on a separate @cantoo/pdf-lib document built from the sealed output, so form flattening does occur on the seal path in that branch.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L430-L449",
+          "version": "repo-lines-v1:sha256:e380cb4418bdfb098ea3eb46c7b37e9963364f19d25b7b4667b446ead078fe32:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1NDEwYmQ0NzUyNjc4ODM0NTIzMGE2YzY0ODhiMjM4M2JlMGUwNjYzYzM4ZmI3MTY3ZmFhY2M3Y2FkM2E0MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYjNlN2NkMGMzYTYyMzA0NzY2ODE2MWQxMDRlOTlkODYyMDljYTNlNzc1NGEyNWIxMTlhNDkwNzg3ODA0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3NmYxMDc5NWQ5YmZlZjNhNzAxMDMwNzA0YTRiMTRiNzU1YWIyMmFhNTZkNzk2OTEzZDU4ZTJkYzBjMDBmZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca3e51e9f28b4a9c9a4cf15e2bfd027d",
+      "statement": "The upload normalizer normalizePdf decrypts encrypted PDFs, merges split content streams, flattens layers, and calls form.flatten and flattenAnnotations only when flattenForm is true, which defaults to true; envelope item creation passes flattenForm false for templates so their AcroForm fields stay readable.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope-item/create-envelope-items.ts#L62-L62",
+          "version": "repo-lines-v1:sha256:4a3f217566836bcf6dde1efc49f440f1450d0327f9ceca762cc2c9ae63eaa810:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGEzZjIxNzU2NjgzNmJjZjZkZGUxZWZjNDlmNDQwZjE0NTBkMDMyN2Y5Y2VjYTc2MmNjMmM5YWU2M2VhYTgxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGEzZjIxNzU2NjgzNmJjZjZkZGUxZWZjNDlmNDQwZjE0NTBkMDMyN2Y5Y2VjYTc2MmNjMmM5YWU2M2VhYTgxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzUxNTU0MTU5MTNlYjVhYTgwNGYxYTM3MzY1ZGQ1YWFjOTZhOTQ5MDM2NTQyNmEzMmI3YjE1YjZiMDkwOWZkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDYyNzFlNzdhMzM4ZjJjYmRjMDJkNTBkZGEyMDU4OTU0MmQyZDE1NWU1ZGFjMWI0OGQxNmRjYTNjOTc0NGEwNiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/pdf/normalize-pdf.ts#L9-L74",
+          "version": "repo-lines-v1:sha256:a11c5d5ca9462622db5378edded985cd894d203bf5a0187e2a1ef9b8759b7a68:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZTZmYTVjMzU5MTY1MTcwMDg4ZTkzMTE4N2JmYWMyY2M5Nzg5MTI5YTNmMDgzMGEwNmI0NGIwMjk1MDM3ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3ZjA1MmViOTc4NGEyY2ZlOTUxNzY3NTIzMmFmNWU3MDRhODk0YTczZWEyMjk4MjQ2NGMyYzZlMGExOTRiMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3aeb081e1bf340dd98bc3d059413629d",
+      "statement": "convertToPdf rejects inputs over 25 MB with CONVERSION_FAILED and inputs whose first four bytes are not the OOXML ZIP or OLE2 CFBF header with INVALID_DOCUMENT_FILE before any LibreOffice call.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/utils/convert-to-pdf.ts#L11-L31",
+          "version": "repo-lines-v1:sha256:5268671fa268675921bf9c77c40025aed1ff3896b13c15f358ba838cd19911b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1YzRmNmNjYTA5YmJkMzE0Nzc0Y2YyZWEwZjU2YmE4YTNmNjZkMmYwMTEyMjgyNjY3NTA2YWZmN2VjMWE0OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0MDVhZjMwZGM4ZGM3NTg4N2MwOGU1YTUzYjdjZWIwY2VmNWE3Njg5MmI0ODM3MWE3NDMzMDNhMzMxZDE3OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyYWFmYTBmYWE3YTgzNGM3ZDM0ZGIxMjk1OTJlMWRjYTczNjA0NmJjZjc1YjAwNzI5NjhkOWE2NjFhMGZkODgifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/utils/convert-to-pdf.ts#L48-L59",
+          "version": "repo-lines-v1:sha256:ce28b58011aabca7a9cdea5a5f98d6ede93dd2d3d7b58e1dcb2c9d47ca7a3139:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZDRhNDk5MGM5N2UwYTg5MDc0MmI5NWYwMTVmNTI5MWNlZDIwYjVkNjg3YWY4ZGYwYmUxYzFiYTEyYTg1NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNjQ4YmMyYWEyODlkNmM2YzcwZmQ2ZjIxMmY1OGQwMDU5YmYzMjUzMWU0YTQ1M2RlNzc2NjMyOTZmZDE1MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxYTVhMjljM2Y4ZDdlYmE3ZDU4MDY1ZGRhNjA1NGJkY2ZkMzBmMWZjYmFlNmFjZDJmZjlmZmMwYTA5N2QzZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fec865d7cec04af4a91961d07d85483c",
+      "statement": "DOCX and DOC conversion runs soffice --headless --convert-to pdf in a temp directory with an isolated -env:UserInstallation profile, serializes all conversions in one process through a promise queue, enforces a 60 second timeout that maps to CONVERSION_TIMEOUT, and maps a missing output file to CONVERSION_FAILED.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/utils/convert-to-pdf.ts#L13-L21",
+          "version": "repo-lines-v1:sha256:7d0e9bb4ee08401ec3c0cfee67239de0ef58aba35d36f3a754b486c5a5bff76b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGJmZjA4ZWVkYjEyMmE3NmYzZmU4Mzc1YjdiNzkyMzVkZDRmNTk5ZmJhZDE3ZDNhMDU4MDU1MjViZTViZTg4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmY1Mzc5NTk4YTUzYmI1MjRiZDk4YmVlYmEyMDUyMjU2ZDY3ODM2Y2UyZWViYWI0ZDhlNDk2ZWUzMDQ3NzNhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzRjMjRkY2VjMjI3MDBmYjUxNDMzNmZhMjgwN2JmNTljMTBlNjMzZWM3ZDBlZjMzNzgwMmQ4ODVlYWY4ZjQyNCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/utils/convert-to-pdf.ts#L63-L114",
+          "version": "repo-lines-v1:sha256:c9d5db39aa530694ee43d9e5a6a482104d0ef19ccba4aad811004e509a022417:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NWQxYWU4Zjc4ZTcxY2MxYzI2YjcyMWY2Y2ViMWZmNjVkNGYwMWM4ZjUxZTU2MWUxMTI4N2QyOWYxNjE1MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxYTVhMjljM2Y4ZDdlYmE3ZDU4MDY1ZGRhNjA1NGJkY2ZkMzBmMWZjYmFlNmFjZDJmZjlmZmMwYTA5N2QzZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f5e5cbb32694285940f4def75e9fd1d",
+      "statement": "Upload paths put-file.server.ts convert DOCX and DOC uploads with convertToPdf before PDF.load, and the DOCX entry in the upload dropzones is hardcoded rather than gated by the Gotenberg configuration, so the LibreOffice path handles Word uploads in this revision.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/universal/upload/put-file.server.ts#L118-L124",
+          "version": "repo-lines-v1:sha256:76e929dd654a2b13d538709c2304335fa742def0464d857bee3abe226990c6cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmVhZTg2ZjNhMTlkMTU5NWZiZGY4MmRlZjcwOTVmM2Q3YTI4MGQ5MGY3N2NmMzZmZjI3MWJlMWRkZDhiMTNiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQwMjk1Njg4Njc4MTIwOThhNWZiZGE1MDQ4NzA5ODU1ODVmMmFhODZhMWVlM2E3YmUzYzgwY2FiMDFmYmY5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE1ZjYxMzliZGZiOWUyMTQwMWY5Y2Y5MTc0N2JjZTA5ODE2OGY2ZGY4NDNjMzViNDk2MjRhZTVhOGRkOGEzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ4ZTk3NjUxZTQwYWIzNmFlNTBmYThmMmMwYjdmY2QxNWZiYzVmMzkzNzJmYjhlZTAzMTY2Nzk3OGUzZDY0YiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/universal/upload/put-file.server.ts#L44-L49",
+          "version": "repo-lines-v1:sha256:83c92c5b3cf06a60b1e8093af072e87e0f19f861656bece5f89a596af1fa177a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjkxMjI4NGVkNmMwMmY4ZDMzNThlMWM1NTZkNTU0YTY4YTkwOTVlOGFlYjFmZGRjOTVjZTcwMDRlODA4Nzk4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ2ODY5MmE3ZjE3OTY4YTA1MzVlY2E1MDRmNTQ2OGExZjZjZTA1ZTI0MDBmMzc5MDczMDU0NTgyNTgyNDMyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRhMTdjYWViMWQ1MTcwODFkMjFhMmYxODFiZTcxMjY0YWM2NjYxZmM3YTk0MDFkNGI3M2YwNzRmMzBmMzQzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWY4YzEyOTVjMzJmOGNmMWEwMGRjNDg0YTY3YjRmNzQ0OTc4NmVlN2RjZmVkODJhMWM0OTVjMjNkYWY4MDk3NyJ9"
+        },
+        {
+          "resource": "repo://packages/ui/primitives/document-dropzone.tsx#L55-L61",
+          "version": "repo-lines-v1:sha256:d4252582df7b01813ea3ac4c8d46cf822f4363b9457195dd784740e7f75699ad:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjU3MGQzNTRjODlkMjFlMGJkYzU0MGUyNWM5ODQ0NGIwMWQyM2IwZTkwMzVkYzVmZTAxNzBiNDQ5MGRiZDg0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI2NmQ5M2NmNjU4NDRkZTQyY2M3ZmQ5N2JjODE1ODA4YTJmZTMzNjQ5MTY4ZTAzN2MwOWY4NjYxZThlNzE4ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b239ed807394d90819e1adbeaeca34b",
+      "statement": "decryptPdf runs qpdf --decrypt with the supplied password on a private 0600 temp file under a 30 second SIGKILL timeout, maps exit code 2 to ENCRYPTED_DOCUMENT_REQUIRES_PASSWORD, a timeout to DECRYPTION_TIMEOUT, and other failures to DECRYPTION_FAILED.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/utils/decrypt-pdf.ts#L11-L12",
+          "version": "repo-lines-v1:sha256:6023c53af16f2a2eaadc308f0f70a07ec858e62ac613ef6ae7b9181d3b2abb38:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY3MTZhZjU0ZjA5YmNmZGUzOTA1ZmEwYzM4ZDZhMGU1OThmOWI3ODY3MzE5MGQ3YTBlMTdjYTNiODc4MGI4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmI4OWY5ZDk3OWYxM2U3NDRiZGI4NGQxNjI4NmMwZDAzMWM3NWE1Mjg0OTkxZmExM2JlNzMxYjllNDJlNjhhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQwNWFmMzBkYzhkYzc1ODg3YzA4ZTVhNTNiN2NlYjBjZWY1YTc2ODkyYjQ4MzcxYTc0MzMwM2EzMzFkMTc4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJhYWZhMGZhYTdhODM0YzdkMzRkYjEyOTU5MmUxZGNhNzM2MDQ2YmNmNzViMDA3Mjk2OGQ5YTY2MWEwZmQ4OCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/utils/decrypt-pdf.ts#L29-L76",
+          "version": "repo-lines-v1:sha256:872880fbc9ff958541e567c0cb5ec4e2a8ccf04c71971c865eaadb9a32da35c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMWZmZTAxODc2YjY1NGE4NGU1ZmFlMTViOWY3ZGM1Y2E3NmVlODhjYzZjMTI4MGRlZDg5ZDhkODAwOGE4MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNjQ4YmMyYWEyODlkNmM2YzcwZmQ2ZjIxMmY1OGQwMDU5YmYzMjUzMWU0YTQ1M2RlNzc2NjMyOTZmZDE1MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6a23f65752a4613a514e033d2bfbcb1",
+      "statement": "findBinary resolves soffice and qpdf through a cache, then which or where, then known install paths, and throws AppError DEPENDENCY_MISSING with install instructions when none succeed, so a missing LibreOffice or qpdf surfaces at the first conversion or decryption call.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/utils/find-binary.ts#L24-L46",
+          "version": "repo-lines-v1:sha256:5a6a71e047142e3570babf6606c8ba98cd40af93cb822890dcf5237d657b087f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZmE1NThiYWEzZDU0N2IwZjZlNzZkMjJiMDMxYTQ4YmM3NWUxOTA4MjY3NDdiMjNjZGYyYTliZGRhMWI0YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNjQ4YmMyYWEyODlkNmM2YzcwZmQ2ZjIxMmY1OGQwMDU5YmYzMjUzMWU0YTQ1M2RlNzc2NjMyOTZmZDE1MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2YjYxNzQ2ZjhjNzNiMGUwZTNlYTU4YWY0NjA3M2JhNDQ1ODNmMjVkNzQ1NDNkNjg3MGQ1NjJkZDAzMDNjYmUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/utils/find-binary.ts#L86-L118",
+          "version": "repo-lines-v1:sha256:f7f48deadfea63a42554cc1bbe974c7f67c7094f40bbf7091f2c1e2b15c07f97:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OTU2MjUzNzUzMWMwM2ZmZmI2ZDBhNWU1ZWU1NDU5YzdlMjgyMjRiMmVlMDZhZjA2YWUzNjBhOTIwYjdlMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NzFhYzAwZWRlZjE2NDNiMzgxOWM2ODgyYWE5NDZmNzlhOWQ2ZWZiNzM4YzMzZjRlZWY0NWQxNjYzZDlhNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_31d1cbedee31434a90e6cb949f4a66c6",
+      "statement": "A Gotenberg-backed DOCX conversion module exists under document-conversion, gated by NEXT_PRIVATE_DOCUMENT_CONVERSION_URL and protected by an in-process circuit breaker with a 30 second cooldown, but no caller in packages or apps imports its convertToPdf entry point in this revision.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/constants/document-conversion.ts#L15-L31",
+          "version": "repo-lines-v1:sha256:ef3d9780c649aa1ea66269aa732a47aaed57f564f548268e10342602b7e41063:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZTJhYTgwNjVlM2VhOGViYjk4NzY0MmVjMWYzMzZhMzc0YjRkNGZkOWE3YTEzNTI3ZDkwYjZjZTYzMjdkYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1ZjVhNjk5YzcwOTY1MzQ0YjQ0OGJjMTNiYTNmNmI1YTVmMzRlNDlmMTMzZjI3YThlZWUwYjY4NWRjMGM3NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNTE5YzRhMzRkOGMxMjUzZTExNDQ2NTUzNzZkOTQ0OTkyMWMwNDhhZTUyZWFhYjZhOGY5YTc1YWUwZGE4NzAifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/document-conversion/circuit-breaker.ts#L14-L37",
+          "version": "repo-lines-v1:sha256:8eb81dec8e7f2c26441d6cc432a62e6cad9c84f4d9497a910d25384f8fbe71d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5OTlkYzk0ZjI4ZDFjNjJhYjdlNjRhNWQ4MTE2ODFiY2JiYWFjYzI0ZjVkYTgwODIzOGNhYjY3YmRmYzFkYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4ZDUzMDM5YzA3OTI1OGRmMzMxZjAzN2FhNmMxNDUwNDRhMWVmZWYyYmJkYTM5MTZjNjliMGEyNDNiMmFhZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/document-conversion/docx-to-pdf.ts#L26-L62",
+          "version": "repo-lines-v1:sha256:0f94e9e7f4627e8d6cce65eda22c4953841d96a0c58e6f345af9c8a9fd8e5fed:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlMTIyNDEzODQ2MDhkYjk0Y2Y0MTI4ZTZiYWY5ZGZhNWY3OTQ2MzRiYWZiMDBhZWQ2Y2Y5YWY4NWE2NzFhYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyOWYwZGU1ODI3ZWU3NmM2MTgzNDAzMWFjYTgxMzY1NDIzY2FhOWEzZDRiOWVhMzExZmFmNGY4N2IzM2RjMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZmZhOTJmNjRjNGRlYzRlNjc0MDEzNDg0NTE1NDczZTBlMDZiZDUwNzBjMzVlNTgxOWUzZDM4MTgxNjM3ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmE2M2ZlMWEzZTBiMzUyZDAzMjVhMDJkMGE1MWFlMDljMmUwOTIyZjM1ZmQ0OTY2ODU4ODc4NTFiYzNlOTQifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/document-conversion/gotenberg.ts#L34-L82",
+          "version": "repo-lines-v1:sha256:99eba29fd8c404e6ae036a9ba236ea12fce5852819d542c1fb568b8e92392d16:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMDU2OTgwZTE1YzMwOTUwZjFjOGI5OTE0OTYwNThiN2ViY2VjZGU3NWQ1MWViZDAxZDFkZWNmMjBkYmRmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNWE0MThiYTlhMjg2NTY3MGI4ZDM3MjA1ZGU2ZmQ1NGRiYjE3MTdlZjAyYTBkZDhmNzJiOGQ5NGIwNzAxMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNWQ3YWM0N2Y0YzM4NTJiYWVkZThkMjU4Y2I0YTNjZDI3OTMyNzZkZDlhYTYxYzc4YmVhOTMzOTg2ZDRmYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlN2RmNjRiOGNmZjdlMmZkNTc5N2Y1ZGYxOWFiNTYwZGEzOGY0ZDhjZjVjNTNlZDNjYWVjY2FiYWE0ODBiYTIifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/document-conversion/index.ts#L27-L36",
+          "version": "repo-lines-v1:sha256:86cbc8751502669dbc25d2cc5d8b7272be7a8add4c4493e0fa6a7ec6d2aa36d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ODE0NzBmNzlhNzIxYzk0ZmY1NjM3Yjk3ZDA5NjYyZThlZjE2YzkzN2JlOGIwZTM4ZTc2ZjliODYyMTlhMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzMDVjZDRkOWRhNTc3OGM0ZmUxOThiZjFmZDBmNWNhYzM2NDZhNTQ5Nzk5ZjYyZTBkMmJhNWViMDUwNGEzNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2M2Q4MTMyMzQ2MDQwZWUyM2EwMTI5NjYzNTdiNGVjMjU5MDgyNDhlY2FmMmM1NzdkMGRkOWVhMTRmYjFhMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2905596ff0424332be3efb2c02990ace",
+      "statement": "The runtime image installs libreoffice-writer, font-liberation, and qpdf in one apk step, and both the CI build_docker job and the PSD401 build check command -v soffice, command -v qpdf, and fc-list for Liberation fonts before accepting the image, but these checks confirm presence only and do not run a conversion.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/build-psd401.yml#L39-L43",
+          "version": "repo-lines-v1:sha256:24cb5e177e88db3330ab094fae80ed9a5c869eebd4b58e87c1696c1d7aac4c4a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUzODgxNjI1NjAyY2ZiZTRjY2ZiY2E1NTg0OGQxOGE1YWZiYTdmYzljZTliZDRkMDEzNmVkMGE3Y2ExNmFhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjcxNWY3MTMyYjNiMTJlMDkwZjc4ZGM0ZTBiZWY1NmQ1MDEyYzAzNGIzMzUxNTNiYzA5OGVmMjhmODY0NWYzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzVjNDM2ZTBlMDQ3ZjFhY2Y2MTJiODNjNTNiOGQzZWIwNWU5NDQyNDcwODE4N2Q4MWJkZDZjMGNmZjcxMzliMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmMxZTViMDEyOWVkOThjMDkzYzAzNTBjNTQ3MGFkOTA0NzljZmYyNmQyZDc2MzE4MjI5NzlmNmY1ZjEyMWEwZCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/ci.yml#L53-L61",
+          "version": "repo-lines-v1:sha256:d9e073f116e31a5c4a61bf3070921537e747d3c400ad3f647b8150f58a175713:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhhMzMxN2U2NzAyNTNhZmQxOTE2YjFkODg3NjUzZjU0MWRkMzM3Zjk1ZWE1ZWUxYjE4ZWZmMDNlZTkxYTIxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg0MjhjNmQxZDY3NmQ4NTU2Yjg5MzE4YWI4ZWY5NjczZWVjMzRiNDlkZDEzYWUxYjM0N2Q1ZTdjMzQ0MjMzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzNjMzk3M2E0OWFmOGQwYmZjNTE3NjBkYmQxZTE2ZTAwZDQ0MWI2MWYyNmMyOTMzYjljZWNjMTJiYTBlNjQ3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://docker/Dockerfile#L110-L122",
+          "version": "repo-lines-v1:sha256:265cc2e65a705480617e52b42f4a53880321523e1d66e80ce69eee79fe237f65:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwN2Y4NDlhNDJlNDcwMDk4ODU0MTAzYzdjMzRjMGMzNmQwM2I1ZmZkMGY4YjgxOGE1YjljYjJlNWUwNmFlMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NjM0NDAwMmMwOGRmNTlkN2VmMDAzZTAzNjIxZjQyNWUyZjA2YWMyMTg2ZjM2ZmJkMDZjMTJjZDAxMjFlYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjZjU5OTkzZWIxMzgwMWQ4OTVhZGM1OTQzZmQ1NTYxZGUyMTk4NGNhMzgyMDI0M2IwNDBlZThjZTdlMzM4MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YWNjODRkYjQ5MzZhZmQ4MDUzODc3ZTRlMTA3ZTVhMzNkNmYwODc1ZDUyMDYwOGY4ZGFjNGFmODg4NmYzM2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_764fd61e010f4acf945f6f020597bf02",
+      "statement": "The LibreOffice and qpdf integration tests use describe.skipIf on binary presence, so they pass without running on machines that lack the binaries, while the converter unit tests mock findBinary and child_process.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/utils/convert-to-pdf.integration.test.ts#L13-L13",
+          "version": "repo-lines-v1:sha256:e9e902b640e69a81701e5dfb6603321e7801cf70d176c6b26077fde3aa7ba89f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTllOTAyYjY0MGU2OWE4MTcwMWU1ZGZiNjYwMzMyMWU3ODAxY2Y3MGQxNzZjNmIyNjA3N2ZkZTNhYTdiYTg5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTllOTAyYjY0MGU2OWE4MTcwMWU1ZGZiNjYwMzMyMWU3ODAxY2Y3MGQxNzZjNmIyNjA3N2ZkZTNhYTdiYTg5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgxZjgxZWZjZDAyN2Y4ZjNkNGMyZjQzNWVlYjMzY2Y1ZTUyZDBhMDE2YmJjNjZhODNmMGRjZTA0MmZhZDEwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDNlOTFmOTMzZjllNDA3ZDQ4ZjNmOTJkMjg3NjU1ZTljZjVjOWRjMmNmZTI5OWFlYzE4MDkyYmExMmY5OTkyYiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/utils/convert-to-pdf.test.ts#L7-L21",
+          "version": "repo-lines-v1:sha256:1c4c98e3943e170522d579555496ab94983cf3139f9a3ec0141ddca1e39e31e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MGMxYTExZjQ5MjQ4NGIzMDFlM2NkODdjMTk1MTgxODhkYTg5ZWMzNThiZjc2NTQxY2RiMGYwNWUyNjBhMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNzQxZDJjMDhlNmY1MTBiN2U5YTI2NGYzNzhmOWNlMDA0OWE1MDRlMGU3ZWY1ZDY3Y2QzZWE4MTNmODU0NzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4MTFmOWQwMjM3M2NiMmZkOTRjYWE1MGQzNjkxYWJmNmJlMGFlMjE0NjQ2YmUwMDRiMzVmYzczZDA2NWQ0ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2ZjdjZmNmY2U3M2JhY2EwNDA4MzFjYWEzYzFhNWNjZGRkNzk2MmQzNzNjZTg5ODNkMDA4MjZlMTU4YmFhMmEifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/utils/decrypt-pdf.integration.test.ts#L13-L13",
+          "version": "repo-lines-v1:sha256:a8ede61b88394e682cda35a21596f0d73e6da226584637f3e924fb20d2bae4c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYThlZGU2MWI4ODM5NGU2ODJjZGEzNWEyMTU5NmYwZDczZTZkYTIyNjU4NDYzN2YzZTkyNGZiMjBkMmJhZTRjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYThlZGU2MWI4ODM5NGU2ODJjZGEzNWEyMTU5NmYwZDczZTZkYTIyNjU4NDYzN2YzZTkyNGZiMjBkMmJhZTRjOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNiMDdkMDMxZTU2Yzc4NzM0ZTM1Yzg0MmMxMWU2MTNjOWE5MTc0YTMxOTUxYTNmZGU3Y2QxMGIzZTU2MGJjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDlhZWM0NzY3Y2YzMTBiNTg4MzU0OTg2Zjg1YmNkNTBmMWJiZjIwZmQ5NDhlZDA0MzE4MmY1MWIzOTRjY2ExZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b15589b1475d4fb98b0ee98156af77aa",
+      "statement": "client.test.ts verifies that JobClient.startCron logs and rethrows provider initialization failures and starts the provider cron scheduler when initialization succeeds.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/client.test.ts#L28-L53",
+          "version": "repo-lines-v1:sha256:a16cd49d72647f61bb366bd23da6dd16a0c48c258166f6f1e9188f4f85a8651d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MjQ5NTMyNzg1NzJlZGVmNzQ3ZTkwZTAwMDZmZmMyMTVjZGI1MzVhMmEyYzA2NDUzYTZlM2UxMmIwYTAwZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkZWM0ODk4MzU3YzNkNzU5N2Q3OTZkMzQ2ZjAwNDRlOTE2ODhhNjkyM2RmNDE1ZjgwODBjYzQ0MTJhOWRjZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-14T08:15:33.500Z"
+  }
+}

@@ -1,10 +1,10 @@
 ---
-okf_version: "0.1"
+okf_version: "0.2"
 ---
 
 # Files
 
-- [Documenso (PSD401 Fork)](quickstart.md) - Peninsula School District's fork of Documenso, an open-source e-signature platform, run as the district's DocuSign replacement. Remix (React Router) app on a Hono server, tRPC + Prisma + Postgres, self-hosted on-prem and on AWS. Enterprise features unlocked, Stripe billing stripped.
+- [Documenso (PSD401 Fork) Quickstart](quickstart.md) - Entry point and task-routing map for the PSD401 Documenso fork: what the fork is, how to start the local stack, which test commands exist (per-package vitest, Playwright E2E, binary-gated integration tests), and which wiki page to read for each kind of change.
 
 
 # Directories
@@ -14,3 +14,5 @@ okf_version: "0.1"
 - [identity](identity/)
 - [integrations](integrations/)
 - [operations](operations/)
+- [testing](testing/)
+- [workflows](workflows/)

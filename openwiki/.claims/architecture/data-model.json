@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a597408aeb448d1b5aa139b44e60a66e089d8aa11814175ee7e52ad304d60707",
+  "claims": [
+    {
+      "id": "claim_caf4dd7db0644d2bb1d7f579e99c98c7",
+      "statement": "Envelope is a single Prisma model for both documents and templates; the EnvelopeType enum (DOCUMENT or TEMPLATE) discriminates them, and template-only columns (templateType, publicTitle, publicDescription, templateId) live on the same row, with a template direct link as a 1:1 TemplateDirectLink.",
+      "evidence": [
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L1151-L1161",
+          "version": "repo-lines-v1:sha256:fbb2fc2fc2362faabc19c065d7925005a8c52e2b3183b3cdd669415cef692184:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkOTNiMGVmN2ZhZDkzYjlmMjQzYTQ0YWM5ZWY3ODllNTMyYWRkZWM0NzM1NThhZGY5YjU2ZTQ1ZGY3OTFkZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhMGJmNzY4MDVjZjE4ZTVkYjExZWIwMWFlMDA3ZjI5ODg2YWY0YTBkZmE0YzllODQ5MDcxOGZhNmYxZjQ2MDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwYWNmZDM0YWI3NmMxNmYyODNjMjhmOWMzYzEzMDJlOTMwYzhhYzczNjU1MzBhNDA4ZjdiZGU0ZjQzM2I3NzAifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L443-L508",
+          "version": "repo-lines-v1:sha256:a88e8f8c960e753122dd20c4d40fcfd3d6210c581f27120e295d5e3c3905d06d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZTY3NGY2NzA1YjQxMDY1MDdkNWQxOWU5MjI5MTEzOWQ0MmJhMGU4YzgyMGQwMGEwYWQ1N2VjNzM3MjZhMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNWZlOTgzOGU1ZGRlY2RmNjM1MmM4Y2I0ZjU3MGY2ZGQ5NTNiNmE5NzUwZWViODZhYTcwYWVjMWVjOGNkYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhNTIwM2NhNDUzYmU4OTM1Njg3NTNhNzEyNDMyMTczYzE3MDE5MDc0MzliZmU5MzI1ZGI1MDA1YWQ0NzI0NzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3087fb08b0da4a0ca36d9668b74de9e9",
+      "statement": "DocumentStatus has five values (DRAFT, PENDING, COMPLETED, REJECTED, CANCELLED), and DocumentSource has three (DOCUMENT, TEMPLATE, TEMPLATE_DIRECT_LINK).",
+      "evidence": [
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L387-L399",
+          "version": "repo-lines-v1:sha256:7eec9a400ca0e23b1af4ea71757ebcd7424c4e01f688c581a1a1b9f2fb0b00d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyODRiNWJmMTE3NjkxODJhY2Q4NmE5NDVhNjdlNmJhZjRiZmE1YTkyZDM1MjQzOGZiMDhkMzg3OGIzMzVkYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNTcwZGM1OTEwODdmOTBiMTE2N2JlNGRiNTI3MmQ3MWI5YzdjYjU5NmQwZjY5YWY1ZjUwZGVmMTM2ODkxZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1ZjY1NjQ2ZDE5YTQzZTA4MDdhYjg3YmI3Zjc5ODU5ZDUxNzdmMjhlY2JjZTA2NTcwMTM1ZWUyNDRlYjZiN2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59157fc6b62a4c87892de04cd5b2a59a",
+      "statement": "Envelope.secondaryId is unique and carries the legacy identifier form document_N or template_N, where N comes from the Counter rows named document and template; API-facing ids must be mapped through the envelope utilities rather than assumed to equal the primary key.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/create-envelope.ts#L339-L354",
+          "version": "repo-lines-v1:sha256:723d93e84c3bb6fd8d0a8cb20d18bc69e80cff674ed9c921b6a95f434288bf8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMTI0MDUxNTk0MDhmMTA1ZjA2MDY1MTFiNTc3MTE4OTIzY2I3ODFiMWZlYTZiMjBjNGNjMTM3NDBiYWIwNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmOWRiYzdmMmYyNGI1Mjg0MzU3Zjk4NjMwNmZlZjA0MTdjYzZmODFhODNhMDJiZjgxNTBmNzExMmY4ODNiMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiMDQwYjk5NDJjZjQ3NjNlZTVlMDNjMjdlNzU4N2ZhNDgwODFkOGM0NTJhOTAyYWI5NTU2NWQ0YzEyMjgzOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNDQ4MTE5MmUyNjE3MzY2Y2FkZDYzYmFiOTdiZWI4MDI1ZWRiN2NkNmFlMmM4MzJlNDllNTM3M2ExYzQwMDkifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/envelope/increment-id.ts#L5-L39",
+          "version": "repo-lines-v1:sha256:22fee00ceeb3a28d1a7597517cdf57c861cc12bc7bd76fa40e04f5e43cb28abf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMjkzN2RiY2EzNzZiZThhYjNhODc0NjM4Y2I1ZTQ1ZDM5M2Q5ZTFkMGU3NzAwY2MyZDRmMmUwNWFlOTJhNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmODk2ZTAwYzI1MTI3N2U3NzAzMDc2ZmJkM2I5ZjczOGNiMDE2N2EyNzJjMWIxMzVlZWU0N2I3YTc4NzQwZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/utils/envelope.ts#L177-L193",
+          "version": "repo-lines-v1:sha256:3b0389f5a6cfd5327b90d60ca62dfeaee9c5a9a58d7a03f68ed53e64b2bc857d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViOTUxN2EzYzU5NDM4ZmQwMjk2OTA4NTI3YTExNTk0N2I1NDU3OWNhNzNjMjIzNjJiMDQzYTVhZDViYzAwYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3MTAzYmZkMGJmOGFiNTY2YWMzNzhjNTljMTYzMTZkMWI5ZWMyZDY4ZmY1NGQ4NzhiMTJkNDliNmM5YmNjYmQifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L443-L446",
+          "version": "repo-lines-v1:sha256:5e0e118ae44595694b3e221fc334b701d4ac99e246b23a64422d01649e452f0c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdlNjc0ZjY3MDViNDEwNjUwN2Q1ZDE5ZTkyMjkxMTM5ZDQyYmEwZThjODIwZDAwYTBhZDU3ZWM3MzcyNmExNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA0N2Q0YTMxZWMxMjFkN2ExOWMwODhhNzExOWZmNTE4ZmY4N2M4YjMzZTE3ODcxZWJmMTVhNmYyMmY2ZjAzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM1ZmU5ODM4ZTVkZGVjZGY2MzUyYzhjYjRmNTcwZjZkZDk1M2I2YTk3NTBlZWI4NmFhNzBhZWMxZWM4Y2RiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFmZDlmNDRhZWUwYzQxMTYwY2MyNjY3MjlkMGNiYjBhMzZmZmZjMTAwNGYwZDE2YTI1MDg5YWMyYmViYzlkZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_63aa5839deff499c852b61eb4002c39e",
+      "statement": "Envelope.folderId is nullable and is cleared with SetNull when its folder is deleted, while Envelope.userId and Envelope.teamId cascade on delete; createEnvelope can set userId to a validated delegated owner instead of the caller.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/create-envelope.ts#L309-L355",
+          "version": "repo-lines-v1:sha256:a20403f9fb85c226713319beb19d89b249965005ddc25a6128eef1eee348d110:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhMjEzNDc3NDEzZGFhYzFlYmRlNmU5NjJjMzQ5Y2UzY2M5YTdmMWFmZGM4YjI1ZGJhMTE5MGI0MGM1YWZmNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMDRiYmZiNDZhMDZiNDJjZjU5MWJiZmVjMTBjNDllODFiMmZlODFjZWM0YTBmMzA3MjY2ZTA1NGVmMzNlNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzNGM1YjAxNzVkODYxOTRhN2Q3ZTExNzgxYjAwOTcyY2ZiNTc0YmMyMGNjYmI2OTM4MjBjYmQ4ZWYyZjdhZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxOTRhOTNhMjFjNzQ0ZTM2ZTYyNmFmOTg3MjE4NzI5MmExYzY1NjViNDE4NzQ4YTZjM2I1NjhiYTZjM2Y0YjkifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L487-L494",
+          "version": "repo-lines-v1:sha256:7f059f34ad49d919d9369e56273c3633588575b13a1758f905d617abfada5b12:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQzMGY0NDdkMDVkYTdhMmUzZDljODc1NjdjYzQ1YmNmNTkwZmJjOGI2OGZkYzhjMmExMDI5MjQ0MGM0ODU4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDcwZDMyNTE2Mzg5NTUxOGMyZGJmMWVjNjI0NWZmNDk0MjYyOGE2MjRiY2Y1ZjhhYTQ4ZjVhOGM5YjY0MGRmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmFjMDEyYjQ2N2M0MWViOTIwNTJkZTY1ZWJlMTY1Nzk0Mjg5OTg5MzlkMmY3Nzc2MTQ2NGVkZDk1ZTQ2ZDE0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQxZDU5ZWE1ZDI0MWU5NzI1MmU3NWQxZmQzZGRlNTgzZTI3ZGVlM2JiMWE5YzYxNTE1MDU3NWFmOTEzNzhlNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_25767f7736834521acfc90e8d9e9dd58",
+      "statement": "EnvelopeItem.order is not unique in the database (the item table has only an envelopeId index plus a unique documentDataId), so callers must compute order; createEnvelope defaults a missing order to position plus one, and UNSAFE_createEnvelopeItems numbers new items after the last element of the envelopeItems array it is given, which therefore must already be sorted by order.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope-item/create-envelope-items.ts#L46-L49",
+          "version": "repo-lines-v1:sha256:0253dc66879a0336eb545b7b6b6e5bd9795f6836c924234797d730ee049b3906:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVmOTY1ZmZmYzZiMjc2YjJhNGJkMmM1ZWMxNzI5MjMxMjExMGEwMjM4MGI5NGMyMDdjYjVhOTVkMjJhNDc4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTEyZWY2ZDVkNmM1NjM2MzU0NjA4ZTFkOWUwYjFhMTU3MmUxODBiZmRiYTgxNWVkOGJlM2MzYzdhMDc5NDljNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2M3NDU3MGNjMzJlNzM4NWYzOWQ3NGFjOWEwZjMxMzM0MzUwYTU1N2I3YWJhNDVmNzZmN2E1NmY2YmEwMGRiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI2YzAyYmY5NTc1NTExMjhkNmRhM2UzZDZlZWU0YWQyNDE2ZjBjNjJkN2JmODNhNmQ3OTFjZTkyZWU0YWZjOSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/envelope/create-envelope.ts#L370-L376",
+          "version": "repo-lines-v1:sha256:5f6f7a86447c89e131cae4a706accd97ab47aa935dd92247da8c4365bc8467b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMzMmI3NGFmNGY3ZWIzZjY3YTc1ZWIzN2JiMDE0YTAzOWY5OTJiZDEyOGNjN2M4NDJhNjRmMGI3MWU2ZTQ3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE2MTNiZjM3YWJiYzYwY2FlYzIwMGQzNzEzM2Q5MmNiM2QwODExZTAyOTAyMzdkMmQyOWM0NGZlNmE4MWNlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThlYzMxMmNhM2U3YTM0Y2M2ZDRmOTk1OGU2MzExZjMxZmU2NzQ5NzQwOWI0Mzk4MTMwMGZlYjA0MDc5MzEyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2I0Y2MwZjA4MTA5NDA1MmM2YzQ4OTY4YTYxYTc4YTAwYjI2NmFkMjM2ZjhkZTg0ZWJlOTczNGEwMjY0Zjc5OSJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L510-L531",
+          "version": "repo-lines-v1:sha256:66856b1837926ee905851b65c25ca858882397f56824771ecf5cdc72274b84dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViZmQxNTI2ZmMzY2QxYjE5ODVlMWZiYTFkMTQzYzNiM2EzM2E2YWFkOWU1NGI3OWUzNGU4OGE2Njg4NWE4NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiYzkxYTlmZTgzNjBlMDc1YjZkMWU0MThlZWExMWUxMzE2ODNmN2JiNWJjN2ZkYzZkZDU5YjVjM2RhMWFhZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwNTA3Nzk3MGRhZThkNTc2OGU4N2ZhZjRiNDA1YzE2NTZlNjBkNmRjZTE4YzYwZjdiM2NmYWUwZmQ3MDg3NjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_515c3e157d664f82929881481e1bcdad",
+      "statement": "Each EnvelopeItem links 1:1 to a DocumentData row through a unique documentDataId; deleting a DocumentData cascades to its item, but deleting an envelope does not delete its DocumentData rows because no cascade runs from the item to the payload.",
+      "evidence": [
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L517-L518",
+          "version": "repo-lines-v1:sha256:4768dfbb923efee16f791a9200f271a4fcfb7beebf58dc25de11f08610696746:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzllMTZiMjljMDFhODNjNmM5OGUzZjBjMzYzNjRjMzg0MzBmNGIxMDllOTc3OTNjMmE5ZjY4MGJkMzNmYjEzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdiMTA5YWU1YzA2MDFlMTQ4MWJjMzVhMDg1NmZjYmI2M2RhYjk1YzJiOTM1Y2FhYzViODczMDVlNThjNjI1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzkwMDZjYzdlZDlkYzY0OTA1MGRmNzI3ZWFhOGUyY2IxN2Y1MzY0NmRiZDU5MWU2NzM0OWJmODQ0ZTU1YTFjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmEzN2U0ZjlmMmI3MDg4OTVlYTczNzk3YTU0ZGZhMjI1YWQ5OTBjZWY0OGJkZjIyZDk2Y2FhMmMzZWE0MjY3OSJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L563-L569",
+          "version": "repo-lines-v1:sha256:df9bc2ce34044318e47be5932d0b475e9dd9623a61ec95569a52593ae81013f9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdlNjJiZTg5MzExMzg1YzkzMTk0ZjMyYzA0NjU3NGU1ZjllZDRiY2ZlYzhjZDgxOTRmOWM2NjQwOGM4NmY2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2EzMmEyZWE4MDZjN2U4YTE0MWQ3OWRhMTQ1Njc1NmEwMDVlY2M1N2M2NTAwZGMxZDMzYmRlMzliMzQzMWRiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRjM2QyN2RjNjA1NWI4ZWIzMTdiNWM1MTdkNTVjYzY2YzY5ZTU3NWE4Njc2OWUxMGNkNmQ4YWNlNGVkOWE1NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_320ccc02a4d74e6ca8036a35d79d9590",
+      "statement": "Recipient tokens are generated with nanoid per recipient and are not unique in the database: token is only indexed, so queries keyed by token must also constrain the envelope.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/recipient/create-envelope-recipients.ts#L116-L116",
+          "version": "repo-lines-v1:sha256:2ce2f12b7c7e436a34a65188e93b94e1b75c35dffb369fea5d5c31ecb7f738fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNlMmYxMmI3YzdlNDM2YTM0YTY1MTg4ZTkzYjk0ZTFiNzVjMzVkZmZiMzY5ZmVhNWQ1YzMxZWNiN2Y3MzhmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNlMmYxMmI3YzdlNDM2YTM0YTY1MTg4ZTkzYjk0ZTFiNzVjMzVkZmZiMzY5ZmVhNWQ1YzMxZWNiN2Y3MzhmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWNhMTRhMGRhYTcyMmY5MGIyZDY3NWEyYmZlOTcyNGI3NzFhYTg3MDdmMTc5OGM3ZDMxMjdlMGM0MTlkNTc1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmRlNjFjNTc5NDIzM2QzMGU2YTZjZjg1YWJjN2ZiNTdlNjdiMTM4ODJjZmQzY2YzYjgyZmJiNzFmOGY4YmNhMiJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L648-L688",
+          "version": "repo-lines-v1:sha256:0f49be80b1b3a0c1c96b2be8c346def3b91f2d2731803c692e14919d1963ad29:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0YzE5ZGRhOGJiNDE1NGFjZjE3MGRiMWM3ZGViYzcwNGZiMzhkNmFlOWJlNzZmNmJjNmM4ODM3MGNjODQ4MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyOTIxN2ZmNWQ5MzJlMmFmZWVjYzI4YjY4NjhiMGZlZmZjZmMwYjAyZDFmMDQ4ZGFlN2Q1YjVhNGQyY2Q3NTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0ZmZiMjUyYjdhNzY5N2MzZGQ0OTcxNzZkNmU0ZjYzYmQ1Nzc0NWJiYzQxOTU1Y2FjMmMxZDc4YjFlZGQ0ZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b953c0c9cca84c4b93d537f7c547a9b9",
+      "statement": "CC recipients are created already SENT and SIGNED, and are excluded when computing whether a recipient's turn has come and when selecting the next pending recipient, so they never block or take an action in signing.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/recipient/create-envelope-recipients.ts#L116-L118",
+          "version": "repo-lines-v1:sha256:e71f9c3122f06239c6f7cb46ea261f630bbf19ca66d710eaea893e578a9da5df:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNlMmYxMmI3YzdlNDM2YTM0YTY1MTg4ZTkzYjk0ZTFiNzVjMzVkZmZiMzY5ZmVhNWQ1YzMxZWNiN2Y3MzhmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBkNDc2NGQyMTg2M2QwNTY4YTZlMDI3N2E0ZGRkNzMwNzFlYTM0MTFlMGFhNWE2YmU0YmVjMjFlNDg2MmVlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWNhMTRhMGRhYTcyMmY5MGIyZDY3NWEyYmZlOTcyNGI3NzFhYTg3MDdmMTc5OGM3ZDMxMjdlMGM0MTlkNTc1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmRmMTlkYjVlNDlhYTkzNThiMzg3M2RkMWEzNGY5YzI0YTcwYWM4ZGMyOTcwMjFkMzY1NGUxZmRmNzEwODc2MSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/recipient/get-is-recipient-turn.ts#L48-L52",
+          "version": "repo-lines-v1:sha256:7d16cbb76a0873553561c7f20003b37015a8db1061debdfa868ccfe8d7bb4922:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZmZTE4YzZlMzllN2JmOTUzZTU5MTI5NGE5NDhmZjhlNmI0ZGY2ODc0ODgzODBiYzJhMWJhMTNiYzhmMjdjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDViMzA2ZjkxOGY5ZGRjZTQ2NjYxYTQ3MGJlNzZlZWU4OTMxNzk3N2VkODhiZTY1ZTg2NWJkNmM5ZTI4M2I0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDVlYThiMzJlMWZmYmZkZjg2YTBiYjVhYTdkNGRhNzVlNzg5NTQ1YjgyZDBjNWJkNDEwMzA5MzczOGEzYThkZCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/recipient/get-next-pending-recipient.ts#L19-L24",
+          "version": "repo-lines-v1:sha256:feac9b131c0a06ebc9ed663da0bac731966930117fc7695911699045476eaff6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRhNDdmNDZiMTIyMWFkY2NhNWNiZjVkMGRhMWU1Y2Y5OWJlNjEyNDE0NzBhNjg0NmQyMTUzZWUwZTJlYWRjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFmY2FmMTgwOTYwYTkwNWJkZDFjZDQ0OTBjYzJhMTdkYjAyYmM2YzA1MzZkMjMzNzYxOTc3ZGNlOGQyYjQzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGIwNGEwMjI4MTU2ZDQyNWJkNDY2YTM5MjEyZTVmNmNiMzkwNTMyMDRhY2VlMjliMGZkNTJmMTdiYjRjNGI2NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_31cac8ae545748b6acadc22f84738a2b",
+      "statement": "signingOrder defines slots: under SEQUENTIAL signing, recipients sharing a slot sign in parallel, and a non-CC recipient may sign only once every non-CC recipient in a strictly earlier slot has signed, with null treated as last; under PARALLEL the turn check always passes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/recipient/get-is-recipient-turn.ts#L28-L57",
+          "version": "repo-lines-v1:sha256:1739e112ec2395be7b3511b1c8341779e2c6309d56e8c3597e4cbef52f9c4ad5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMGQ4ZGE4NTI0MTZhZjMxMGE1ODg3MTdiMzk5Y2QxNWU3NDM4YTYyOTM4NzAxZjllMTc0MGM2ZGZkOTgyMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5Y2QzM2E0OWNjY2FjYWQyN2VmMWI0MWMyMmQ2MmMyMjliY2I3NGM0N2MyNzc0OTJkYjgzNDVjZGRkYjhhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyNGI2ZTAzMWY2MmVhYzg1MTgyYzFmMDhjYjYzYjY4Mjc5OTc0MDI3ZjkzOGEyMTQ4NmQ5NmZkMjk4MTUzMjMifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L664-L664",
+          "version": "repo-lines-v1:sha256:930be505caeb18d2f5611c8fac414d281d85fe3d39c5d05b406e24a77e2d8077:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTMwYmU1MDVjYWViMThkMmY1NjExYzhmYWM0MTRkMjgxZDg1ZmUzZDM5YzVkMDViNDA2ZTI0YTc3ZTJkODA3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTMwYmU1MDVjYWViMThkMmY1NjExYzhmYWM0MTRkMjgxZDg1ZmUzZDM5YzVkMDViNDA2ZTI0YTc3ZTJkODA3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2YxY2ExMzVmYTFjOGRlNGU3ZDdlNTRhOWExZjEwNjdmOTkzNjFhMmNlZWIwZmFiMjNmZjlmYjVlYjgwZWI1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGE0ZDVhZDVlYWY2OWY1MWRlY2M4YWM2M2U0YTA1ZjEzMjFiMzNhMzUwZDRjNmIzMzg4MWI4MDJjYzlkYjUwYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fd0fb21aa3f4a40a02cd51644be3fec",
+      "statement": "Deleting an envelope recipient is refused once the envelope is complete or the recipient has interacted with the document; deleting a recipient cascades to its fields.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/recipient/delete-envelope-recipient.ts#L68-L94",
+          "version": "repo-lines-v1:sha256:1f6b905c5aa5390e481c62732e8aa1331d8b7faad238bf01a00005be2019a438:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYTdjZTkwZDEwODc3MmY0NjY2YTk1OGJiYTI1ODY2NGM2ODc0YzNjMjZmMjAxMjczY2NjZDMxYzUyOThkMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2YzViYTI4OTllMzFmZmU3MDMyOTBmZDUxY2FmOWJhMWM2MWM3OTkzNDJhNjg2OWJlYzUwNDhmODYyMmQyMGQifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L670-L672",
+          "version": "repo-lines-v1:sha256:0c9472a7a6e2416ac294a5ad90256e050ecebbfec08fca806254b3ee105e28be:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk3ZTMyYjA1MmYzNzE1MzIyMzA1NzRhZTgyN2U0YWNmYzk3ZmI0ZjRlNWMwNTIwN2U3ZGVjNzBlOTcwMmIzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FjY2QyMzJhZjJhZDA3MTAxZjFlZmM4MmU5NWUwMTllNzUyYjZjZGM4OWQ5ODRhZjE2OGViZDA0MWU2NDEwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDNmMzljZjY4ZTk4ZWNjODgyMjEwZWRmMTczNWJiMDc1ZDM2YjcxZGM5M2EyOGQ2MmNjNDc1OGZiZmY2ZWUzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2VmNWFjOTZmMmJlYzk3MmZjYjVkOTIyYjM0NGMwNjZmZjRkZjQ5NjEzYjg2NGEzNTg3MWYzNjVmNjY3YTgzMCJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L720-L722",
+          "version": "repo-lines-v1:sha256:0430a55d0ffe311d102ad1745febf45ce8de48cb1f1807c7fed0cced63b755bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY5MjA4OGZlZjI2NjcxNDRjMGViMzcwYjJlMDIzNzAyNjI2NTNmYmFhMTgzZmQ1ZTZiNzYxZDliYzRlNzliZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJjMTBmNzc1NzE2OWNiYjg0NjRiNjlkMTBlZTk2OTEwYTZhOTUxYTcxZDJkYjUyOThmMThkM2UxYmI0YmQ4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUyNTcwMDU4MzQ5ODM3MDdhMDNkYWYwNThjYWJkMDE0ZGQ1NzZiMTZlNWE4MmI1NTc1MWNlZTQ3ZmQ0NzgzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjg1NTc4ZDZiMjIxZDE3YTVmNzc3OTFkYjg4ZjdjODU5YmJiMmRkNzliMzY1NGJmOGEwNTljMGQ1OTViNGNlYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4e5783b6b244de3921de0905b0a2924",
+      "statement": "Field references envelopeId, envelopeItemId, and recipientId through separate foreign keys with no composite key tying them together, so the rule that a field's item and recipient belong to the same envelope is enforced only in application code in createEnvelopeFields.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/field/create-envelope-fields.ts#L140-L158",
+          "version": "repo-lines-v1:sha256:9e5670e20c038c302850f498de687dc81581eb3aa5c01862d3049f7c55613626:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMzAwZDQwZTFhMTE4ZTIyMmE3NzIxMGI1Y2U2NWRjNGRjZTUwMGViMzkyZGI3NjcyNWQyMWI0ZDRiN2EyZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjMDJlNzg1ZmE2NzQ0NzE4M2VjYmVmMGRkNThjYTVkMjM5NjViYTI5ZjMwODAzOTJmZWY0NWY4NGFhNWI0MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1NTI1ZWQxNmI0ZmRkYjQ3MTJmYmNkNjY0MjZhOGFkMmRjNjRmMzQ4NDEyMTgxNTQwZmIyOWQ1YTQ4MzhiMzkifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L706-L729",
+          "version": "repo-lines-v1:sha256:01c253df7a4440be9c6906c3f5e48702b12391bd3977cba4680f0a86ef72911a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlY2RiOTQ0YjZmMzg4NDM4ZDhhMGM0N2EzOThlNmEzZTMzM2NlZDhmOGY4MzY5NjY2MDEzNTFjMWM4ZTM0ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNjIwNWM4MWI2ODJhNzE1M2FhZWVmM2ZkOGQxYjAxNmMwZjI1ZDAyNDcwNmZmYTEzMGNkMjc1NTQ1YTljOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkNGJhZGIwYTMwYzUyOTY3MjUyZWIxMjA2NGM3ZWMwOTg0ZTNkZDUzNmVkZWI3NzRjZDlmNzAzODFhNzE4MjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_043f08929baf467790569cf7043a3d98",
+      "statement": "Field positions (positionX, positionY, width, height) are stored as percentages of the page with a top-left origin; placeholder-based placement converts PDF point coordinates with a bottom-left origin into this format before writing.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/field/create-envelope-fields.ts#L210-L230",
+          "version": "repo-lines-v1:sha256:2095eec6fc4ccce66ee90df9206b59891fb9c220eda19632de0efbd6ba3d94f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZDMxZGE0OGQ0NmQxMDkxY2ZlMWYyNGJjMzA2YjA0YjBmNTY2MWY1YTIyOTdiNmMyYzU0NmZhYjVjNzgxNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2RlZjgwODVhZTc0YWI2MzZkNjQ1OWY1YzZkNWZiZmIwZGIyNjRmMWIwZDc1YmFjNTE5YzliM2Y2NzE3YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MDhlYjA3ZGI0NWFhOWY5YzllNjFiN2RlMzFhZmJhYjM4OTdkOWZjZjU0YzhiMWRlMGMxM2IwMjIzMzJiZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwNjNiZjJlNzlmMDBjMDliZmUwNGExMzVkZmRjNmY4NTk1ZjUyODU2MmIzMWFlNDIzY2ZkN2MxNGI2MDlhNWIifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L713-L717",
+          "version": "repo-lines-v1:sha256:e80fbcdb03f887bed14247e068db58c05416238d49a6a88bb8753e5c21896d2d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JkMDlkOTk3MTU2NDA4ZjMwZDViYjRjODlmYTEzYzNjOWJjODBhZmY0NDVjM2I1M2U3MWQ1ZWQ5NGVkNWI2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJlNjE1NTc5NGYxYWY1NmIzMGMxZTI3MWQ2MGIzOTQzYzc0NWJhYTY0NTA1YTNjMDMzOGUzMzYyOTdiZWE0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTQzYThiZjY3YTMxYzMzYjU2NGIxY2Q3MzExMDQwYjFjM2JkZDcwZDNjNDExZmE0MDIxOGE2ZTBiMDM4Y2IyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzRhZmJjNWQzNWM3ZTMxZjQ1MWY2YTAxY2UwMjFiMzFmOGI3YmZkNzlmYmNmNjU3MmYwNTk1NDBlMzQ5YzA0YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_270b5e22c5234f6f9b425a0f24b021c7",
+      "statement": "For AES and QES envelopes (signatureLevel other than SES), assertEnvelopeMutable permits authoring mutations only while the envelope is DRAFT: PENDING raises ENVELOPE_TSP_LOCKED, and COMPLETED, REJECTED, and CANCELLED raise their own error codes; SES envelopes pass through unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/assert-envelope-mutable.ts#L14-L82",
+          "version": "repo-lines-v1:sha256:ae4cd7b702ff23646ddc8f625108bd687d2e1be87de68dfedf6f3f84ed33c9af:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjOTQ0NWQ4YzMxZDU1ZmMwMGQ0ODEwMGMwNmRhNWM3NjE0MDlkOTIwYTA0YjIyOWEyYmUwMGE2ZjYyYzNlZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f2f8ae7fb4648a8b4a1846a3a20a01d",
+      "statement": "The fast pre-transaction call to assertEnvelopeMutable is written without await in the recipient, field, and envelope-update paths, so its rejection is not caught where it is called; only the awaited in-transaction call that re-reads the status reliably blocks the write.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/update-envelope.ts#L326-L326",
+          "version": "repo-lines-v1:sha256:a60ba8ba7e8c41788b2ec4ecd0b2cd5a31a16ece3214bc1bc39089093312c004:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYwYmE4YmE3ZThjNDE3ODhiMmVjNGVjZDBiMmNkNWEzMWExNmVjZTMyMTRiYzFiYzM5MDg5MDkzMzEyYzAwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYwYmE4YmE3ZThjNDE3ODhiMmVjNGVjZDBiMmNkNWEzMWExNmVjZTMyMTRiYzFiYzM5MDg5MDkzMzEyYzAwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDc1MzQwMjEyOGQyMWFmZDIwOWM1YTg2Mzg1ZTZjYmQ4ZTZiZTM4NzkxYmJlMjZlN2MzOTIxYzM5YzEwODJiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDAwZDFhNThkZDlhN2UzMjFiYmU2NWM2OGExMWY4YmQ3YTViMDc3ZGVhMzU4MjQ3YjFjMTViMTQ2Nzk0Y2U4NiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/envelope/update-envelope.ts#L82-L82",
+          "version": "repo-lines-v1:sha256:aea7ce90d108772f4666a958bba258664c6874c3c26f201273cccd31c5298d2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVhN2NlOTBkMTA4NzcyZjQ2NjZhOTU4YmJhMjU4NjY0YzY4NzRjM2MyNmYyMDEyNzNjY2NkMzFjNTI5OGQyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVhN2NlOTBkMTA4NzcyZjQ2NjZhOTU4YmJhMjU4NjY0YzY4NzRjM2MyNmYyMDEyNzNjY2NkMzFjNTI5OGQyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMmI2MTE4OTQzZTMwYzAwNjgzM2U3ODE2MzBhNTNiMzJmNDE3ZWY1Zjk3OTVjM2YxMmYzMzA4MDI0YzVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTc2NWJmY2IyNWUwYTk4YzI5ZGE0ZDc5YzgwOTBlNTE1Yzg2ZmRjMjE3YjVkZTMyYzFiYmZiZmMyZGU1NzgzOSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/field/create-envelope-fields.ts#L249-L249",
+          "version": "repo-lines-v1:sha256:a60ba8ba7e8c41788b2ec4ecd0b2cd5a31a16ece3214bc1bc39089093312c004:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYwYmE4YmE3ZThjNDE3ODhiMmVjNGVjZDBiMmNkNWEzMWExNmVjZTMyMTRiYzFiYzM5MDg5MDkzMzEyYzAwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYwYmE4YmE3ZThjNDE3ODhiMmVjNGVjZDBiMmNkNWEzMWExNmVjZTMyMTRiYzFiYzM5MDg5MDkzMzEyYzAwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdiNTM2ZGE1ZDY5ZmQ3NDMyNmY3Y2Y5NTMwNTMwZGEwOGY0MzNjMGEzMTZlYTY3YjcxZGFmNzVjOWYzZTA5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDgxYjU0ZTA3MjY2NDVkMjRlYWI5NTJhYTc2ZWQ2ZTE4MjA5ZjJjMjhiMDVmOTAyMTVlZjUxMTdhYzMwN2VkMCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/field/create-envelope-fields.ts#L98-L98",
+          "version": "repo-lines-v1:sha256:aea7ce90d108772f4666a958bba258664c6874c3c26f201273cccd31c5298d2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVhN2NlOTBkMTA4NzcyZjQ2NjZhOTU4YmJhMjU4NjY0YzY4NzRjM2MyNmYyMDEyNzNjY2NkMzFjNTI5OGQyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVhN2NlOTBkMTA4NzcyZjQ2NjZhOTU4YmJhMjU4NjY0YzY4NzRjM2MyNmYyMDEyNzNjY2NkMzFjNTI5OGQyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMmI2MTE4OTQzZTMwYzAwNjgzM2U3ODE2MzBhNTNiMzJmNDE3ZWY1Zjk3OTVjM2YxMmYzMzA4MDI0YzVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmE5OTc4MDBmNzI4NTZlNmU4NjZlODMwODNlMWJmMDczNThkOTA5NTI2YWU3N2I5ZDJhMzA1ZTU3YjAxOTc1YSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/recipient/create-envelope-recipients.ts#L100-L100",
+          "version": "repo-lines-v1:sha256:a60ba8ba7e8c41788b2ec4ecd0b2cd5a31a16ece3214bc1bc39089093312c004:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYwYmE4YmE3ZThjNDE3ODhiMmVjNGVjZDBiMmNkNWEzMWExNmVjZTMyMTRiYzFiYzM5MDg5MDkzMzEyYzAwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTYwYmE4YmE3ZThjNDE3ODhiMmVjNGVjZDBiMmNkNWEzMWExNmVjZTMyMTRiYzFiYzM5MDg5MDkzMzEyYzAwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQxOWUyOGYzMzM5Y2NmY2E0MzQ5ODgwZmRkYWQwMDMwOWVhYzU5YjgyZmY4YWQzZTE3ZWU5M2U4M2M3MTNjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzRjYTZkMDAwMDU5OGJkNDdmYTk0N2YzZDA1MTgwMDQwZDQxNzQ2Mjc1MWEzNjg2YjBiMjI4MDE1ZGFjYWJjYSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/recipient/create-envelope-recipients.ts#L68-L68",
+          "version": "repo-lines-v1:sha256:aea7ce90d108772f4666a958bba258664c6874c3c26f201273cccd31c5298d2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVhN2NlOTBkMTA4NzcyZjQ2NjZhOTU4YmJhMjU4NjY0YzY4NzRjM2MyNmYyMDEyNzNjY2NkMzFjNTI5OGQyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVhN2NlOTBkMTA4NzcyZjQ2NjZhOTU4YmJhMjU4NjY0YzY4NzRjM2MyNmYyMDEyNzNjY2NkMzFjNTI5OGQyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMmI2MTE4OTQzZTMwYzAwNjgzM2U3ODE2MzBhNTNiMzJmNDE3ZWY1Zjk3OTVjM2YxMmYzMzA4MDI0YzVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDA0MjdjNzc4YzVmYjdlMWM5MjcyYTc2ZjczMTlhOTllMDhmODM4OTQ3ZTdjODAwZTVkZjFjNThlNzg2ZWYzZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d43523612a2a4fb79edc7c7f7aafc30f",
+      "statement": "createEnvelope rejects AES or QES envelopes with internalVersion 1, and rejects internalVersion 1 envelopes that do not contain exactly one envelope item; recipient roles are also checked against the envelope's signature level.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/create-envelope.ts#L204-L219",
+          "version": "repo-lines-v1:sha256:d8a45cba919e346aab6795be1f60f7a81ebbf858aae2d50bfe88f6289cd8500f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwOWQ3MmE1MDg1NmZhNGE0M2EwODI5NzA4NDhjMzZkYTI0YjExZjg5MDkwNDBmYzkyMWMyN2U1M2FkZjY3ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjZjYxOTM4Mzc3NWU0ZGZkNTRmMzc3MjYwNmNiMGUzODg0ZWMyZWYwNDI3MTY5MjRmODdkNTM2YzNlNDM5YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZTU0YTI2MDg0YjlhYjZjNGEzMzQ4MDA0ZTQ3Mzc1ZjRjNDc3OGI0YWMwNjRlMGEwMTA1MGE4NmNhOWIzYmIifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/envelope/create-envelope.ts#L281-L283",
+          "version": "repo-lines-v1:sha256:a8432eebae3c9b8989c80e506f1bd5e175f5eb8e469c5d5ad9245af68588a2c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM5M2I5OGFjYTFmYzAzNzFmOTBmMWM2ZjBjZWNmZDYwMWI3YTBhMDMxMWJiYjNiYmUyN2M2MzU4Y2NjMTY4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMmI2MTE4OTQzZTMwYzAwNjgzM2U3ODE2MzBhNTNiMzJmNDE3ZWY1Zjk3OTVjM2YxMmYzMzA4MDI0YzVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTk0MzI2M2ZmNjY4Zjk4YjhhNjM3MTE2NTc5NWFlNDZlMTU1ZDA2OTYyMWViZjkyM2I0YTM3MzM4YmQ2Zjc0YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e68188a2ad04003bbf15f39513e6960",
+      "statement": "DocumentMeta is 1:1 with Envelope through a unique documentMetaId, but the Envelope side of that relation declares no onDelete action, so deleting an envelope does not cascade to its DocumentMeta row.",
+      "evidence": [
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L496-L497",
+          "version": "repo-lines-v1:sha256:d4b6b9335322d0148b0ce095da4caa89d6265b51b9e26a670803f193d275af0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFiNTgxNTYxMzYwNTNmMTkwMWNiMTFhZjc1ZTg2M2JlZjdkZDYxYzBhOWViYzcxNjFlMDkyMjc4OWQ2NDUwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E2NmM1ZGU5YWRmODE2ZjllNGQwMTNjYWE0ZGRmNGQ2Y2QwMjg3MTU2ZmM5Y2M2M2ZhOTMyNjViZTQ0YjJhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjIwN2M1MzQxOWQwOWExZjY5N2VmODc0YjkyNzE4NzM4NzEyNTMwODNhZTBjMWY2MzI2ZGJhMzQzYjExNjYxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZhZjViYTU1N2I5ZTllYzA4YzI1NzY0NjA4MmZiZTA5NGIwZWVmYWQzZTUwOTM3MTE1OGQ4NzEwNzk5YzA5YyJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L577-L603",
+          "version": "repo-lines-v1:sha256:690d7a59bb2e3a4e9c33bfc328b4b27643363f93812e8337c171464603d497a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMGNjODdiYWJlOTkxMDMzZTAzZTQ0OTFiNjU5YjE2ZjcxZTMxMjc5MDk3MTkxMTY3ZmI2NDQ3Mjg1M2JjODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhNGQ4MGFlMzRmNTA3NWZhZTAzNjdmMzQ2MzBiZTRhOThjZmZiZjhiZjg3ZTNkOWIzZDc1Zjg0ZDA4ZWViOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3YjIxYzZkNDhiMmM1YjM5N2Q2YTYxZDdmNGFhN2QyNjkxY2M3YjEzN2Q0ZGZlODQzOWU5ZThmNDY5YTM0OTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8bbe3358b3394e14ad948aa7bf9972b0",
+      "statement": "DocumentAuditLog.envelopeId uses onDelete SetNull, so audit log rows survive envelope deletion with a null envelopeId; the comment in the hard-delete path claiming audit logs are deleted with the document contradicts the schema.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/delete-document.ts#L171-L173",
+          "version": "repo-lines-v1:sha256:de906f747efc01e481ef86cab7ce6d3d8ec4d9d73d1bf6d10396bed310a9baac:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhiOWEwNjA0MzZiOTZkZjhhNTM1NjkxODBkYmIzY2RlYzgxNWFiNmY2YTk4NTgzN2ZkYTA0Y2NmNWI4ZjI1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGEzODVlMGZmZGI4ODc2MTRiYzE0NmM4MTJhZDY1NjY0OTdlM2I2YmM3M2QxYWMyZDQ5NzU1Y2M1Zjk0MTRkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzQ5MzEzZTI0MWE3NDNlODQ2MjM5YmQzOGE5MzM4NjY2OTBmMGNiMWIzMTFkNDM2NGFjZTdhOGRiNGY1M2E3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDFkYzhmMTcxNzhlZmE1ZTZlOTNmMTE2NDJjMjRjZjMzMDc0MzhlOWRhMTY3OGEyZjFhMDkwN2NmODNlNGYyNSJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L533-L549",
+          "version": "repo-lines-v1:sha256:994b5451b5ac245dd849e9789de709117e98076ab8fb7726e6bdcefa6b85e6a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNjAyYzA0ZjY5YjM0YjkyZjBiNzczZGY4MjQ0ZWYxMTEyOWE5ODFlN2JlYjc1MjkyNTNmZGY5YjdkZjJhNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MDc4YTFmZmVlYjUzZjU3NGVjZDc5ZjZkOGQ1NGRiMGZhYTA4ZDcxZmUwNTM1NWVmY2RlNTlhZDBlZWNiNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxYTIyYjJlOTNhNzk0NTdiZGNlMjg2YWNkNmRiYjkyZDQ1NmM4NGE4MmE5NzMxNmY2OGM3YjJkYTMxYzA5MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMzQ5Yzg4MWYyYzZlMzY3OWYxYzFmYWUxOGZiY2Q0MmNhYTY4ZTIwMGZiZDAzMGU1YmZmYTNiNzBkY2FhMzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa049befe4a74659978f53f907b0bcc4",
+      "statement": "Owner deletion of an envelope is a soft delete (setting deletedAt) when the envelope is COMPLETED and a hard delete otherwise, with the hard delete guarded by status not COMPLETED; listing queries such as findEnvelopes exclude rows with deletedAt set.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/delete-document.ts#L145-L192",
+          "version": "repo-lines-v1:sha256:146ca208b9ef519852517dd10c4bfa87406cfa3163c0eb533ba389ea877fa6e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MjcyMDk0YjAwYjc0ZDg2NzZhMWEzOWRlNjA4Yjg0YTc0YWY4MDRmMDEyYTRlZDhkNDk4YzAxYmYwYjYxZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkYWJhODk5NTI1NTViM2E0ZGU1OTU5MzhhYThjYTkxMWVmNGE2NGZkZGQ1ZmVkODYzYjYxYzUyODAzYTQwNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5OWUwZjg0ZGY2YTNiZjNmNDI4OTMyMGU4ODNjZDRjYTVlOGQ1Y2U3ZjcxMGRlMGFiN2VlMGVlNzQxNjYzMmQifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/envelope/find-envelopes.ts#L144-L145",
+          "version": "repo-lines-v1:sha256:416de54117b609ef5a11f97ec939ee8ae1348a853e297edc07130125d96fbe04:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJkYmI5ZTIyNGVmMzMzMTU2ZWFiYTRjYzNhMzZlYmY0OGNhMzQyNjI5NmViOGZjZjM4NTAzZmNjMGRjNGYwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ5YWM1ZjRhZjliYTBkMDQ2ZWFmZjE2ODFlNTU3M2JkNWIyOTllZDIwOGM5NmZmMWQzYmUyMDU4OTVjYmFjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDY5YjVjOTAxZTIzM2RhYjlkYWE5ODdjYTIyN2E2OTAzY2NjYzc0ZjQ3NzAyMDJiNzY5OTRlZDgwZWE5NGMzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTYzYjBlMjc1NzRiNTAyNzNkM2E1MWY5MDNhNTBmYjNmMzNiYTM1MzNiMjhkNWMxNjNmYjJjM2MxODdlZTY4NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a768553a7bf448398dfecda1705e3020",
+      "statement": "A child folder must have the same FolderType as its parent, enforced when creating a folder and when moving a folder; an envelope may be placed only in a folder whose type matches the envelope type (TEMPLATE folders for templates, DOCUMENT folders otherwise).",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/create-envelope.ts#L183-L190",
+          "version": "repo-lines-v1:sha256:215c61fc5bb187db294f5ff509102d7b7c74e6857e4dfde2d571e92dd9e0d94e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM0MGExNGYzMGIxNzkwMWMzZTk2Mzk4NWVhYzI4OGNmYThiYjU1YWFlMTUwMDM4ZGQzYWQ2NmI0NGQwYWMwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmUxNjdhNTZmMjc1ZDE1OGEzZGVjMzJiNDFkOWQ1NWRmMDAzNjk3OTI5NDJkMmJhZjRmNDMzYWQ4YzUwNzg4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWExYmQ3YmYwNzQ5ZWY2YzMyMGI0MDcwZmQ5MjJjZGU1YmUzMmJmZjZiNGE4YTk0MDcxZDc4ZmMxYzQ0ZjQ1YyJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/envelope/update-envelope.ts#L162-L172",
+          "version": "repo-lines-v1:sha256:c198c20931b8a35b798e9b6b133069710cb59b3e1edea290a51c6287fec00c76:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0NzA1ZmZjZTM2ZGRhNTk0YWY2ODZmYjExMmMyMDE1OGI4MmFjZTI2YWU2OTYwOGIzMzE3OTYzYzFjMWFiYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MzM3ZjBlOGQxMjY1ZmRjZTQ0ODg1YWUwYTZjMWZmMjAzNjQ2ODllNjMwZDU4NGI1ZDQ1NjI1Nzc3NjIwYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NjdjMjQ3MWE3OGI1NTVkZDc1NDA3Y2IwZTlhZGVmZWE3MTg2MDAxYTA3MDUzMTc0ZmZlNjQ5YTY3ZjhhMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2ZGVhNjUyMDYwZTUxMjE5N2NhMDkxOGFlMzk3NDAzNWUwOTc5YTc1ZjcwMjQ0MzczMzJjNDVhNzU4NTMyMDQifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/folder/create-folder.ts#L27-L46",
+          "version": "repo-lines-v1:sha256:19a6d4e80ddde75b4b5d1e720fdaceefc909f6b81bc5bab8a8fc076cadd35cab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNDViN2Q3ODg2MDVlYjdjMDA3ZmY0ODhlMWFjNWQ2OTYwZjU0YTMyMjdmN2I5MTdiNDgyMjRjMDJmNzcxMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZjFhNDJmN2VkZTIwN2U5ZDVmOTQ1YWJkMTI5YTY4YjdmZTIzZTUyODcwODMyMGMzMTEzOWUxNzQ1YjczZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjNjc3ZTdlYjZkMGFkYWVjYzkxYjI0MDZlNDU3YmI3NzJiYWM4YWQzOTc5MjE5MWMwMzI0NGQ0NWE1MmY1NWYifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/folder/update-folder.ts#L46-L59",
+          "version": "repo-lines-v1:sha256:70ffc9c97ed039e701a77a5e9ea6b18bc4cfcaabc8c53243966d77851154178f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNDViN2Q3ODg2MDVlYjdjMDA3ZmY0ODhlMWFjNWQ2OTYwZjU0YTMyMjdmN2I5MTdiNDgyMjRjMDJmNzcxMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMGRiM2Q0YjNiMjYwZGQzZmMyMTI2OGY3NmI3MzFkOGI2NzU2ZjIxYTYwNjMxMTY2NzQxNzE3ZDg4NjMwYmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a72b510fa03d448192fcb285c2296837",
+      "statement": "updateFolder rejects moving a folder into itself or into one of its descendants by walking up the parent chain.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/folder/update-folder.ts#L61-L90",
+          "version": "repo-lines-v1:sha256:ad917e02f64ee1ae4f4512be71f80549664e48ac0b8f067c0d8da052b0290a2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NzViYmZhMTUxNWUyYTI4ZTZhZThmMTc0OWNkNmExMDc5MTczZGRiMTBlOTMyMjg1ZGQ5YzUxY2NlMDg0ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNjNiZjJlNzlmMDBjMDliZmUwNGExMzVkZmRjNmY4NTk1ZjUyODU2MmIzMWFlNDIzY2ZkN2MxNGI2MDlhNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZTg1YzllYmFhNDBkMDRkYmE3MWM2N2EwYzA3ZTNhNDA1OWFkZWE4Yjg0N2JiNmZhNTZjZDVjYzFkNjAyNjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_90a69094b90642bfb184dff2225265f3",
+      "statement": "Deleting a folder cascades to its subfolders but not its envelopes: Envelope.folderId is set to null, so envelopes are moved to the root level rather than deleted.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/folder/delete-folder.ts#L39-L43",
+          "version": "repo-lines-v1:sha256:89a14252db9ad9bb7a54a1cbc567705598bdc39fa735252eaf8c0ea37e8384ac:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUxN2IxYjA2Njc1N2Q2MjM2MjNlNTk1ZmVhNGIwYWZkYTVhZjNkMGU0YTg3NWYwZDRlOTc3YzQyZmNhOGMzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDBlNDQxN2MzYzVjYzYxMTc1MzY1MjQ4OGZjNmI4NmYyZTUwNDk5MTQwZjg4YjhhY2EzMWMwYjQ5MzFhOTNjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L420-L421",
+          "version": "repo-lines-v1:sha256:a60f49db0e61791bf0150cd54946caf6bd3acfb9c256df46bffbdfcb5bc800a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGEyZGZmNjE1MmExYjkwNGMwOWU0MWZhNDQzMDhjMjAyOWIzM2ZkZGVhZWFjMTEyNWE3YjRkZmMxYWFhNjg3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGNiMWY3ZDViZDU0ZTFkZTJkZWFhNjZmZmFjOGVjMGU1Yjg0NTNmNTg0ZjI5NmMxOGM0MmRiZDdjOTY3NjAxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGUyZWI0NjE4YzBmZTUzMDc3Nzg0ZjI0YTRjOTFiZjhkYTM2MGUzYzYyMTM3NWQ3N2VlNDI0NjJkZjFhYTE0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDgwNzhiODAxMmExYjc3YmVjYmY5YjU5MDM5M2IzNTU3NTk4YjQ3YzUwYmY1YmEwZmVkMDliNGY1YWE2NzNhNCJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L493-L494",
+          "version": "repo-lines-v1:sha256:0f3b77c0d8373557534622a67dfdcc3e7b7f57b45c136367b7447020e5058376:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVkOWIzM2QxZjJmMzM0OGFjYjliNjZlNWIxMmRiZTYwNzRhYmM3MzM2Nzg4M2JiNjhmYmVmYmI2YzA4Mzg1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDcwZDMyNTE2Mzg5NTUxOGMyZGJmMWVjNjI0NWZmNDk0MjYyOGE2MjRiY2Y1ZjhhYTQ4ZjVhOGM5YjY0MGRmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2FiZDI3NmU4ZWZhYTQwNzY0N2Y4OWRiNDBmZjRmODkwN2IzMTQ3ODlmMjU3OTRmNWYwYjUwODcxYjM2YTczZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQxZDU5ZWE1ZDI0MWU5NzI1MmU3NWQxZmQzZGRlNTgzZTI3ZGVlM2JiMWE5YzYxNTE1MDU3NWFmOTEzNzhlNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a8c28d32dfaa4a149d497406f63732a1",
+      "statement": "In findEnvelopes an omitted folderId filters to envelopes whose folderId IS NULL (root only), and a provided folderId filters to exactly that folder; the template finder instead treats any falsy folderId as root, so an empty string means root there but a literal filter in envelope listing.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/find-envelopes.ts#L114-L142",
+          "version": "repo-lines-v1:sha256:b6685668e67f7343f55a65aa179fa3bf92347a6218c3db9fc4742f37bdfc1cda:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMTJiNDA1YTFiZGEyZDA5YjFmMWU3M2NjZWNjYjQ0NDc2ZjA2YmU0Y2QxMTc0YjNlNWYxNTIyZTQ4MTk5YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzOGIwNjk1YzIyOTkyY2E3MmE2N2EzMDE4ZWRkNDJjMmY0NmI3YWM1M2NiYTJhOWM1YzM0NTcyN2JlZmMxYjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMDk4YjFhMWZkOTRlNGNhYjc2YjVjYWQ0NzJmYzA5ZDhmNjBiY2U5OGQ3NjAyNjVjNGM2ZTI5Yjk2ZDg2YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmYjc4MWYxMjJhZTZiYWNjZjg0YmIwMWUzNDlmZWI3NDYwNGYxYjU2ODFlZThjYTJjYjk4NWE4OThmMzY2MjMifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/template/find-templates.ts#L54-L54",
+          "version": "repo-lines-v1:sha256:d2ef6f085e8bc47c55b4d92d9296cd82edcb8dbd858a41df3ca01ad8b6b65537:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJlZjZmMDg1ZThiYzQ3YzU1YjRkOTJkOTI5NmNkODJlZGNiOGRiZDg1OGE0MWRmM2NhMDFhZDhiNmI2NTUzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJlZjZmMDg1ZThiYzQ3YzU1YjRkOTJkOTI5NmNkODJlZGNiOGRiZDg1OGE0MWRmM2NhMDFhZDhiNmI2NTUzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGU5MGVjNDhmNDU5MmYyYWJiODJlZGQ3NjM0ZDAwYWFjMDkwZDU3MjI2ZDI5YmU1OTYyZDcyY2Y0MTAwMjBkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWZiZmFiNzM0OGNlNjRjMjY1ZWFiMzRmNGYzNzZjYjI2MWU5MmZlMGNiNDM4NzI4N2YzYmU2MGFjOTQ3NjAxZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ecb536e0edc4c8f932c89409e62298e",
+      "statement": "Folder queries apply buildFolderAccessFilter (creator, per-user and per-group allow-lists, and role visibility), but findEnvelopes applies only team visibility and owner checks, so envelope listing does not enforce folder allow-lists.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/find-envelopes.ts#L197-L229",
+          "version": "repo-lines-v1:sha256:a1e31e5604bf62dde3d4b136a0e78f28601cef9c359fce5738f9e2b0835a8106:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYjY4ZTJlZTk2MTQ3YzJmOTA4MmRhNmQ5ZDllNWMyNWVjOGU4YzA2MTdkZmMyNGY3ZjQ3MDg4MjUyZjU0MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYjZiMjZlMjYyNTczYTI1NTA4NGI5ZTA0N2IyODYwZTcyNjY4NzVmMmQyM2FkMzRiY2E3YzM4NDY0NDE5ZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0N2JlY2YxNTg2M2ZhZmYyZjRmODk2Mjk2Y2RiMWRiMzIyYTdiYzY0YWRlYTY2MTQ0YzZlZjZmYjRjN2I1NjkifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/folder/delete-folder.ts#L18-L27",
+          "version": "repo-lines-v1:sha256:3eb17047f93a4bc3365293c353756f97d9b31f3bc408d053da34137e7d8fce94:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhZTA3NDI0MzhjNjlhYzZlMTE5NmNjMzViMzczN2RhNTZkOTJmZjE5ODYyZDQ0OWUxYzRmZGViYWIxZjczYTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YjgyM2IxZGQ5ZjZmMDlhYmQxMGVkM2FhOGMzN2RmYzhlODNmOTM2ZTE1ZWY4NmExYWE1ODczYTE0OTkyNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2NDUwMjMxNjMyMTBjNjg0Zjg1MTYzZmUxZTFmYWMxMWI1YjBkOTZkZDlmZjQ4YmE4MDcxY2U4Yjc1M2JjOTgifQ"
+        },
+        {
+          "resource": "repo://packages/lib/utils/folder-access.ts#L22-L50",
+          "version": "repo-lines-v1:sha256:84ceda0ec4d52332615cc39da20f0a6c8019f6bd190b1611e5e9f2dc654f8394:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzNWI5ZmYyOTM0MDFhNzFlNzAwNjIyMzAzMWFlYzhhZGRkZjI0OTQ2MWYxODExZDEzZTAzMTUxODQ1NjJmOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExMzJhMDdiM2ZiZWE3YjI5MGJlMDc3Y2E3MWRmNGUxYTQ3NTg4NzVhMjYyODQzYWI0ODIxMjMzNzA1Y2I0MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed5d5d410f054a269dbb2de4be9ca9aa",
+      "statement": "An Organisation has exactly one OrganisationClaim through a required unique organisationClaimId, and at most one Subscription because Subscription.organisationId is unique.",
+      "evidence": [
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L248-L264",
+          "version": "repo-lines-v1:sha256:8468c043e63e5678e68a3ae5d15c73e39047a95efde39067902723da361a7bc4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMzg0MzdiMjE5YWY1N2E3NmZmOTY2ZTE0NzBlMjE4YzQxNDAwYzY4N2RkYThmMDBjMDdlMTUxMDUyNmUwMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzZWIyNDhhNjUxODEyMGUxMWIzMmU2YjcwMTliM2MxMWVkZmViYWEwMjM0NmIzOTVmZmJhZTI1YjM3OWZkNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjU2NGY1ZWY1MzZkN2FkNGZkYzdjMWQ1N2JlNmUwMTczMTdmM2Q2YmE0Y2ZkZGNhMzEzNDlkZjVmMGI0ODUifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L829-L843",
+          "version": "repo-lines-v1:sha256:a66d1aa7e08ee8d50956710dbcef1edac27be8e8dbe26135b19ef506344ffc57:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MDg5N2ViYTdiYWNiYjg0ZTc2NjA4MzhiN2RjOTYyZWY1NzQ2ZDViNDYzYjgzNjkwZjNlYzdlOGU1NjUxNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzMjM3NmQ4OThhY2M3NDA5ZmY3NTBhMzE2YTA3NWU5MjY2YjY5NjdkYTg4NWIwMDRkMGU2MDVjOTI2OGMzMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhMGJmNzY4MDVjZjE4ZTVkYjExZWIwMWFlMDA3ZjI5ODg2YWY0YTBkZmE0YzllODQ5MDcxOGZhNmYxZjQ2MDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNWFkOGIzZTU3YWQzNjQ4MGFjZWE0MzBkNTlkY2ZmNThhNWRhNWFlYzk3ZjI0MDU0NTVlZThkMGUyMzRhNTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_df744656a5b548b39904e2d761dc97d7",
+      "statement": "OrganisationClaim's business fields (id, team, member, envelope-item and recipient counts, flags, rate-limit arrays, and quotas) have no database default, so every writer must supply them; the only builder is createOrganisationClaimUpsertData, typed as Omit over the generated create input so new claim columns fail type checking until the builder is updated.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/organisation/create-organisation.ts#L190-L215",
+          "version": "repo-lines-v1:sha256:fc9a8a2c1c03d0ab3cee03a61f9805dbeb5ec6e4a17823249c7679d0c9ad1dba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMzczYmNiODdmZDg2YzkzNDZlMTEyNDE1MzViNTg0Njg5ZmRhMDc3ZGJhN2U4Yjg3NGI5ZjdmNjUzMjkyMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NmFjZTA5N2Q4YmMwZTQ5NGVlZTFlMmNmYTY3YzkzZjI1MTZjMDE4NTAxYTU0ZGMzMTNjMWE3MzljYjI4ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L296-L322",
+          "version": "repo-lines-v1:sha256:65b255b90f39949de88fbf1c5d3d0570378a135a9847a208051c2ed0a957a94e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjlkYjljNTdlNjE4MTg4Mjg1OTdiMTYxMzhiYzI2ODU3ZmMxZjllYTU2OWFjYThmNGI3NDc0MzU4ZDhhYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlY2E4Zjk2NjM1OTM2NjUxZWYxNGJiZjVhNWJmN2MxNjg0OWUxODkyZDMxNDJmMTQ3OWMzZDM0MDAwYTE3MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MTBkOTQzODM0ZTk2ZDA4ZWM2MzNiOWJhMWY0ZjgzOTdmNmIyMTk1ZWFlMWRmZDE4YjFkMTRjZDAxZGRjZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6338c23f05e8495187e5f843f34f6cb0",
+      "statement": "OrganisationClaim is a snapshot copied from a SubscriptionClaim, with originalSubscriptionClaimId recording the source; subscription sync rewrites the snapshot when the Stripe price maps to a different claim, so a plan change requires updating the claim as well as the subscription.",
+      "evidence": [
+        {
+          "resource": "repo://packages/ee/server-only/stripe/sync-stripe-customer-subscription.ts#L176-L220",
+          "version": "repo-lines-v1:sha256:9f19cc080c0548ed9cc829c6e6fdfc719450a9dd0f643471c03532affc6bf2df:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YzIxMDk3NjY3MjliYTUzNDcwMGI3YWVlNjRiMmQxNWY0NWU3MTNiMDUxMDg5MTllMTM4YWFlNTBkMjNlYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjNzYzMTI1NDFjYzUwN2NjMGViMjllNGMwNzczMTQyMzNmODhjYWQyNDJjNzI4MzAxNjY2NzViZjYxNjg0YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1OThjYzc1OGU4MmZmY2UzMWE2NTkyZWQ2ODk5MGZlYTQ3OTEwYTlmYWFlOThjYTU5MjdkNGQ2MWM2YjhmNDUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/organisation/create-organisation.ts#L60-L66",
+          "version": "repo-lines-v1:sha256:db090da73135a291a73402f96f0b8c580712c1f4149e4f5f33d5e5c2bbd1bbe7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE4YTMxMDBlYmE4Y2MzMzEzNGNjYmFlMGJjM2Y5ZTUyZTI0MDI0YTMzYjMzNjdlOTgyZDlkZGNkMWZjNzQyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzVhY2Q2NmIxOWQ4ZjlhODQ2NjczZGNjM2ZiOWY3MjI1NGNjOGQ3MjFmZGY0OTNhYWJmYmFmZTZjMmQ1YzlkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDkwZmIwZTliZDAxOTE5YzgxOGZjN2M1MGZmNTNlYzdlYTQzNDc1MTE4N2Q3OTJhNWQyYjhjMWI2NWI5YjJlZiJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/admin-router/swap-organisation-subscription.ts#L138-L138",
+          "version": "repo-lines-v1:sha256:1bd75da8a165ebf7fefdb2d312a9695a6b8b0ce4b9b39f1f1f0e79096e4c14a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJkNzVkYThhMTY1ZWJmN2ZlZmRiMmQzMTJhOTY5NWE2YjhiMGNlNGI5YjM5ZjFmMWYwZTc5MDk2ZTRjMTRhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJkNzVkYThhMTY1ZWJmN2ZlZmRiMmQzMTJhOTY5NWE2YjhiMGNlNGI5YjM5ZjFmMWYwZTc5MDk2ZTRjMTRhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjcxYWU1NTA2MWIzMDRlY2IzZTg1MjQzZGUwZjNiMjllYTI5NTY0MmJjMjMzMDk0ZmY0OWZmNzBjMDNkY2IzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2YzZmI5OWJmOWQxYjIyMDA5MTk3ZWNmODUyMDBjM2Q1Y2IzZTBhZTIzZjJhZmNhNTEyM2YzNDU5YjM1MTE4MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4106eccc190c41aabed8164672847110",
+      "statement": "Organisation.type migrates from PERSONAL to ORGANISATION when a non-individual, non-free claim is applied and is never demoted back to PERSONAL.",
+      "evidence": [
+        {
+          "resource": "repo://packages/ee/server-only/stripe/sync-stripe-customer-subscription.ts#L181-L184",
+          "version": "repo-lines-v1:sha256:8314269233a10f3e70adbaacb52ce2d54838fa357c235c335dc84f04974bba71:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA5YjhjMDZmZjNkNDAwMTc4MDNiYWEwZTNmY2E0ZWZlMGMwOTMxZmYxMDJiMGY3Yjk5MmNkMDRhNGQzNTg2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjEyYWU3OGU2ZmZkZjgwM2NjZTIxNjFlZDU4Y2MyMjgwNDIzZTExZDlhNWM4ZDkxYjM2OTMzMTZkMmE4MjA1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U3YjM0ZmRhOWRmYzMwYmQ2N2Y2ODMxNGVlNDdjMDkxZmU2NzllNzZhY2Q2NTY3NDY2YWM0MzI0OGMxNDRhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmEwMmY4ODIyYTM5MDQ1NTBmOTY4N2U4Yzg2ZGM1NzVhOWEyNzQwODk2MDNjOTc4YjEyOTkwMGZmNjkyNDE2MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_712da1bd852d4e37ac5c7a7acdb6377c",
+      "statement": "Team settings are created together with the team in createTeam; the Prisma middleware file that also attempts to create team settings on Team create is not registered anywhere and writes a teamId field that TeamGlobalSettings does not declare, so it must not be relied on.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/team/create-team.ts#L127-L140",
+          "version": "repo-lines-v1:sha256:6ea113875f070ab5f21b42082fcc3e95e9fc36c94c85a3d10a0754a452a9cf65:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZDhkZmNhOTVmMzA5Mjc3ZWEwY2Y2MGY1M2M2NTJhZWNiOTExOGE5ODA3NjAyNTRmMzhiYmQzOTA2OWYzNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YmNjZDI2YTEyNTc2ZDBkN2RmYzNkYWMxYWQyMjU3ZmQ0MTYzNTI3OTNhMjcwNWEzYjQzZGQ1NzAwMmE2ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxZTMwZGFmMmQzZjNmNzZlY2Y0MDEyNTA5MzFjYWQ1YTI5Yzg2OGI2MTI3NDk2YWZkMjkwZGIxNWUyYTNlN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxZmIzYTE4ODgyOTVkNTAzYTgzYTFkZTg3NTZiMjRlNDUxZmEyMzI4MGNlMTA3NzBlY2E2MmVlNmQzYjBmMzgifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/prisma-middleware.ts#L3-L22",
+          "version": "repo-lines-v1:sha256:1fce20bb98696b9847f029797e4a4873c8d60c83594e46dd6c4ea80ffbaba787:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMDM4NzFhNDVlNDBhZmI0YmIzNDlhMGI0NmM0ZTczOWZmNjY4YTZiNmQyZDljZjFiYTE5OWNkYjIyNWY5YzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4NTA3ZThiMmQ4OTRiZDc0NTc1YTBmMzBiNWJhN2MzYzY5YWY0YzQ4NGEzNzFhNmEzOTc5ZjYxOWZmNTIwNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzNDNhY2Q2OTYwOGU3Zjk3Yzc1YzJiZDQ0ODE0NDQ3ZTUwZDI2YTQ2ZWIzYjQwMTcyYWUzNjkzOWMzYTRiMmQifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L1052-L1063",
+          "version": "repo-lines-v1:sha256:ff3fcbb2d6043cc5605be128ad8281f0cb3da934c386eaf83a17284d4bb7d96c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MjYyODRlYzg5NGIzNjdjMDczZTBiNDYxNmRjYTg3NDkwNDM3ZGE2OWRhOWM2MTIwN2E5YTZjNjdmM2E0MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhNmM2ZDEzZmQ2OWIxYjNlNzc3YTU4YjkwOWEwYjdhNjNmYmNlZTQ1YTEyODkzYjdmNTVjYzMwZGFlYmIxY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkM2MzNmYyM2M0YTE2ZTgyNjYyODEwMWM0YWY4NjI4YzIyZmM4ZmY5NzVkYmQ4Njc3Y2ExNzMyMzlmYzc3NTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_60373f92ca304e4a996493d61513e932",
+      "statement": "Each ApiToken is bound to exactly one team through a required teamId, while userId is optional; createApiToken writes the teamId from the request, and an ApiToken with a null userId acts as the organisation owner when authenticated.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/public-api/create-api-token.ts#L45-L53",
+          "version": "repo-lines-v1:sha256:403a228ca7695b33208ac26180f765b9754f33722a89113e0489e5f50604f0c6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY0YmMwZDBmZmZlMzNmYmI3NGIxOTYzNjA2NjVmZTI5MDU3NDZhNjk0NDQ1YjBjMWNjYjM2MjkwZDIyNmFmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMmI2MTE4OTQzZTMwYzAwNjgzM2U3ODE2MzBhNTNiMzJmNDE3ZWY1Zjk3OTVjM2YxMmYzMzA4MDI0YzVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzZkMmFhOGYxOWJjOTU0YTI3MDhiMmM2NjQ3MTk2ZWNhMjI1YzhkMzU2NjQwOTNjMTEzMzg3ZmU3NmU1NDQxNCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/public-api/get-api-token-by-token.ts#L87-L90",
+          "version": "repo-lines-v1:sha256:a989125d3109307866f02543a201635ea2ea8be1e0e309aea4390cb3aac52283:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRiYmM3OTNmYmM1ZGY1OGNkYjA0YmMwYTMzMGQ4Njg1M2ZiZjVkZTE2Mzc3NWE2ODU5ZTQxZWI0Y2YxMzRkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMmI2MTE4OTQzZTMwYzAwNjgzM2U3ODE2MzBhNTNiMzJmNDE3ZWY1Zjk3OTVjM2YxMmYzMzA4MDI0YzVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzMyZmFlNDdlODY4ZDY2MDhjYTZkZGExYjU5NmQyMjdkYWEzZGJkNDQ3ZjUzODU4ODNkMDM1NWZkMTc5NmE2ZSJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L228-L240",
+          "version": "repo-lines-v1:sha256:a138adb4d06fbf7b5574a51d172502e19cde7c6f8e8aca87222fb75a12835ebd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkODU0ZDQwMGIwMjA4YWFlYTQzNGE5NGY3YTc3Yzg2Y2M4ZjVjM2FiMGVhNWY2OTlkZTRkN2MwNzIwZTRjODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3MjU0NDRhZGRhNDU5MTlmNGRiZWQ4ZWQ5NmY5M2UxOTRkNzhhZGE0YmZiMzU4YzY2MmUyOGU2ZTRkN2NkZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiZTJmNzY0YzE2ZTczMzU0YjIzYTY1MWZjMjczODhlMTJkZTllYmYwM2MzMmRlZGM3YmQ4Njg0NDY4ZmE1ZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bd0753a2b30467da25e5253742d7550",
+      "statement": "API token creation generates a random api_ value, stores only its hash in the unique token column, and returns the plaintext once; creation requires the MANAGE_TEAM permission on the team, and lookups hash the incoming token before querying.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/public-api/create-api-token.ts#L24-L58",
+          "version": "repo-lines-v1:sha256:1435e24a0af2daf82a2b55f649a50dd3d5e584aa9bd4a3bdd98b0067bfe26408:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNTliMjM2MGUyYWMzOWI3ZDkzZDliMGEzZDJhNWQ2MmQ2MTlmMTNiODY5MTUxNTM2M2Y0MzA3ZDk0NDVhNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3YjkxZmFkYWE3NWFlZjUxMjBiZTcxNjdjNzE1ODhmMDZmNTNlZTllNzcyMjVkNWZiNGViNWUzZjIyY2E3ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/public-api/get-api-token-by-token.ts#L21-L24",
+          "version": "repo-lines-v1:sha256:186c3d0ceb16bbd63c8f0f1ee3ce7fc5647a8df6ea809f5344a6212b4794d379:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjU4ZDQxMTViNDJhNDIwYTcxODY1N2NmMjcxNjk3ZTAyZmNmM2U1MGUyZmVhNDZjYmRkYWU2ZjI0MmFjMzU5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdkYTBlMDEyNmQxZDBmNGM2MjA3NWQwMWZjN2IzMzlhYWQwMTA0ZGFkZGQ3YjUyODQ3ZWViZDc5YmZhYzcxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZhMmNjZGVkYzAyZmU0ZDg3NmQwMzViNTUxNmE1YmFlY2FjMTMwNDZjMDE3Yjk1MTk2MjY4MDRmOGU4ZDY5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTU5MDM4Yjg3YWQ5Y2VmOTJmOTc2OTE2MjU3YTk4YThlYmU1N2UyMDkxMTE2Njk2MmUxZGFiNGQ2ZWY2YmY3ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_367d19cd96ef45c3b4161a80c6ceefbf",
+      "statement": "Each API token use is validated: it is rejected when the token's user or the organisation owner is disabled or the token is expired, and organisation API rate limits are enforced unless the caller bypasses them.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/public-api/get-api-token-by-token.ts#L57-L85",
+          "version": "repo-lines-v1:sha256:37fd768b5165ffd94026a5a70d7790f1d55b9479cf37cb0e23bf05e08e02d001:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0Yjk3YTcyZjNmYTY2YmU5MWQ0Mzc3OTBhMDE1OTBiOWZjNWQ4MTQ3MjAwMTgzMjQwNDFiZDlkNzU3OWRhNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5Y2QzM2E0OWNjY2FjYWQyN2VmMWI0MWMyMmQ2MmMyMjliY2I3NGM0N2MyNzc0OTJkYjgzNDVjZGRkYjhhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzOTFmODZkMzdkYWE1YzZhYmVmN2VhMWUzNWU3ZDdiMDkzYjNlZmMwZTg5MGJkOTgwYTZjMjdkYWFjMTZkYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d0501dc236e49c195aedb77f3e063ac",
+      "statement": "BackgroundJob rows are created PENDING when triggered, claimed by a conditional update that requires PENDING before moving to PROCESSING, then set COMPLETED on success, returned to PENDING with retried incremented on a retryable failure, or set FAILED once retries are exhausted; BackgroundJobTask rows cascade from their job.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L193-L218",
+          "version": "repo-lines-v1:sha256:0d6f00e85308d9ca335187793404771790c6660c7464d246572d989f66d7d35c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNTI2ZDFhMjIwYTk1NjUzY2RjMTI3ZDE4NjdlMjRmMzlkN2FhZTdiYWJmYmY1ODVjMTFhNGE3ZmYxZjFkZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTUzNGE4ZTk0OTczMDBiMjU4Y2Q5Mzc5YWVlM2JiMGVjZTMwNGM1NzhjZWM4NjA1YTMzMGE2Yzk1NjBkZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzMjYzZGI4Mzk1YTMzODVkYjdjMTEwNDNlOGNjNjQ3NDcxODI5YjRlMjc2ZmMxYTVhZDk4NTU1MTI5YTIwMDMifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L277-L343",
+          "version": "repo-lines-v1:sha256:cf119c46b5835f9266bc801dab76932e192eb84693a739bc859ac927e0df920c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNDJiNTFjY2ZlYzhiZDY0MTBjOTkwNTU2Mjk3OGEzZTVlMGEwNzJlNDU0NGZiYTY5YzFjZTIyMGM0MWYwMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YzEzNTkwNjY1NjMyM2QxYzVlYTQxNjU0ZWU2NmFmYjU4NWFjZGNmYWVhY2ExMjFkNWUzMGJmMTkzZWVkZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NjMyMmRmNjYyODk1YjQ1OGFlOTQ0MTZlNWE4N2FmM2JlN2NkNTNjOTBmNDM3NmU3MDhhYmMwNzZkYTdlZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNGY5Yjk3NjRjOWM5ZDFhZmVkMzA2NjhmNzIzMDNlN2YwNTBjZGMxMGIzNzhmZGRmYWE1Mzc2MzdiZDkzYTAifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L1179-L1197",
+          "version": "repo-lines-v1:sha256:05d7d01087e3ddb4eec74ef1bd04e12b7a28b212c2f9cce4555fd7f69bdd0873:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkZWNhYjY1ZjQ4M2UwNWVjNTQ2ZTg0ZmFmMjE3MDY1OTg0NjI3NTdjMDQ5NWMyMWVkMjRlNzBmM2FjYjdjOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2NDZmZWI4NDVlODZlMWUyNmJhMjlmMjdlN2ZkNmM3ZWEwYmFkNTE3OWZkYzg5NjcwMThjNGI1ZjY4MTk0OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4YTQ0NzVlNGI3YmY5MTQ4ZjRkZGMxODI0Yjk4NDhjZWNkODYyMWNkYTFmZTQyZTI5NDYzYzcwODdiZjMyNGEifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L1205-L1219",
+          "version": "repo-lines-v1:sha256:5136f749698d9ebfd5fa69feff7fa7b7fe95e331d346fa99a2b21522fe9a7da9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMTM3NjY5MjkxNWEyNGVmNzM1MTFjMDcyY2Y4MWZiNDYzMDU4MmNjNWNiN2ZkNzA3OWJlMTQ2MTJiODdjMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwYmRmYTQ2YjQ1NjUyZWE0NTM3YmE1MGZlZmM2YzAwMjNkNDA1OTI1ZTYzMDYxOWUxNDBjMzk5NmNiZDY3Y2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2NDZmZWI4NDVlODZlMWUyNmJhMjlmMjdlN2ZkNmM3ZWEwYmFkNTE3OWZkYzg5NjcwMThjNGI1ZjY4MTk0OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyYzFmZjdmZTlkNTlhNzBkMTZhYzg0MzA1MjM4MGY0ODM2ZDAyMjMwZGQ4M2Y3OWY4NjdiNjM4YzQyNTE3NjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c179c961b18f44e5a5d40c844df982b3",
+      "statement": "Deleting a team with a transfer target only updates teamId on the source team's envelopes, leaving their userId and folderId unchanged; the stale folderId is cleared only when deleting the source team cascades its folders and sets Envelope.folderId to null.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/transfer-team-envelopes.ts#L8-L16",
+          "version": "repo-lines-v1:sha256:1ae890cae7357b06b5f9388d6fe9b2d62bd4fe491d0773ee0479f2fe7aec70bc:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ2YjM0OGY0ZDk0MmVjNDI3YmI0ZjU4NWQyZjliYzdhYmYxZGQyODhkMTIzY2Q1MGE0MmM0NjIyOGIyNzY2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWU4YjllM2IxN2FhNzBmZmI3NDUyNTVhNmVhNGIzMGNhNWY3MmY0YTkwNjkxNzk5NjZmYzRiNTM4OTJjN2I2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCJ9"
+        },
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L493-L494",
+          "version": "repo-lines-v1:sha256:0f3b77c0d8373557534622a67dfdcc3e7b7f57b45c136367b7447020e5058376:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVkOWIzM2QxZjJmMzM0OGFjYjliNjZlNWIxMmRiZTYwNzRhYmM3MzM2Nzg4M2JiNjhmYmVmYmI2YzA4Mzg1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDcwZDMyNTE2Mzg5NTUxOGMyZGJmMWVjNjI0NWZmNDk0MjYyOGE2MjRiY2Y1ZjhhYTQ4ZjVhOGM5YjY0MGRmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2FiZDI3NmU4ZWZhYTQwNzY0N2Y4OWRiNDBmZjRmODkwN2IzMTQ3ODlmMjU3OTRmNWYwYjUwODcxYjM2YTczZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWQxZDU5ZWE1ZDI0MWU5NzI1MmU3NWQxZmQzZGRlNTgzZTI3ZGVlM2JiMWE5YzYxNTE1MDU3NWFmOTEzNzhlNSJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/team-router/delete-team.ts#L41-L53",
+          "version": "repo-lines-v1:sha256:72379c74406476ed78376522962c455417c2093b8b5f7a30b8e46b0303dedcae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5OGE0M2UyZWRhOWM0MjUxYzcwYjk5NDdiZTE5MTczMDI0YmMxNjcwYjY0NzUzY2JmYjU1OWRmMzQ0NzgxNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkZDhmM2YzODEyNjIyYzE4MGQzOTljODNhOGVhMThmOGYwN2M2MjY0ZWUwNmI4MjcyOTA0YTY4YzBmZWY1MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_17d23faa3bd443908686547ae1b60c65",
+      "statement": "Deleting a team without a transfer target (orphanEnvelopes) reassigns PENDING, REJECTED, and COMPLETED documents to the deleted-account service account and then hard-deletes every remaining envelope in the team, including drafts, cancelled documents, and templates.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/orphan-envelopes.ts#L10-L50",
+          "version": "repo-lines-v1:sha256:666e8321e27a1301bc86bc741b3de9666eb2e8458442ae3ef2944536442b29c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNzBlYjhjMWQ4NjlkNWM5ZTA1NTdhYjIxOTM2ZDE2MDlmZTMzZTQ4NzU1YmI3M2M5NmIxMjAxZGQ3OGJlMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2MmJkNzcxZDlmZGQ1NGRjOTEzZGE1Y2FlMGIyNWMwMGU3ZjA3YjI3ZmIwZmE4YzkzNDA5OWExMzNmYjQ1MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-14T08:15:33.500Z"
+  }
+}
