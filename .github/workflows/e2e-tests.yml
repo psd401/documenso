@@ -48,6 +48,8 @@ jobs:
           NEXT_PUBLIC_UPLOAD_TRANSPORT: database
           # Prod disables password signup (/signup redirects to /signin); auth-flow.spec.ts asserts it.
           NEXT_PUBLIC_DISABLE_SIGNUP: 'true'
+          # The sign-in support link renders only when this is set; auth-flow.spec.ts asserts the href.
+          NEXT_PUBLIC_SUPPORT_URL: 'https://support.example.test'
           E2E_TEST_PATH: '--shard=${{ matrix.shard }}/8'
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
