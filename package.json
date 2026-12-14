@@ -137,7 +137,7 @@
   },
   "overrides": {
     "lodash": "4.18.1",
-    "brace-expansion@1": "^1.1.18",
+    "brace-expansion@1": "^1.1.20",
     "pdfjs-dist": "5.4.296",
     "postcss": "^8.5.19",
     "react": "$react",
@@ -193,6 +193,8 @@
       "joi": "^18.3.1"
     },
     "@grpc/grpc-js": "^1.14.5",
-    "source-map-js": "^1.2.2"
+    "source-map-js": "^1.2.2",
+    "brace-expansion@2": "^2.1.6",
+    "brace-expansion@5": "^5.0.11"
   }
 }

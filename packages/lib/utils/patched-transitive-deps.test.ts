@@ -32,6 +32,11 @@ const ADVISORY_RANGES: Record<string, AdvisoryRange | AdvisoryRange[]> = {
   'source-map-js': { introducedIn: '1.0.0', patched: '1.2.2' },
   'proxy-addr': { introducedIn: '1.1.0', patched: '2.0.8' },
   compression: { introducedIn: '0.0.0', patched: '1.8.2' },
+  'brace-expansion': [
+    { introducedIn: '0.0.0', patched: '1.1.20' },
+    { introducedIn: '2.0.0', patched: '2.1.6' },
+    { introducedIn: '4.0.0', patched: '5.0.11' },
+  ],
   '@grpc/grpc-js': { introducedIn: '1.14.0', patched: '1.14.5' },
   axios: { introducedIn: '1.13.0', patched: '1.20.0' },
 };
