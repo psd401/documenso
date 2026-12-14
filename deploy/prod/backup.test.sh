@@ -28,9 +28,12 @@ EOF
 #!/bin/bash
 S3="$STUB_S3"
 key() { echo "${1#s3://}" | tr '/' '_'; }
+echo "$*" >> "$S3/CALLS"
 case "$1 $2" in
-  "s3 cp") [ "$3" = "-" ] || { echo "local file upload: $3" >> "$S3/LOCAL_UPLOADS"; cp "$3" "$S3/$(key "$4")"; exit 0; }; cat > "$S3/$(key "$4")" ;;
-  "s3 mv") mv "$S3/$(key "$3")" "$S3/$(key "$4")" ;;
+  "s3 cp")
+    if [ "$3" = "-" ]; then cat > "$S3/$(key "$4")"
+    elif [[ "$3" == s3://* ]]; then cp "$S3/$(key "$3")" "$S3/$(key "$4")"
+    else echo "local file upload: $3" >> "$S3/LOCAL_UPLOADS"; cp "$3" "$S3/$(key "$4")"; fi ;;
   "cloudwatch put-metric-data") echo "$*" >> "$S3/METRICS" ;;
   *) echo "unexpected aws call: $*" >&2; exit 2 ;;
 esac
@@ -54,7 +57,10 @@ run_backup; rc=$?
 [ -f "$WORK/s3/psd401-documenso-backups_n8n_daily_2026-12-14.tar.gz" ] && pass "n8n archive published" || fail "n8n archive missing"
 [ -f "$WORK/s3/psd401-documenso-backups_config_daily_2026-12-14.tar.gz" ] && pass "config archive published" || fail "config archive missing"
 gzip -dc "$WORK/s3/psd401-documenso-backups_postgres_daily_2026-12-14.sql.gz" 2>/dev/null | grep -q PGDUMP-CONTENT && pass "postgres dump is gzip of pg_dump output" || fail "postgres dump content wrong"
-compgen -G "$WORK/s3/*.partial" > /dev/null && fail "partial key left behind" || pass "no partial key left"
+# The prod instance role has no s3:DeleteObject, so the script must never move or delete objects.
+grep -qE "^s3 (mv|rm)" "$WORK/s3/CALLS" && fail "uses s3 mv/rm, which needs DeleteObject: $(grep -E "^s3 (mv|rm)" "$WORK/s3/CALLS")" || pass "no s3 mv or rm"
+# Staging keys must be fixed names that the next run overwrites, so failed runs cannot pile up dumps.
+compgen -G "$WORK/s3/*2026-12-14*.partial" > /dev/null && fail "dated staging key found" || pass "staging keys are not dated"
 [ -e "$WORK/s3/LOCAL_UPLOADS" ] && fail "staged a local file: $(cat "$WORK/s3/LOCAL_UPLOADS")" || pass "nothing staged on local disk"
 [ -z "$(ls -A "$WORK/tmp")" ] && pass "TMPDIR empty" || fail "TMPDIR not empty: $(ls "$WORK/tmp")"
 grep -q "BackupSucceeded" "$WORK/s3/METRICS" 2>/dev/null && pass "success metric pushed" || fail "success metric not pushed"

@@ -133,8 +133,10 @@ This is the recovery source for accidental data loss (e.g. a
 hard-deleted pending envelope; see the bulk-delete gotcha in
 [`docs/feature-backlog.md`](../../docs/feature-backlog.md)).
 
-Every archive streams straight to S3, under a `.partial` key that is
-renamed only after its producer exits 0. The script never stages a dump
+Every archive streams straight to S3 under a fixed `staging/*.partial`
+key, which is copied to its dated key only after the producer exits 0.
+Each run overwrites the same staging keys, because the instance role has
+no `s3:DeleteObject`. The script never stages a dump
 on the host's disk. The earlier version wrote the full Postgres dump
 (about 10.5 GB compressed in December 2026) to `/tmp` first, and on
 2026-12-11 that filled the 100 GB root volume and took n8n and Documenso
