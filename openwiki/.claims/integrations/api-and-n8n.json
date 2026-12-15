@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0b835d1d8c58352b866783329c1729d9f53afc707fd4148e265c7617f2cdcf67",
+  "claims": [
+    {
+      "id": "claim_e350bfd184bd4f0fbd27ed90b2f2254a",
+      "statement": "The v2 public API is mounted at /api/v2/* and /api/v2-beta/* by the same tRPC OpenAPI handler, which differs only in the endpoint prefix (isBeta selects the URL) and not in the router.",
+      "evidence": [
+        {
+          "resource": "repo://apps/remix/server/router.ts#L126-L144",
+          "version": "repo-lines-v1:sha256:4ff041a1da595cf54765d81535eaea5625af3bbdc2b181eead04427f252fa355:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMmFlMTVmNGMzMWRhOGFiNWVkMDA2Y2I4NGJlNjU3MmEzMzFhN2M2NDAwNTE3Y2I2NjI1MDE2ZjU5MzBlYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiZDU3ZjcxMjJhNDk0ZTk5ZDU1NjI3MWMyNDk2MGVhYjZmMjYxYTMzYTIxZGI2ZTkwM2I1YTAyODk1NGQ2MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiNjlkYmI1NjU0OTY1NjgzNjY1ZDBkNzhlMDhhNTZmYmM1NzNkZDExNGZhOWVkZGE1ZTBjZGI3NThlMDk5YmIifQ"
+        },
+        {
+          "resource": "repo://apps/remix/server/trpc/hono-trpc-open-api.ts#L13-L21",
+          "version": "repo-lines-v1:sha256:8d1896cb48fc8f6edccdfd3594a9198cd5d7f3713026c8abb4b0ce8945366cc1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBhMTRjNjkzMjBjMTA0YmI2MWE5NWZkYzA5Yzc1MWYyOWQ0OGEzYmViYjA2MTZkYWUxZDQ2YjY4MGZlZDJhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFkNjRkZDRiNWE5OTYyNzMzNTRjNzA5MmY5OGExNjI0MDY1NzE3NWI4YmFkYjMzMDMwMDBmODUyNzViZmZkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzI1YjhiMmYzNTZmMzRjOWI1ZTEyM2FmNTM5NDlmN2E1MTBhYWFhM2VkNzlmYjI4Y2I0NzcwMWI0YTg1MzNjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjE3M2Q2Zjk5MjY4MzUxYzNhNzQzZDliMjUwYjgwYWMyYmI1YzQ1NjdjZDUzOTJiYzE3NDE3OTBhMjg2ZmNlYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6de00e3f0310431f83a692810f0ab549",
+      "statement": "The v1 REST API is mounted at /api/v1 through tsRestHonoApp, which serves the ApiContractV1 contract and the three Zapier endpoints under /api/v1/zapier/*.",
+      "evidence": [
+        {
+          "resource": "repo://packages/api/hono.ts#L15-L40",
+          "version": "repo-lines-v1:sha256:f694ccce6a2a5c712308e2e50ca0221202867cb19cad8b67c0fc1048282f1135:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMjFlMzQ5ZTZjMmEyNzJkODE1Y2RlNTI0MzUwNzg3M2Q2N2M2ZWQzMTNiYWUxNDc1OGNhMzEzOTY0ZDhiMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1Y2EzOTVlZjZhMDQ4MTQxMjY5MDJhNjdiOWY4YjIzNjg2ZGUxOTc2YTc2YTUxNDY3NWExMGQ1ZTUyNTM1MDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b10ae3bd44334c3a98b8932e17c916db",
+      "statement": "The v1 API is marked deprecated only through contract and OpenAPI metadata: each operation carries deprecated true with text saying it will continue to be supported, and the v1 OpenAPI description says the API has been deprecated. The v1 route stays mounted, CORS-enabled and rate limited with no runtime gate.",
+      "evidence": [
+        {
+          "resource": "repo://apps/remix/server/router.ts#L119-L120",
+          "version": "repo-lines-v1:sha256:326c19f9486ab57d95ec050972caf41efa5caa0d26e281a7dc6365044234da4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGM1ODA1NjkyMmVjYjY2OGQzMDFhODJkY2ZmYjM4ZWUyNjhlNDc3YThlMzFmNGIwYjI3ODU4NzJmZDQ1ZTBjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM0YTc3MjRlZTQ0OGMzYTcxMjQ1MTA4N2QxM2Y5Y2E3Y2M0ZWYxMGZlNTQ1ZTRmYmE4ZTlhNWE2ZjYwMWE4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdkMjRhNTUyNGNiYTNiOGFkOWY3ZWQ2N2JlYTQ2ODAxYTQ5YzBjMmY1MjkzNzRjYWViZGZiZTA0MmVkYjgyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzY0MGE4ZTQzNTU0OTVlYWM5OTY1YTMzZTA2Mzg2ZjdkMjZlNjBmZTMyMzI2ZjcwZGRiMDQ2ZmYxYWJmM2VkOCJ9"
+        },
+        {
+          "resource": "repo://apps/remix/server/router.ts#L97-L99",
+          "version": "repo-lines-v1:sha256:df2bb5376f60ce7f4ac846565f0798544d5f2c82537cc1392f7ebde22f4f3d27:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYxYjVhNWY4ZDI5OGQ2MmE3MzI4OTNhOWEwYmJlNmE4MjdlMDI0MDU1N2RhMzcwNjY0NWU5NzU2OTdhNTg2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIyMjhiNmE3NzEyNzYzYzhkOGI5NzQxNjUwNTk3ZDk3MzliNTRmZTllMWRkMTY2ODA0OGE2NjY1N2JjMjViYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhlMGZmNjlmODJkYThiYWQ2NGY1YjAwNmY4OTBhNTZiNTA5YTZhMzM0NDY0NzhlMTUzZWI0YjNiMjM2YTZmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmM4MDU2NTRkMWVjZjgwOWJjN2E4MGZmOGFjZjZhNGFmZjY4Y2VmMmFjMTZhMGQ4NTg4ZGFjNTgwYzhkZDliYSJ9"
+        },
+        {
+          "resource": "repo://packages/api/v1/contract.ts#L45-L61",
+          "version": "repo-lines-v1:sha256:75351f8528694950eefbdfa2b4f4bfdd4d3e42cd44fcd42fb831a95f6aeb84ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNTIzZjU4NTFjNTQxZjJlMzJlMjEwOGJiNWI2OGY0N2FlNGE2OWJmNDNmNGI1YWQzNzlkNjgwMWI5YWVhY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZTBkYTMwYzg2OWQ5NDU3NDQ3ZDZhYmQ4ZTE4NmM1YjA1NWFmNDk3ZDVhZTJmYTM3NWU2NDI2Yzg5OTA2Y2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjN2NlNzIxYjVlZWU5ZGY4YmE2OWUyY2ZiNDM5OTM4YmFiNTE0YWE1Yjc5ZmZmYjY4MDgyZWQ0MTA3OWM4YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1Zjk2ZjRjZWUyNGM5YjYyNDIzNGIzOTk0Njk5NGNjYTFlN2UyYWM0ZWRiNGYxMWUxYWNkMzMxMDY0NDA0MjMifQ"
+        },
+        {
+          "resource": "repo://packages/api/v1/openapi.ts#L12-L16",
+          "version": "repo-lines-v1:sha256:3ef2a7b3531be90032fa50e808ffccf6d234c4a5c6c7813633419a4e54a2938c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGUyZjA2N2UwN2QwN2MxNjAwYTNlMzRmMzVkYjlkM2MyZDdhM2YxYTcxNmE0MmNhYzMyMWVjNjhjMTc1NGJhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzAxNDk1YTFkNTZjYTJmYWY4MTE1OThjMDA2M2QyYzdjYTQzOWRkYTMzODQ1ZDZmMjc2ZmJhN2MxYjEwODkxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmYzZDJkOTZkNDJiYjNiYTM4ODMzNWUxNDNiYmViYjAzZDA5YjE3OTdmYmQ3YmNjY2M2NjE0NTIyNjQ3MDEyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDg1NjVmZTJhY2NlYjYzN2E4NGJlN2QyMWY3OWQ3Y2NkYTgxYTg3ZTcyNTc0NjM4NjdiYzFiYjkxODU1NTk4NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c36318cb308a4a3c89af786ea38c07b4",
+      "statement": "The generated v2 OpenAPI document is built from the appRouter with trpc-to-openapi, titled Documenso v2 API, with baseUrl /api/v2 and an apiKey security scheme on the Authorization header; both /api/v2/openapi.json and /api/v2-beta/openapi.json return this same document object.",
+      "evidence": [
+        {
+          "resource": "repo://apps/remix/server/router.ts#L127-L144",
+          "version": "repo-lines-v1:sha256:3f48e5fa0d501821f1de29505b1f8130fa3613988289c7c205efa4674a866b92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4N2M0ZDYyOGM1NWYyNmFmNTk5M2MzOTM1OGQwOWNlMmEyN2JkNDUwNzkxMTgzNDM5N2UwZDg2ZjgwODQyM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwYjcxN2NlYjc0Y2JhOWYyZDY5YzZhNDU5MjJjYmNjZTY5ZjI0MDcwY2NjNzY3ZmU5MDFhMjRmMmI4ZmQ1OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiNjlkYmI1NjU0OTY1NjgzNjY1ZDBkNzhlMDhhNTZmYmM1NzNkZDExNGZhOWVkZGE1ZTBjZGI3NThlMDk5YmIifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/open-api.ts#L6-L29",
+          "version": "repo-lines-v1:sha256:28fdd6961f012c5328d42e1ca374df7e6a0de58c277949d7040f1c41b73c8939:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YTA1ZWQ1MTlhNGI0OGMxNDMzODk4YTU4MTEzOTkwNWQ1YmFlNWJmMGQ2NTFhOWRiOWUwNjIyZjQ3NzIwZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NGQ4YzA3MzQyOTg5MzEwMTU3NmQ4OGQ5OTEyN2U4OWQ2ODkxZDNiMTdlODlkZjAyZWM5YWU3MDcwNWQ4YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5YjE4YzVlMGEyNjAyNzEwNjJhNWFkMDA5NjhiNWUwYTAyMDVmNWVkYzI4ZjIxOTg0YWNiZDljYWU2MGNlNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_31d6e1425d3b456285179c6931275fc0",
+      "statement": "Routes registered before the generic /api/v2/* catch-all (the openapi.json routes and the download routes) take precedence, because tRPC-to-OpenAPI cannot express the download routes' return types.",
+      "evidence": [
+        {
+          "resource": "repo://apps/remix/server/router.ts#L126-L134",
+          "version": "repo-lines-v1:sha256:5d47beb186ee971ab74f80f3e43be7dca05832d1982bd6c7e6ae14cfbb4bd932:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IyYWUxNWY0YzMxZGE4YWI1ZWQwMDZjYjg0YmU2NTcyYTMzMWE3YzY0MDA1MTdjYjY2MjUwMTZmNTkzMGViZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJkNTdmNzEyMmE0OTRlOTlkNTU2MjcxYzI0OTYwZWFiNmYyNjFhMzNhMjFkYjZlOTAzYjVhMDI4OTU0ZDYxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDc3MTA1OTRlODM0OWY5ZWQyZWU5N2U0OTFjNDc2NTE5Njg5Zjg5ZTMyMGIwNzJhNWQyMjcyMmRkYTc1MWQ4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac6660255b5d4a5189da91e6c7194d15",
+      "statement": "The v2 API and v1 API rate limits are both 1000 requests per minute (apiV2RateLimit and apiV1RateLimit), and the v2 limiter applies to both /api/v2/* and /api/v2-beta/*.",
+      "evidence": [
+        {
+          "resource": "repo://apps/remix/server/router.ts#L97-L103",
+          "version": "repo-lines-v1:sha256:081cdcd5cfe2f1fe74d78a009e1680d457063d7183c052251d4bdbef407e75be:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYxYjVhNWY4ZDI5OGQ2MmE3MzI4OTNhOWEwYmJlNmE4MjdlMDI0MDU1N2RhMzcwNjY0NWU5NzU2OTdhNTg2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk4YmQ1MTVjZTA5ZGI1NmY1Y2EyZGIxMThkOTNhZmUzZTI4MGNlMGM2MDNmYTVjOWJiNzg1ZmY2Y2FiYTdiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhlMGZmNjlmODJkYThiYWQ2NGY1YjAwNmY4OTBhNTZiNTA5YTZhMzM0NDY0NzhlMTUzZWI0YjNiMjM2YTZmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmE2OGQwMWM1YzY4MTVmNmYzODZlNWIzMDdhNDJjZWU4YjU2NzViNTBjNzJiYjcxMmZjMjhkMmUyZjdjNDU5NSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/rate-limit/rate-limits.ts#L85-L95",
+          "version": "repo-lines-v1:sha256:ecd240f5a20ac8c1b43ced6ff207aebb2b25753891262a083ebeed0aa322e5a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2OTBkODY3NDZjYmZjMGM2OTg4YjU5YjQ3YjI0ZTFhM2Q1MDZlNDBlM2I1ZjNiMjM0MmQ3NWQxMDJhOTVmOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyNGYzNDQxZDEyN2Y5OWY0MTJlNTJiNTY4NWM1NzI5ZmYyOTZjMTAwNjRkMzA1MjllZDViZDA4NGFlOGQyN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjODU3OTg2NzZjMWU3ZjJjZjliM2I3OWVkODk5ZTg0ZTM3Yzg3YWM5NTcyNjFhNzQ4ZTZlNTg2OGQ2MWFiZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3db4fbeaff4d4654a1c5e9d1bbd5dc9f",
+      "statement": "Bearer API tokens are accepted by a tRPC procedure only when the request carries an Authorization header and the procedure has OpenAPI metadata (meta.openapi.path); other procedures require a session and otherwise return UNAUTHORIZED.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L141-L146",
+          "version": "repo-lines-v1:sha256:7767871b47441829d56dd10505d25dbb214e945a800f959fcb4282b71e979110:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTFiNzgwYWVhODg5ZTRiYjc1OGRmNjlkNDNkOTA1ZDc1MGEyY2RiMDNjODFhZDZkNTI2ZTRjYjdlOTM1ZTZmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMmI2MTE4OTQzZTMwYzAwNjgzM2U3ODE2MzBhNTNiMzJmNDE3ZWY1Zjk3OTVjM2YxMmYzMzA4MDI0YzVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDFkMGMwMDFiYjYwZWNkMGJjZmJlMjc3MWNiYmNmMWUxYTQ1OGMzMDIwZGI3MzI1MDJiOGE2MDliN2MyOWJlOCJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L85-L93",
+          "version": "repo-lines-v1:sha256:58acc46a9774bd7c7f1030d24de184fabde349d57469df1414b9be1589beed02:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGMxZDQ1YmMxNmMwMjdiNmU2ZjcwODg1OTBiNWVkOTJkNDRkZjIwMWRlMjUxMjRlNzE2MTM2YzQ2YTQ3Nzc1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRhZmNlMDc0MzBkZjljYmRlZmE3ZTE5OTdiNTU5MTA1ODBiZTkzZWM4ZGI1ZWM2YmJkOTMwODNiNjEyMDAwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFmMDcwYjNiMjYzN2U3NmQwZmZjM2ZmMDI5MDVlMzA1ZDYwZmU2ODNlYjIzM2FhMDk5OGYzNzIyOGVhNjcwMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_242225de2aa34026878766549397c7c9",
+      "statement": "API tokens are stored only as a hash: createApiToken generates an api_-prefixed value, persists the hashed value, and returns the raw value once, while getApiTokenByToken hashes the presented value before lookup.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/public-api/create-api-token.ts#L24-L58",
+          "version": "repo-lines-v1:sha256:1435e24a0af2daf82a2b55f649a50dd3d5e584aa9bd4a3bdd98b0067bfe26408:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNTliMjM2MGUyYWMzOWI3ZDkzZDliMGEzZDJhNWQ2MmQ2MTlmMTNiODY5MTUxNTM2M2Y0MzA3ZDk0NDVhNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3YjkxZmFkYWE3NWFlZjUxMjBiZTcxNjdjNzE1ODhmMDZmNTNlZTllNzcyMjVkNWZiNGViNWUzZjIyY2E3ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/public-api/get-api-token-by-token.ts#L21-L26",
+          "version": "repo-lines-v1:sha256:312346aba54f2b6f2c5cb6102de7037ecc749c5dbb8b77a97f7496195f7da7d4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjU4ZDQxMTViNDJhNDIwYTcxODY1N2NmMjcxNjk3ZTAyZmNmM2U1MGUyZmVhNDZjYmRkYWU2ZjI0MmFjMzU5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQwMTFjZjY4MTRkMDA1NzBjNDBiMzk3ZjcyMGMxMjZiYzQwZDFiMTM2MTk4NDU0OTkyYzQ1NjE4OGZhYTUzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZhMmNjZGVkYzAyZmU0ZDg3NmQwMzViNTUxNmE1YmFlY2FjMTMwNDZjMDE3Yjk1MTk2MjY4MDRmOGU4ZDY5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDc4ZmExNzliZjZjZjMwYmExMjIwZGZmMWQ0ZmE0ZWIxODJlZjY5YWU1N2FkYThmMWJlOTBlN2Q2ZmI2ZDExZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a66e85738c88400f83e6b09e69e3d78b",
+      "statement": "The ApiToken model has a required teamId foreign key to Team and a nullable userId foreign key to User, both with cascade delete, and no column that lets a token be bound to a second team.",
+      "evidence": [
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L228-L240",
+          "version": "repo-lines-v1:sha256:a138adb4d06fbf7b5574a51d172502e19cde7c6f8e8aca87222fb75a12835ebd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkODU0ZDQwMGIwMjA4YWFlYTQzNGE5NGY3YTc3Yzg2Y2M4ZjVjM2FiMGVhNWY2OTlkZTRkN2MwNzIwZTRjODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3MjU0NDRhZGRhNDU5MTlmNGRiZWQ4ZWQ5NmY5M2UxOTRkNzhhZGE0YmZiMzU4YzY2MmUyOGU2ZTRkN2NkZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiZTJmNzY0YzE2ZTczMzU0YjIzYTY1MWZjMjczODhlMTJkZTllYmYwM2MzMmRlZGM3YmQ4Njg0NDY4ZmE1ZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a90feb221914741b5d70b9357fb2320",
+      "statement": "Creating an API token requires the creator to hold the MANAGE_TEAM role on the target team, checked through buildTeamWhereQuery, which resolves membership through organisation groups.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/public-api/create-api-token.ts#L31-L43",
+          "version": "repo-lines-v1:sha256:8a2b5bc04313e1fbcabe019bbac4560cb74fec0c2e081c24185afca764c58d8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMDkxNTMzYzdiNzViZTc5ODgxYWQ4ZTkzMjkyMGRiZGFiYzY1NGUwNWExMmJmYmFlNWUyMGYxYzI2Nzc5MDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZGQ5Yzc4MjhmYmE4NmI2MWZiMDcyMzA1NjNiYWRkOTExMzhjOTM1NzcwYWY3MjMzZjBmOWE2MzJjZTAyMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1YThjM2YzM2Q5MTNiMTRmYjc0NjE4ODI2YTUwY2EwZTAzZmI0ZDJjOWIzN2VmNjcyZWUzOWM2YzcyZmIwODcifQ"
+        },
+        {
+          "resource": "repo://packages/lib/utils/teams.ts#L125-L148",
+          "version": "repo-lines-v1:sha256:c4b3b19168fd621a7c3700c68c553211962e1dd63bd70505b0537876ea18ad92:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2Y2UwNTQ4NGE1ODc3NjE1YmZiMmQwMDRjN2ZlMmJkOGE2ZmFhMDMwMzc2ODgzMmZjMmEzZjQ0MTEyODQzYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NzQ4Mzg3OTFhZWZjZDM5OTNlNzU3NTc5MWVlMTg5NzljYjFiYmM5ZDlhMTZmZDM2ZTRmODdiYmJmMGRiNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YzFhYzUxYzY1NzllZGM0ZjRhOTU2MDZhMjBlOWFhZTYyODUzZjIyNmNhNDg1NjYyMDdkMTIyNGNkYzAyNmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_40f4e6ae6a924af6aec8d5682a46b55f",
+      "statement": "Token resolution rejects an unknown token with UNAUTHORIZED 'Invalid token', rejects a token whose user or organisation owner is disabled, and rejects an expired token with EXPIRED_CODE.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/public-api/get-api-token-by-token.ts#L57-L76",
+          "version": "repo-lines-v1:sha256:9f6b045ab2c6d23e03e59eaa96412ebc3ce2cbda63f0ac38084b9cf7a54372ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0Yjk3YTcyZjNmYTY2YmU5MWQ0Mzc3OTBhMDE1OTBiOWZjNWQ4MTQ3MjAwMTgzMjQwNDFiZDlkNzU3OWRhNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5Y2QzM2E0OWNjY2FjYWQyN2VmMWI0MWMyMmQ2MmMyMjliY2I3NGM0N2MyNzc0OTJkYjgzNDVjZGRkYjhhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjNDRkYTQ3NDczYzM1YzM0YWViMGIzNGYzNDc4YTYyNDdhZGY3ZDBiODdhOGNhY2ZiYmY1M2VjOTFjMWI5MDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6c2ca6c8bfb4da0a7711c9dff5e16e1",
+      "statement": "A token with no userId is acted on as the owner of its organisation, so an ownerless token still has a concrete acting user for permission checks and audit.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/public-api/get-api-token-by-token.ts#L87-L90",
+          "version": "repo-lines-v1:sha256:a989125d3109307866f02543a201635ea2ea8be1e0e309aea4390cb3aac52283:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRiYmM3OTNmYmM1ZGY1OGNkYjA0YmMwYTMzMGQ4Njg1M2ZiZjVkZTE2Mzc3NWE2ODU5ZTQxZWI0Y2YxMzRkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMmI2MTE4OTQzZTMwYzAwNjgzM2U3ODE2MzBhNTNiMzJmNDE3ZWY1Zjk3OTVjM2YxMmYzMzA4MDI0YzVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzMyZmFlNDdlODY4ZDY2MDhjYTZkZGExYjU5NmQyMjdkYWEzZGJkNDQ3ZjUzODU4ODNkMDM1NWZkMTc5NmE2ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc53bfbcec1b4163bb767f41d5edcc20",
+      "statement": "Token resolution enforces the organisation-level API rate limit unless bypassRateLimit is set, and the Zapier validation path sets that flag.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/public-api/get-api-token-by-token.ts#L78-L85",
+          "version": "repo-lines-v1:sha256:7e83886da77db7e8bdbb2fb7166aa01bffdddb26a6c0a077c1f9b372310a5b8e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdmMzBkODk5YzAzNjMzMTBmMDVkZWRmOThiMjEwMWZhZGViMGQ3ZjQ5YmQ0NWY1ZGU5NmM3OWI3YmYxZjFjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMmI2MTE4OTQzZTMwYzAwNjgzM2U3ODE2MzBhNTNiMzJmNDE3ZWY1Zjk3OTVjM2YxMmYzMzA4MDI0YzVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzM5MWY4NmQzN2RhYTVjNmFiZWY3ZWExZTM1ZTdkN2IwOTNiM2VmYzBlODkwYmQ5ODBhNmMyN2RhYWMxNmRiNSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/webhooks/zapier/validateApiToken.ts#L16-L16",
+          "version": "repo-lines-v1:sha256:e64a67ad93129151bdde76c68dc7816098f24840f6e2024de176ba1659be6dae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY0YTY3YWQ5MzEyOTE1MWJkZGU3NmM2OGRjNzgxNjA5OGYyNDg0MGY2ZTIwMjRkZTE3NmJhMTY1OWJlNmRhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY0YTY3YWQ5MzEyOTE1MWJkZGU3NmM2OGRjNzgxNjA5OGYyNDg0MGY2ZTIwMjRkZTE3NmJhMTY1OWJlNmRhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjljNGIxYTA0ZGNkOGVlNWU5MjNkOTI0ODE1NzYxZTllMjNkZDEyZDIyZDljMTZkMTJiYTI3OWRhNWQyZDgyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjY3Yjg0ZjAzYWEwZDUyZTg5OTFmZmRkMGUzNzlhNGZiMDFiMTgxOTZlYWJhMjdjODVjNDM5YjM3NjQ4ODM5NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e080e44bf0ee4f82bad5df999a9020c1",
+      "statement": "lastUsedAt on an API token is written at most once per minute as a fire-and-forget update, and a failure to write it is logged as a warning rather than failing the request.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/public-api/get-api-token-by-token.ts#L102-L123",
+          "version": "repo-lines-v1:sha256:d74b31d4bfc70331075be939d2966d8ad9cd21ae9a7679f43a7eab87d0ab75b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YmU2NTRhZTZlZDg0Mzg1OGFhOGI3Y2NlOTliNDYwZGUwZmI1MzM0OGZjMzNmMzAwOGU1ZGY5ZDIyMWRlNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjYTJhMDFjNTNlZWNhOWE2ODJkNDgyODk1ZDBiNWQ3ODE2YmYxMmRhNjFiMTZiY2Y4YjdiMTIxZGYxMmFiMjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8df9299d9e04449b854c5f8a64ad0992",
+      "statement": "On a bearer-token v2 request, the tRPC middleware sets ctx.teamId from the token row's teamId and ignores the x-team-id header, so a token cannot be redirected to another team by the caller.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L104-L139",
+          "version": "repo-lines-v1:sha256:7b4fe17dac307aaa6a591242730ad0ffbb7c94b3dc19fbfc8be011f12c63965e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NjhlOGIzN2EwZjAyYTliYTVhZWVkYjVjZDg5NjhiODhjOTk1YzdlMjIwZWJlM2E4MDAxNDE1ZmMwNGMxMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OWJmODNkMDhhNWNiZjZmMDM2N2YxY2UxMGYyNDE3NTJhODQyYmU3ZGRmNjA1ZmRmNzRmODQ3MmM4OWU2Y2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhYmM5ZmZlMTEwMmViNWM4ZjcxMzU2NmZiY2M0MTdjNWRmOWU3ZjYxMzJkZTE4ZmFkYmY0MTQ4YjhkOTEyYjUifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L227-L254",
+          "version": "repo-lines-v1:sha256:0b8e912fea4122e6aff5ef22e467cbad4f461a02c75b8f0938ead26bf76dafc4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMGRhM2VjNGM2YTBjZGVlMDE4NmQwMGE0NWIwMWRlYjZmNTQyN2U4MzBhMGEyZDcwMmY1OTUyM2EzODNhNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlYzM4NWFkMjYxOGY5Y2VlYzZjOTUxNTY4NzFjZjExMmFiMzAwYWQ3NzVjODE5ZWY2YzhhNmM5ZjdmMzhmODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwYTU2YmRkZDY0ZmYyNmU4MWQ4ODBkMzQ1MTU1NTUzMDNmNTQ4NzAwZTJlZGRmZWNlZDhlOTBjNTBiN2VlYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d228d2e33b7d47cbbfea0ebd13096f9c",
+      "statement": "The x-team-id header is parsed into the tRPC context and is used only on the session path, where the middleware uses ctx.teamId or -1 when the header is absent.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/context.ts#L33-L45",
+          "version": "repo-lines-v1:sha256:d134b959ee0e19e550ca2a9d667521d51d6e4239334c80583a0467eb490c0df2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzMTYxZTRhYTlmZjQ3YzhkMGYxY2IwODRkMzM2NGZkNTE5NjE5ZDU2ZmQ5ZTc5OGVjMzcwODkzMDJjNmFjMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZTczMjhmYTUwOTlmNGEzYTkwNDUzY2NlZmI0YTFmNzBkYjZkMDEzMGJkNGQ5OTkzMjI3OWUyZDY4ZDA0ZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyYzRhMDRkNDBiZGI4MTczNTgyM2M3M2JiZGE0MjExZmNlYWU4OTNkYzZhZmVmNTkyMDUzZjc1ZjRjZWU2MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1NTU0ZTY3ZDI3YTA2Y2NjMDU5OTBiYjQ2ZWFmNTk0NGExNjczYTE0YTY5ZTliZDJjZjQ5YWZmYzY5OGNhZWEifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L168-L185",
+          "version": "repo-lines-v1:sha256:61bb6ec07c1f931f44b1c3a4d3825b8e9f7e8c8011d22abe365e9e87fca4def0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTQwNjI2ZTVhNmY1Y2RlODVkODAyOTdjODMzMzZkZmExNTg3N2Q5OTg0YmYyMTE2OGE1Zjk0ZDhiNTJjZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlNDE2MWY2ZDJmOWJiOTgwMGU0M2MxYjA0MmZmMjQ3MWVlMjg4NzE5N2I5YmUzZDU1ZDY5MDAxNzVlYmI2NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2MTJiNmVjN2UxODhiNWIwNzFlNjUxNTEyNGU4MjVkOGNhYmI2MDEwYjY2NGY3OTQxMzAyZTc4ZjQzN2NjNzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_388e9d67f4624903bb4c995aba79f4e4",
+      "statement": "The v1 REST middleware resolves the token, rejects disabled users, and passes the token's team into each handler, with the audit user taken from the team name when a team is bound.",
+      "evidence": [
+        {
+          "resource": "repo://packages/api/v1/middleware/authenticated.ts#L63-L96",
+          "version": "repo-lines-v1:sha256:6cf231e0b7e4f13e42e1149a920b06e73321f5b0a62173ce289e6d056c91e96d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NTVkNjRhYTAxNWM1MjNiMmVkZGVlNDM5ZTc3MDlmNTU1MmQ4NTA0NGIwMTExY2Y4NTJmYTFlMTY1Y2ZkMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MzAxZTA0ODZlYWJmYTc0MmJmMzg0Njc4NWJiMTEwY2UyNzc4ZGVhNGZiZDMxZTBhNmFiNTk5ODRkZGIwYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwM2Y0NzA2ZjM1ZDg2ZmNhMWY2MTgzYjdmNzJmMGYyZjhmZGVhMTFkMzdhM2VmOTc1OTAzZGI1MDI0YzU4MmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a73418a44dc4919b32faeb67bdbdfe1",
+      "statement": "A token's team access is re-checked on every envelope search: findEnvelopes resolves the team for the token's user through getTeamById, and that membership-scoped lookup fails for users who no longer reach the team through organisation groups.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/find-envelopes.ts#L118-L123",
+          "version": "repo-lines-v1:sha256:067f1663845bf3d85a330f3b802c78d88a38b602b91fb09e46ac7e54189e4c0d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQzN2JlMWE4MmY0NWY2YWI3NDhkZTRjNzgyYjkxMTVjNDQzOWIzYzczZDU3NGM2ODBiNWZjNGQ5NTdkYjc3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI3MWJjMGZlNzNjZWQ5NmFlZjhjZGMxYWFhMzE2OTVhY2Y5ZWQ0MWZmM2JkMTJiYzk0OTE4ZjkyMDhkNTJiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTJiZTJkYTUzMjRiMzljNzRhOWMzYzM1YjhiYTY5ZjZlODE2MTRhMDc1YmI5MjU3NzAxYmQyNDU1NzM4NTY1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjdhYjRhYTY1ZjcyZjgwYmY3YzI5YjRkYjU1ZDE0ZmU0OTViM2VkMDg5ZGQ5NjkyMDA2ZDg1ODNkMjhiMjU3MSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/team/get-team.ts#L38-L44",
+          "version": "repo-lines-v1:sha256:c6402f0c40f8f7e3818421d83e108dc3e3dc93ff100ab97688416b4520b3a674:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUyMTE0NzNjMTM4NzI3MWNmM2FhZmI5NDcwMjg3ZTBkNGQzNDkyZTViMTUxN2NiYmNjMTY1ZTZjMmYxMGRmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQyZTljMTI2OTQxMjAwNDdmMWFjNDBlOTI4Yjk4MGFjMzcwNzViMzFjMTUzZjUyNTdmY2QyMzUwNzg4ZTZkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZkNGUzNTBjZmE2YTdlYWYyY2Q2NmVkMDM1MDY2NzgxN2NjN2E3MmUxYjYxM2U2MDZmZDU3ZmQ2ZTVlNjBjNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_961132e5bfcc44caabba573a2fe867bb",
+      "statement": "Admin document search (adminFindDocuments) has no team filter, but it is exposed only through adminProcedure, which requires a session and an admin user, so bearer API tokens cannot reach cross-team search.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/admin/admin-find-documents.ts#L29-L33",
+          "version": "repo-lines-v1:sha256:035fa28fc18234743f629e22a1f6ecf1d201eae6cd7db83ba554eb4c9da3ac7a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEzMzgzMzQ2ZTU1NmEyMjQ5MjgxMDIyMDhlMzZkMzA0NjgzNTkyOGE5MDgxOTVlOGNkMDA5OTA3NTJkM2NiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ5OWJmOWQ2MzQ4MDM3YjdjMzQwNzc0MzQ1YzU3ZWViZTc4YjA1ZTYxZmU5ZWY0NGRkMThlZTFlODEwMjE5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDE3ODFmNWMwYjYzOWM2MzhiMzNlNWQ1ZTUzOTRlMzdkMWY0OGVkZTE2Y2Y2NmI4Y2E3ZTdkOThmNDg3ZGJkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzVkYWMwOTFmZmRhMjc4MzIwOGU0NDdiZjk2ZTBmNGU5NDFjZjNkMWQyMzFmNjY2NDk2YjcyNjkxYzliMGExMCJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/admin-router/find-documents.ts#L1-L13",
+          "version": "repo-lines-v1:sha256:25b2112f8b91450482fa891b65e1ce802a5012d4b6a85dba14ed989caff1406f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNTU2YWZlYmVlN2Q2MDFlOTYzMGI4OWNjNTVlNjhkYTBiMGM0ODY1YjRkOTgyZTNhNWU4NGM3MTYwNTA5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ZmQ4YzQ2M2RiNThiZTY1M2ZkYmFhZmViZDQ5Y2ZhODUzMDhlNGI1MGY4NGJkNWU3NzcyYjk2YTk2MTNiZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyOTgzNWU5N2YxZjgzYTExOGE1OWM4MmZkNjQxMTU3ZjdmY2RkZjZlNGM3ZWEzODYxMDAwNjc5N2Q3Mjc5YTIifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/trpc.ts#L304-L310",
+          "version": "repo-lines-v1:sha256:c7c95e8a5a2393459c6ebc4a6dd66da693d65dfa07e5385896f858b655a7dc01:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU0Yjg5NjE2MmRiYTliNThkZjY5M2QyNzgxOWQ1NmI0NjhkNDJkOTNhMWY0MzRhMmJlNWE2YzgzMzgwYjI4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjc3OWQxMThkNmUzY2JmNDUwNTM5NzQ4ZGVlN2E0MzA3YWNiZTY0NDZjYmEyOTdmMjc2MGZhNWQwYmJhMWJjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTA0YmQ1ZjY0M2E4NmE1NjIzZTE3NzM2MzE2MzA0M2I3NTFhZmE2YWNlMmM1ZWI4ZTJhMmFkMGY0NGY3MzA2MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_13a3f9a93aa84361882c41b473539054",
+      "statement": "The team-merge design deletes source teams' API tokens along with their webhooks and settings, so integrations authenticated with a source team's token stop working after a merge.",
+      "evidence": [
+        {
+          "resource": "repo://docs/superpowers/specs/2026-04-29-team-merge-design.md#L5-L5",
+          "version": "repo-lines-v1:sha256:94527539931c8ffd6daba8aa6ad7d3a59142bf9b1ba370b3018f27288f7127df:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ1Mjc1Mzk5MzFjOGZmZDZkYWJhOGFhNmFkN2QzYTU5MTQyYmY5YjFiYTM3MGIzMDE4ZjI3Mjg4ZjcxMjdkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ1Mjc1Mzk5MzFjOGZmZDZkYWJhOGFhNmFkN2QzYTU5MTQyYmY5YjFiYTM3MGIzMDE4ZjI3Mjg4ZjcxMjdkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVlZDE4MDBmNzQ2MTY5OTU2ODdjZDRlYzhhYjJiMGZkNmNkZTI3MTViYzM4ZTEwNGM4N2M5ZjVkOTc5OGE3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDg2M2RkNDQ1MzcwZTIzZGQ2NmE2MmNmMjgyZjk0YWUxNWE1YmYzODBkOGY0OTdlNzc0ZGFjODM5YjVhN2E5YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e437db0f12f4f8db8a1bf79fcacfff1",
+      "statement": "In the envelope search, omitting folderId filters to Envelope.folderId IS NULL (root-level envelopes only), while a provided folderId filters to that exact folder; there is no code path that searches all folders when folderId is omitted.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/find-envelopes.ts#L140-L142",
+          "version": "repo-lines-v1:sha256:848cc95e51cf643b62a9b7bf900a1a5f8c5ec497c8eecc55b8a75a00a292c9ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E2YzU2YzBiNTA1Y2YxM2Q1ZDg3OWE2MDhkOGE4Y2IxYTViNWMyZWM4NDRmNGEzYWM1MDc1NmZlMzhmYzU0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM4YjA2OTVjMjI5OTJjYTcyYTY3YTMwMThlZGQ0MmMyZjQ2YjdhYzUzY2JhMmE5YzVjMzQ1NzI3YmVmYzFiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjAzMDM0MDQ0NDQ3NWJkZjE3Y2FkNzUzZDEwM2ZiZGRhNWQ0NzA2NDZmMTRmMDc5ZGJhMmI3NzUxNzdmYjVmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZiNzgxZjEyMmFlNmJhY2NmODRiYjAxZTM0OWZlYjc0NjA0ZjFiNTY4MWVlOGNhMmNiOTg1YTg5OGYzNjYyMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_129b84a5fe134c098ca7deac98baba22",
+      "statement": "The v2 GET /envelope route takes folderId as an optional string query parameter that is passed unchanged to findEnvelopes, and the route cannot express a null or all-folders filter.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/envelope-router/find-envelopes.ts#L41-L55",
+          "version": "repo-lines-v1:sha256:f5b5541c28c7fe0f3cc0c045f78c5eb7f133980fd3b059636f47d8800d1d6a7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYWQxZDE5YTZlYzZjMjc1N2ZhYmQ5NzJiMDBiNjE0OWRlMzg0YzMzOGUyZmU4YzcyMmM5NjgwNjcwYzZlODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1YWNkNjZiMTlkOGY5YTg0NjY3M2RjYzNmYjlmNzIyNTRjYzhkNzIxZmRmNDkzYWFiZmJhZmU2YzJkNWM5ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjcifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/envelope-router/find-envelopes.types.ts#L28-L28",
+          "version": "repo-lines-v1:sha256:460a45778567392d8b0fda2129076efcf56e1108ccb5ade14df8101bedcf2812:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYwYTQ1Nzc4NTY3MzkyZDhiMGZkYTIxMjkwNzZlZmNmNTZlMTEwOGNjYjVhZGUxNGRmODEwMWJlZGNmMjgxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYwYTQ1Nzc4NTY3MzkyZDhiMGZkYTIxMjkwNzZlZmNmNTZlMTEwOGNjYjVhZGUxNGRmODEwMWJlZGNmMjgxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNhMmExNjIwMWE0ZjVlODE0ZTgxMmM3NWQ5OTA3NjQ5YjRlOGJiMDM3MTU5NTViZGYzYjQzNmU2NGQ1NjU2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGFmMzE5ZTY1ZjFjMzJmNDVjMmE5MGEwY2FlN2E2ZGY3NWI5MWJiMmJmY2I2Y2E4MmNjMjc5NjQzMDIyMTFiZSJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/envelope-router/find-envelopes.types.ts#L8-L16",
+          "version": "repo-lines-v1:sha256:8467e4b64ef5d1ab3d8dde3b44b26ba9d74f22e7669d7881afe39e11d98e07ad:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRiOWZlMzEwZGYwMDFmNDhmNmNjMDk5ZTgyNTI1YjQ1YjIyZTAxNzRhZTNkNDRhMWM5ZGJhMGI5MGFiM2MyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjA4ZTFlYjgyM2M1ZmM0M2UwZThiM2M3Y2UwZjUxZThiYTJhNmIzNDY5N2E0MzZlZjc5NTk3NTFjODIwMDQ2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmUzMzNmYWU1NjE2NDk2NjkxMjJiN2Q4OWFlMzVmMjhkNzEyM2ViY2M2MDU3MGRiMDZiMTA3MDU3ZDljNWEwYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_814107238c8c4774a912c72051634de4",
+      "statement": "Envelope search always excludes soft-deleted envelopes and limits results to the requested team, with visibility filtering on team envelopes, so a folderId from another team returns no envelopes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/envelope/find-envelopes.ts#L144-L145",
+          "version": "repo-lines-v1:sha256:416de54117b609ef5a11f97ec939ee8ae1348a853e297edc07130125d96fbe04:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJkYmI5ZTIyNGVmMzMzMTU2ZWFiYTRjYzNhMzZlYmY0OGNhMzQyNjI5NmViOGZjZjM4NTAzZmNjMGRjNGYwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ5YWM1ZjRhZjliYTBkMDQ2ZWFmZjE2ODFlNTU3M2JkNWIyOTllZDIwOGM5NmZmMWQzYmUyMDU4OTVjYmFjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDY5YjVjOTAxZTIzM2RhYjlkYWE5ODdjYTIyN2E2OTAzY2NjYzc0ZjQ3NzAyMDJiNzY5OTRlZDgwZWE5NGMzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTYzYjBlMjc1NzRiNTAyNzNkM2E1MWY5MDNhNTBmYjNmMzNiYTM1MzNiMjhkNWMxNjNmYjJjM2MxODdlZTY4NiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/envelope/find-envelopes.ts#L204-L229",
+          "version": "repo-lines-v1:sha256:6c7bba5ce901ac592b13a0090a197c34eade014db66952cf252d6b86376f49cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMzg2ZWY2OWZmZmE2NDVmMzg1MzY4ODU0MDU4ODc3OTE2NWU5OWYyNTU4MTJlNTkyYzE3YTY4ZWJhZDdlZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzZWFkMDU0MzI3YzY1ODI4NDNjYmExYzE0ODYzMTFmODlhZTU0M2JhNWVmYWVkMzI0NTYwZmMxNzVlNGU5NTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0N2JlY2YxNTg2M2ZhZmYyZjRmODk2Mjk2Y2RiMWRiMzIyYTdiYzY0YWRlYTY2MTQ0YzZlZjZmYjRjN2I1NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee75c279a235419fba98407bd392ddbb",
+      "statement": "The bulk move route assigns folderId only after checking that a non-null target folder belongs to the caller's team and is visible to the caller's role or owned by the caller, and that route's OpenAPI metadata is commented out, so it is not described by the generated v2 document.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/envelope-router/bulk-move-envelopes.ts#L10-L11",
+          "version": "repo-lines-v1:sha256:2ab2868b7a8529da648deea42ba109af53558d0e908fe7938467408bd8a7e0f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYzMzQwZTQ3ZGE2ODg5NWFlMjQyNjIwM2JiNDQ0ZGE5NmViZTllNDUwMzE5ZmUyZTMyYmZmOTE3NDg3NzVhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJhMDA5YTE2ZjQ3ZWI4NDUwNzcxZmUzMDkyODA2NWQ0YzE0NWVjMWFhM2U3NjdhMTAxNzQ0MWIyZTNjYjk2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBiNjZlYWYyZDZiZDI4NzYzYWVmMWMxMjkzMzFjZTBmNGRjOWZjMTE4OTAxY2ZhNmI0N2Y5MzY2MGE3NWY5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWY1NTY3NzBlN2YyMTAwNDI5ODliYjMzODE4NDI0ZjE4ZTlhZGI5NWIxNzA2NDY1MDQ4MjUzOWFhMmZhNjFlYyJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/envelope-router/bulk-move-envelopes.ts#L37-L70",
+          "version": "repo-lines-v1:sha256:2a1b88253dc18f41e7c7b1444df564d80cd927e8a0050c3b320cec563c7bb604:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1NGQ5Mzc4NTYxZDMzYTJiZTVkN2NiNWFhNWI2ZWJiZmUzMWYzMDQ5OWQzNjg5NjM1ZjdmMGY2NWUyZmI5OGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MzM2NmE3ODUyNzgxOTE5MmM3OTJhZTU0YjEzMjY1MmZlNTVmYWEzMzc4OGY5YWY1ODM2MGEzMGIzMTlmYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhYzcwMjBhMTkzMTA3MjhhM2M2NTY1OTUyOWJiMGM2ZThjNTVmMjc1NDBmZmRhY2Y2MjhjM2E4ODZhNDFjMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1YWNkNjZiMTlkOGY5YTg0NjY3M2RjYzNmYjlmNzIyNTRjYzhkNzIxZmRmNDkzYWFiZmJhZmU2YzJkNWM5ZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2eff248d9e449ac9453242855af887f",
+      "statement": "The repository contains no n8n integration module; n8n appears only in documentation and deployment notes, including a 2026 cutover plan that runs n8n as a separate container and a bookstack page index entry, so n8n is an external client of the public API.",
+      "evidence": [
+        {
+          "resource": "repo://docs/bookstack.page-ids.json#L45-L46",
+          "version": "repo-lines-v1:sha256:8fedaa9a0eb3d8ec9a1d3ce350383385d04c59643094a85baf048eeb376d3e27:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY4ODJjNmRmOGM4MmQ1MDg2ZTI3MjY3NzgxODk5OGZhMmIxMTllYmYyZmZjOTA4OTA3ZDRhMzM3ZDdkMGVhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjEzMmQ0NDNjZWRiMDAzODAxNjI5MDFkMTU0ZTQwNDJhYTE2MWRjYjU4YzRmNmU1YjM0NTdiMzRhMjA5ZjAyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTFhMjNkNTFmNmZkZjRhMTA0ZTBmMTUzMWY2OGNjMzBhY2M1OGJmZWU3NjkyNzUzYWVlZWYxZDkwZTIxMGJiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRjN2EzNzA0OTY0MDg3YTM2ZjA1MGQwYTNlMDM5NDA5OWJhMjE4M2YwOGY1MzBkMmU2M2NhMmE1NWU2NTRjOSJ9"
+        },
+        {
+          "resource": "repo://docs/superpowers/plans/2026-04-30-aws-cutover.md#L14-L16",
+          "version": "repo-lines-v1:sha256:520e7b76fad6fbbe2850120770f6b3368fc962dcb96e3794a24d1c7250f3fa2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U4MTFjMDAzOTNmNTc3YmViZjk2NGFmYWE1NjYzZTYxOGExYWFiZTEyMDYyMDdjMTFjZDU2ZThhZTc2NGI1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzA2YzhiYWFmZjA3MjdmYTYwYTU2OGZiNjlkMDEyYmEzNTA1ZTZjMTYyMzUyY2JkNGFlNTNlNTYxYjMxNGRjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTBjNjM1MzE4OTRjNmM5OGQwYjhjYTQxNzFhNzc4YjIzYmJmNGI3YjEyYzhmNTgyMDA0YzNhMjgyOTc3NzYxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjY0MGY2OTNiZGJhODgwMjI4ZWNmY2UzMDI2ODgxZGYwOGY4N2U3MTlhZjJjMDBhMzQ2ZThkY2QyMTU1MzJlNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a32e32ef8f24d1ebe8366fc1fba2a01",
+      "statement": "The 2026 cutover plan records that an automation token was scoped to a personal team rather than the team n8n workflows needed, and marks the scoping as a fix required before or after cutover.",
+      "evidence": [
+        {
+          "resource": "repo://docs/superpowers/plans/2026-04-30-aws-cutover.md#L363-L364",
+          "version": "repo-lines-v1:sha256:1e905f8bbbdec999970465eabac0d5a2fce634b67c8651bf57b9ea5acc52ad59:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ3NzZlNDhhMGZiYWQ3NjNkZGZiM2ZkYTY4OTI2ZTQ4Nzc3ZDVlZTc0NzI2MGZiYTM0YWUzOWIwY2NkZjY5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDI1ZDZiYmI3NWIxMTg1NzQwOTk1MmExNzM2NjA4MmY5ZWRiNTRjZTcwMDFkNDg3M2Q3YjdjN2Y4OTZhN2M4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQ2ZDljNjdhM2I3NDM4NWE2YzcyNTYzMjgxODdkNzU3NTMzMTJhYzZjZDExYjNlZWEzODhiMTBmMjM1NjM2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDhmNzI3NWJmNDRlZjE4ZjQzY2Q0YjI1NDIzNjE2YmUzNmFlNjE4ZDM5NmUxN2U1NTg4Y2YwYTdlOGQ4NGIxMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_76d720bea6774e7984b3b351299378e6",
+      "statement": "Outbound webhooks are fanned out per event: triggerWebhook enqueues an internal.execute-webhook job for each enabled webhook subscribed to the event within the caller's team.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/webhooks/get-all-webhooks-by-event-trigger.ts#L12-L24",
+          "version": "repo-lines-v1:sha256:9a3cec115210a012c65e5030626f6e48706f419c45a37ff5a82805127ed39422:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZWQ0ZGM3MzA0ZmQ3OTQwNmIxYjZkNjQzOTJkNWQyNGFkZDVmM2JhY2EzMzg1MTIxMGY4YmEyNDA3ODRiY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2MmJkNzcxZDlmZGQ1NGRjOTEzZGE1Y2FlMGIyNWMwMGU3ZjA3YjI3ZmIwZmE4YzkzNDA5OWExMzNmYjQ1MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/webhooks/trigger/trigger-webhook.ts#L13-L32",
+          "version": "repo-lines-v1:sha256:34aefb170e0bdaac724f1f29b308f7f8493a6c9d231b5af34d616d6b31956580:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4YzU1NjJkOTcwOTM2ODUyMjVjM2Q2ZmQyNGZkM2M5NzRiOGEzNWJhZTIyYmQwM2IzM2NhOTdlMzU1ZTc3MjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2MmJkNzcxZDlmZGQ1NGRjOTEzZGE1Y2FlMGIyNWMwMGU3ZjA3YjI3ZmIwZmE4YzkzNDA5OWExMzNmYjQ1MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxN2Q5NzNkM2E3M2Y2MDlhMzEyNWQwODdjOWNiODcxZDEwY2MxZTFhNjhhMmYzYzI0YjlhODg0MDY1ZmE2OTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f31f8bde1469406a8bce35eb59a39107",
+      "statement": "Webhook delivery POSTs a JSON body with an X-Documenso-Secret header, rejects private URLs, does not follow redirects, times out after 10 seconds, and records a WebhookCall row with the response; a failed delivery throws so the job reports failure.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/execute-webhook.handler.ts#L20-L45",
+          "version": "repo-lines-v1:sha256:8666654fe2689722a7a8cdb14f24ced9af823f7a5c6ea02dd1ffbb73a28a269f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExYTE4ZjQ3NzAyMTY0N2VmMzVmMjMzZmM3MDY4MGY0MjcyZDQ1NmNkZjg1MjgwNTM4N2JmNjUwMDJkNGJlNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1ODE5Njc4ODNjMTBlNzU3M2I3YmY1NmU5MTkxYmExMWRiZmQxM2FjYjkwMjQwYWVmZDYzYTRmMzhkNWE5Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhOTE0ZTA0MWUzOTY4NTVhMzQ0ODNhNzAwZWY2YmNiMWYzNzllN2I0YzNmY2VmZWQyMTFlMzk5NTBiNGI0ZTAifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/webhooks/execute-webhook-call.ts#L6-L42",
+          "version": "repo-lines-v1:sha256:bb976284d29c26af2f46c4dbd7a5a748f478f68a0dc7c5fdfa5498d4e776b512:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwNWJjNjNiZjM0MjQwM2ZhNzI1MmU0YWQ5N2ZiYzg5MWViZTVkOWYwZDBhOTg5NzI5YWZjMTkwNDU0MjI4ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3M2M3MTllZmZmNTU3MjZkMWU1NjZkMTMyYmMyYzUzZDk0MzcyZWVmMzI2OWY5ZDk4NmMxYmY1N2RhZjk1ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4NWExZWUzM2NhNTAyMjE4MjI1MjA4NGI0ZGQyNDRjZjU2NThhMDM1NmQ5YTVlNmIzNDczYzhiMzMzMmQzMmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_20ffc32beec646adb1146f90fdf1a7e9",
+      "statement": "The Zapier subscribe handler validates the bearer token, re-checks MANAGE_TEAM for the token's team, and creates a webhook scoped to that team, returning 401 for authorization failures.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/webhooks/zapier/subscribe.ts#L21-L63",
+          "version": "repo-lines-v1:sha256:fd85df7f662fa1f343679b5a28ee21f015a7376315f3ca941b0f705e2678c748:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNjAzODEwMDhjNDc4M2NjYTBjZDUzY2QxMjc3NWY3MDljN2RjNTA3NThhNzJmZWE0MTRmYzdlZDk3MjAxYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMTAxZDI0ZDcyZTIwNmZjMmE1ZDMzMWU3NjI2MTI1ODY5YmJlMzQyMTJlYjA3NzllNDFjZDRkMmQwODY2YjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4YmJhZjg5YWRiNzQ0MGE1YjBiODljZTQ2MGFlMDczMzc5MDg0OGE0ZjBjOTY2M2VkNTg3NmRjZGIxMDcxMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjYzBjMjIyMmU5YmYwYWMxNWM3NTkyMmFmODc3NGJkZDFkYTY1MzY3OWNjM2NjOGYyMzNkOTMzMjYxN2ExN2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a4917048e8a4defa3aa29da16195c12",
+      "statement": "Public API procedures must use only GET and POST in their OpenAPI metadata, which constrains what external callers can reach through the v2 surface.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L47-L47",
+          "version": "repo-lines-v1:sha256:8168dd8fb4f58fcbfa979d8f6c9f8a262e238cc382baeffe20d0515c4de46f71:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODE2OGRkOGZiNGY1OGZjYmZhOTc5ZDhmNmM5ZjhhMjYyZTIzOGNjMzgyYmFlZmZlMjBkMDUxNWM0ZGU0NmY3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODE2OGRkOGZiNGY1OGZjYmZhOTc5ZDhmNmM5ZjhhMjYyZTIzOGNjMzgyYmFlZmZlMjBkMDUxNWM0ZGU0NmY3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWUwYzViMWM5ZjkxYjZjNzJlNzUyZWIzZWU2ZWRmNTAxYTE2MzA5ZGI0ODQ5YjQ3M2Q5ZWVhM2M3ZTU2OWU0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNlY2Q5MzQ4MGM5NDc1MGJjOTY2ZDFmMDBiNjZiMmI3YzdmYzRkZDlhZjI5MDU0Yzg3NjVlMzA4ZWM4ZDJjNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_012589d8a18b4440bb690663829e4951",
+      "statement": "Automated tests cover the folderId contract: envelope search without folderId returns only root-level envelopes, with folderId returns only that folder, and cross-team folderId returns no envelopes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/app-tests/e2e/api/v2/find-envelopes.spec.ts#L289-L316",
+          "version": "repo-lines-v1:sha256:329d9d601f51cf9413c2b2a4bfa8cb0c4010899176b429df97e9ba18533c3b09:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyYzI5NTkwODQ3MjNjMTAxMWM4OTg3NzM4MmE2ZGRkZTliYjFiNjAxZmFiOWFjYmFiODgzYTg0MzRiOWY5YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiMzE3ZDYyMzQ4MTlhNGRlZjc2ZjU4MDJlNzAxZDI3NTgxZGY5ZTA1YmJkMDE1NDNiYTA1MjI2Y2JlZThjOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4YzZhMGYzZDEzYjQ2YWVjMmEyNjMyNDgxMjBmZGIyODI4NGZkMWVmYjViZTMwYTRmOTEyZmRmYzRiZTkxZWIifQ"
+        },
+        {
+          "resource": "repo://packages/app-tests/e2e/api/v2/find-envelopes.spec.ts#L869-L915",
+          "version": "repo-lines-v1:sha256:81b13f04a39d7fc62870f036d06fc2367edc7e461845f1a1a37e1dd9fa2e6501:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMDQ0ZmE3M2FjMzY0NTlkNmJhZTVkMjhiZjg2MmVmNDc3MWMxM2FmNDg1OTc2ZTIzN2M4N2Q3YWMwOGIxYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4NzVjZGU3YjJlMTk0YTM2YzY4MGJmYjZlZGI1YWE1ZTU5YjIwNTg2YTY3NGY4NmM4ZDNlNDMxNmVkYTMxYzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2eb7f61ad474429394fde4011c8c86e9",
+      "statement": "Automated tests cover x-team-id spoofing: a session user cannot read another team's envelopes by supplying a foreign x-team-id header, and document search has matching cross-team folderId tests.",
+      "evidence": [
+        {
+          "resource": "repo://packages/app-tests/e2e/api/v2/find-documents.spec.ts#L1348-L1400",
+          "version": "repo-lines-v1:sha256:57850982b1d5279b819a2aa6892fee3e3bdf8cd2f91755e6e3a5037a80e35ff8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzN2Y3MTdjMGYyNzBmZTA3YzQ0YWYwNGFiZmRjNzUxNjFhNWEwZGQzOWNhMGE1OGMyY2Y4N2VlNGM4ODVlZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMThhNjViMGQ3MWU2NDgxMWVkY2EzZDE4MDkyOWM4OWQ4YTkwYTZlNGVmNzQ1NjFlM2E0YzhkODkxMGNmZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjYTNmNzY5MDUwYjhkZjM2NTMxNjI5OGFlZDk3YjMwOTdiMzEwNjIzZjk5ZGQyYWY2OGUwMThlZDU0NDllZmUifQ"
+        },
+        {
+          "resource": "repo://packages/app-tests/e2e/api/v2/find-envelopes.spec.ts#L797-L848",
+          "version": "repo-lines-v1:sha256:2db9f4bac56775006e1fd895a216e434aced9bbc03a865962e445b1ab6eea6be:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhOTk3MGYzYjFlMTQ0ZjE5MWRlNWZmOTcwMmVlYjk5NmQ5NTFjNjBkYjU4ZGU5ZDI1MTQ4MzJjYjI1NTFhMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3M2IwZGJlMjE4Yzc4NWI4YWY4MDNhOGJlZDBlZWVmNTc3NmUxNTNkM2FjOTFlMzFiYzlhOTJmNTJlYTIxMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhYjI2OTM5ZmU5MzFkNDg2MDFlMmEyNmFhMDgwN2UyZTAxYWU0YWE2YjAwZmE3OThiOTJlNmY0NmI0MzYxYjIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-14T08:15:33.500Z"
+  }
+}

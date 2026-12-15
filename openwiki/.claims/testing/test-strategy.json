@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a75af23870d5da63bf2f876c5b914a1a58026b6f2d63e9819442736581876632",
+  "claims": [
+    {
+      "id": "claim_d388edbaf5554667af0706513b7ad2e6",
+      "statement": "The vitest configuration in packages/lib defines two projects: 'unit' includes **/*.test.ts, excludes **/*.integration.test.ts, and uses a 5000 ms test timeout; 'integration' includes **/*.integration.test.ts with a 60000 ms test timeout and a 30000 ms hook timeout.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/vitest.config.ts#L10-L31",
+          "version": "repo-lines-v1:sha256:800ba528571d435507e645b9015fa13ecb5ccedcde8ccbb3cac50d6710612c68:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MzZkZjdhNWEzYWFmMTgwY2ZmZDFkNjVjNjQ2ZWY2YWVhMzUyY2MyNzc3NDY4NjE5OWNkOGZiM2U4OTljN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2M2Q1MzVjZTM4MDYzZDZiNGM1MWQ4YzM4NmE3ZjliM2U1ODBhMTRhMTBjMDdiMTk4ZGZhZjE5YzkzYTNiZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxNGM0ZGYyNjVjMzc3MzRiZDc3ODk4NTU4YTk5M2Y2YWMwOTM0ZmViNjYxZThhZjliYTc2YmJhZDlhZjY2Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4M2MwM2ZiZGY5YjM0NmFhNTUyNzg2YjVlZWJiM2FhZDRmYWM4M2FiOWU1YzZiNWQ1MTVhM2ViNTljZWVkNTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d891255225c24bc5a5f4f1d5ebd7596f",
+      "statement": "The repository has no root-level test script: the root package.json scripts cover build, dev, lint, format, ci, and Prisma and translation helpers, but no 'test' entry.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L9-L43",
+          "version": "repo-lines-v1:sha256:a831299333dec642aff03e063a08dcf5d609fa20ba85cc79b6455aa682c4e23a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ODMzZDU5NDljMDNhNDBjYTk1MjQ5MTYxMGE2NjU5NjQ0YjNhYTQ2NjM2MmY3OTkwMjBkYmYxOTgxNTQ3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5NjgxMDIwNTQ0ZTJmNmJjN2UyYzI3NDVmNzYyZDBmOTE1MWVmNzhhZGQ3MTQ3N2I2YzA4ZjQ0OWU1MTVhOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2NjM1NTViZjBhNjI0MDRmNjczYmI4YTljYmJkMjkwNmU1ZjA5YTkzNGQ3Zjk5YWY4Y2Y4NmI5ZTEzMjQ3NjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1817e6a983f347ee9bf56648a776f6d0",
+      "statement": "The packages/lib workspace exposes 'test' as 'vitest run' and 'test:watch' as 'vitest'; packages/signing declares a 'test' script running vitest but no vitest config file exists in that package.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/package.json#L12-L15",
+          "version": "repo-lines-v1:sha256:bbccc1f2b77dd2e4f87354c7ec34ce1ebe5c25604b04ce12762a84b623c52376:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFjNzc0ZjZmMWEyYjAyMjY0YmEzM2RhYjcwMDM3NWNiODQzYTg1NDRjMWJjNDQxOWU4YzMzNzk2NjhmZGY2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQwMjUxMDg2MThiNzJlYjRlNjMyMzNjNWUxODA2MzY5ZGZmOWMwZmUwMjVhZDc1MzkxYjAxNGNmOWY2NmE5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjkxNzcyOTQyYmRjZDgzMDdiY2E4YTU4MWNiMTk2ZTZhMjQ3ZWI1Yjc4OGE1MTkzYTg0ZDM1YTdjNTI3YTg0ZiJ9"
+        },
+        {
+          "resource": "repo://packages/signing/package.json#L12-L12",
+          "version": "repo-lines-v1:sha256:184445a7cc61b5649c844812a5e39239917f2403cc43dcff6080d1e7a966220e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg0NDQ1YTdjYzYxYjU2NDljODQ0ODEyYTVlMzkyMzk5MTdmMjQwM2NjNDNkY2ZmNjA4MGQxZTdhOTY2MjIwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg0NDQ1YTdjYzYxYjU2NDljODQ0ODEyYTVlMzkyMzk5MTdmMjQwM2NjNDNkY2ZmNjA4MGQxZTdhOTY2MjIwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTI2NjAzMzQxZjViNjRjOGNhNDgzNDFhNjllNzYwNDVjZGE0NTVjYjk2MzFlMmU3MmM5MDY5NDI5MTE2MDMzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmVhMjU2ZDU2NTUyYjI1MGVhZDllOGMyMTgzNmVkZjZjYTkzNmU3YmNhNjA4YjdlMDUwZDcyYTU0ZGZlZmJmNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7830e983f814be7a36f69c131f31d3f",
+      "statement": "The packages/app-tests scripts are test:e2e (start-server-and-test running the Remix start script at http://localhost:3000 and then 'playwright test $E2E_TEST_PATH' with NODE_ENV=test), test:dev (playwright test with tsx loaded), and test-ui:dev (playwright test --ui).",
+      "evidence": [
+        {
+          "resource": "repo://packages/app-tests/package.json#L7-L11",
+          "version": "repo-lines-v1:sha256:abb191ddc7e593ed45d15bcf2f677263e997ea10a1d47209ffefd91852f080ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzA4OTc1YWEwM2VmYTljY2M1NDk2MGYxNDA2NTc1ZTlkZmEzMWU4N2IzZTY1OTZkMjRlM2FlOGY1ZmE3NGRhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDRjZjMxOTgyMmIwZmYyMGVhNTJhY2JkMjcxZTY4YjYxZTNlM2M2OWNkM2UyMDVmM2Y2ODcxMDc1MTkyM2NlYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d18401c14a96456fa35bb248b0f58f87",
+      "statement": "The root 'ci' script builds the Remix app with turbo and then runs the test:e2e task across workspaces, and the E2E GitHub workflow invokes it via 'npm run ci'.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/e2e-tests.yml#L41-L42",
+          "version": "repo-lines-v1:sha256:0bc6b1b2514d61fddecb23c74064db70439b088caf5338aab79e91d4836eac77:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGJkMDFmNjJhYTUzY2Y2ZGZlZGQyOTJjNWZiY2ViZDAzY2FmYmY2NDViNTU3OTM3MjViYTY5MzU1NDgzYzkxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODcxYTI2MmU5N2JjMTJlZWJiMzllMDc0MjEwNTE5YmZlMjYyMjY0YTFhMWE5MmNhMzkwY2NmMWZiYTgzZWYwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjAyYzkzMTI5NDRiZDg0YzYyMzc1MDE1M2QwNWFkMTUyMDg1NDhlYTY2ZGQ2Yjk2NGMxYzM5ODJkZThhMDM2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdhMzZjYzc1ODg4YjBlODNmYjY3YTczMDM4MjQ1MWRiZGQ2MjIyMzQyNWExNTM2MDJiNDFjM2ZkNGFkOTFlYSJ9"
+        },
+        {
+          "resource": "repo://package.json#L28-L28",
+          "version": "repo-lines-v1:sha256:fc3c4cb052cf88a1af124d754c35642134f7a3ee78b653a6a8bd27381e1d2569:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmMzYzRjYjA1MmNmODhhMWFmMTI0ZDc1NGMzNTY0MjEzNGY3YTNlZTc4YjY1M2E2YThiZDI3MzgxZTFkMjU2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmMzYzRjYjA1MmNmODhhMWFmMTI0ZDc1NGMzNTY0MjEzNGY3YTNlZTc4YjY1M2E2YThiZDI3MzgxZTFkMjU2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTlkZDI1NzZiNTNhYjg2YzY2NTA4NWUwNWQwMzcyOWZkOWU3NWZkNWFiZGVlZjhiN2E2MWRkODFkMDEzNGE4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWVmMDRlMGI1NGJkNDFjNTRiZmM4YjQ2MzA5OGY5Nzc4MjI2ZjgxMDk0NDg4NzQ1MDhiMWZhYzEzODYxZTMyOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f977c2775d0b4d8ca8dea8ce1897cd8c",
+      "statement": "The Playwright configuration defines three projects: 'api' (e2e/api specs, 10 workers), 'license' (e2e/license specs, one worker because they share a license file), and 'ui' (all other specs excluding the license folder), with the two browser projects using desktop Chrome at 1920x1200.",
+      "evidence": [
+        {
+          "resource": "repo://packages/app-tests/playwright.config.ts#L79-L106",
+          "version": "repo-lines-v1:sha256:8011eb3ccf104e6a68d6dfa79a66e77b6314eeef918b26cd9bc8912acbdb6e5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhODE1MmM0YTRiMzFkZjE2YTJlYzc1YWM2YTIxOThiNDZlZjMzMWU1Y2M1ZjUwYWZiMjViYjQxODJiODMyYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmZWRhNTgyYzliZWM3OWI0NzRkYjZlYzFmYjVhZGJiZjQ0YjljMDBjOTM0ZGYyN2EzZDUxMjdmMTgwYTZmNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5N2UxMzY3ODEyN2RlNTZhNzZiYjdlOTNmYjIwOWU2YWEyYjlhZDcyMmQ2YzJlZmE5YWU2MTU0ODVkMDM3NDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c63b9873d9646b1b41802e797ace9f8",
+      "statement": "The Playwright configuration runs tests fully parallel, uses 4 retries and maxFailures 1 and forbidOnly on CI, 1 retry locally, a 60-second per-test timeout, 15-second action and 30-second navigation timeouts, and retains traces and video only on failure.",
+      "evidence": [
+        {
+          "resource": "repo://packages/app-tests/playwright.config.ts#L30-L76",
+          "version": "repo-lines-v1:sha256:8e62de2245dab673ee48cfd2cec63ddd121f545e8d17d8497024daab09606a08:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyY2VjYjE0NGE0NmY1ZGNmMTJhNjE2OWZjZWVkNzY5NWU4Mjk0YjA5MGRlNzZmMzY2MWNkZDAyNDkzMDAxNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZjUwMmRhYjA3MDg3NDkyNGFhMjdkNGQ4MWIyZjNlNzFiOWE2ZmQ5YWM5MzM3M2I4ZDMxZDljYzllY2JhZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwY2U0MDVmZWY4OWQ4YjQwNjI4OTE2MmE1OWM0YmI2OTdlZTA4OWE2NGEyYWYyMjcyNzliNzMxZDUwMTUzMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwNjI5NzJhZGM3M2JiY2UxNTNhYWY3ZmIwYzNlN2RmYzU0MDMwNjMzYjFkNTJkZGIzYmMwNzFjOGI0MTM1MWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9544689fc092414bb7eb4ab8837eb03a",
+      "statement": "The E2E authentication fixture logs in through the email-password endpoint rather than the sign-in UI: apiSignin fetches a CSRF token from /api/auth/csrf, posts the email and password to /api/auth/email-password/authorize using the page's request context, then navigates to the redirect path; its defaults are example@documenso.com and 'password'.",
+      "evidence": [
+        {
+          "resource": "repo://packages/app-tests/e2e/fixtures/authentication.ts#L15-L35",
+          "version": "repo-lines-v1:sha256:0f7976fa6453360a0755974c863a1974530a0f4bae4e16fc813c401dc40d4579:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOTRkOWQzMTZiZTU3N2YwYzAyNmEyNTZlYzJhNDI4ZWVlZWQwYzM3Mzg3NjUzMDIzNzU1NWViYTEwZjQxNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjNTczYTI5MmMwOGE3YzFhZTJkZmFlZjcyOTJkM2JjZjJjZjFiMzAzZDRlMWM3ZjhlYzJkNzFiMzA0NjBhMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhMWFlYjY1ODc0NGFjMWViZTE2OGNlM2FlYjJhYjE1ZjNmZjhhYTJmZmUyMTMzM2JiNjIzZDQ2NTk1ZDQzNTMifQ"
+        },
+        {
+          "resource": "repo://packages/app-tests/e2e/fixtures/authentication.ts#L45-L72",
+          "version": "repo-lines-v1:sha256:fc3f662f8955c83f32ee3a2ee11658bb10c8c9c063858e4af5f6b27c61adc283:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhM2EwNTU5NzAyM2U3MWMyMmRmMmVmNzU0YTYzM2Y0OTQ0ZmRkOGJkYTA2OWYzMTc1ZTRlZDgxYmYyNjRkNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzYjE1Zjk1YjJmMzNkMGJiNjM5ODMxNWY5MDg5ZDZkY2EwOTQzODM2NDZmYzBkMDM3M2YzYTdhNTQzOGI3MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjZmY3ZjczZDRkMjQyZTRjNTE5OTFjOTFhODAyMWIyNjM1MTk3MzgzZDcxNDI1MmQ0YzlkODQwZWM1Yjk0OWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9713067129654b1082fd09609c53361f",
+      "statement": "The seed helper seedUser creates a verified user with a hashed password (default 'password') and a personal organisation, and the example@documenso.com account is created by the initial seed, so CI's prisma:seed step provides the account used by apiSignin defaults.",
+      "evidence": [
+        {
+          "resource": "repo://packages/prisma/seed/initial-seed.ts#L36-L60",
+          "version": "repo-lines-v1:sha256:ffab40dd476b82ed3f8cc3f313367e2d7d4068aa8aac5746c9fb80aef6c69ee8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMDM5M2UwMjUwYmRiYTQxNTA4MjM0OTQ5NmI3MzgxNzJjZmZmYzY0Mjk2YWZjZTQxYzI5MjViOTk0ZGVhZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNThkZDQzNTZhMWE2ODhkOWM1OGM3MGNmNTQ0MDk4MmIwYjRiMzNmZGY5ZDk3NWQ5ZjNkOWViMGM3NjliOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3M2IwZGJlMjE4Yzc4NWI4YWY4MDNhOGJlZDBlZWVmNTc3NmUxNTNkM2FjOTFlMzFiYzlhOTJmNTJlYTIxMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3ZDc1ZTYzOTM2ZjlmZTVkZGQzZTBhMjUwNzUwZTJkNDFkNzhjOTMyYTIyMWIzM2RiMDVjM2VjYTk2NDU4YmMifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/seed/users.ts#L25-L54",
+          "version": "repo-lines-v1:sha256:bfc35ec226c2740e6c112637a6c808980032aec8be8ab6c3eb0f510fe913e89a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMTQ2YjcwOGNjOTlkM2NkYWM5ZmZhMGMwOTJmMDAzM2JmNTFkMzFhYTk4ZWQ4Mzg1NmUzNjVjYjhjODk2MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzZmI0NjBiMjc0MDE4MTRlNTVlY2E2MGY0MGUzYjA5NmVmZjI2NmE3YzA1MmE1NTM1MDQ2NDM3NjMwODgwY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1NjE1ZjQ3ZmI0OTdmOTFhMGQ0MmUxYWNiOWVlMTA3Zjc4ZDJmMTMxNDk0MGQ1YWNlZTljNWUwOTk5MWQ1N2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9dcf2ec566645218b740bc1faac54ec",
+      "statement": "Specs that exercise unauthenticated or sign-up-disabled behaviour override the storage state, and the auth-flow spec asserts that /signup redirects to /signin, which reflects NEXT_PUBLIC_DISABLE_SIGNUP being set to true in the E2E workflow.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/e2e-tests.yml#L49-L50",
+          "version": "repo-lines-v1:sha256:b60414a2a07a1d7cae7f1807a9ca3038fc0ecbf846fe6827c200cf11014d573a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmI1MjljYWVlMTFkMTk4NDRiMjBhYjU5YjFlODQwMGUwMmEwNzQzODE2MWYwZTM3OWIxZDQ2NDc3NWMzYWFiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQwYmE3MjE5YTM4YmI3NTFjZTE5NmFiZDVlNzVmODc4MzU0NjEzYzdiZGE4MmQ5YmFiYjZlODZmZTc5YzkxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGE0NWI2Yjc2ZTk3OTI3NjViYzM1YmQ1MGI1Njg2OGZjYzQzYTM4MGQyNjg2NzYxY2ExMmU0Mzc3ZDY2MTdjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJjNjMzM2E5ZjAyODY4MzcwNjZkYzRmNGU5M2Q2ODNhM2E5MjY4ZDkwMWQzMGZiZTQ1NmI0ZGQ4MzIxNjUyMiJ9"
+        },
+        {
+          "resource": "repo://packages/app-tests/e2e/user/auth-flow.spec.ts#L7-L16",
+          "version": "repo-lines-v1:sha256:c15dd6e58c3a778d9f3d43fd6d9260d1d9a291e0808adc7e5a77d109ede2676e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMGIzZGY5MjYyMGIzYWY1YzI0YzZjZjFmNjBhNTUzNjU5N2FkMDA5MjYyZTA0NjBjZGMzMmFiMzlhMDVkODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkNmY3ZjJhMGMxMzI1OWUzMjBkNzcyZTUzOGZjN2M1YWEzODc5YjY0NGNhMDkzNWMwOWFmNGJmNjQyZDgwYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2NTE5YzFjYjE4ZDQ4YWZiNmU5YjQ5ZjVkNGVkNDZiMTViNzAzM2Y5MmExZmNlOTU5OTBjY2ExYzA3OTY1YzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ebc75b82f6d454f8688c65db563640c",
+      "statement": "The E2E GitHub workflow runs eight Playwright shards (matrix shard 1 to 8, passed as --shard=N/8), each starting dev services with npm run dx:up, migrating and seeding the database, installing Playwright browsers, and running npm run ci; it uploads packages/app-tests test-results as artifacts for seven days on every run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/e2e-tests.yml#L10-L58",
+          "version": "repo-lines-v1:sha256:eef130d85c99485006fd3d15cd2f9e06cada6106315dbfc654abdd57184caf6b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZjQ1ZDJiYzIxMDg5NWU2N2JkMWQyMGRhYWFjMWI1OTgyYTc2NjQwODI5ZmQxZjFiYjRhNjk5NTUyOTI5NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3MGUyMWRmNDRmZmZiMTg3ZmIwZjVlYzI3YzU3ZTFiZmQxOTZhMmE2MTIxMDkwZTdhNzI2ZjI4MjdmNjVhNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmYTE3NGU0MWQ1MTZlMGRmZjJlMjUwODIzZmIzYmVjZWY1MjkzMWVkMjhiODZjYTI4NTc1MTVlNThlYmE4YzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_793d989218174014b8203841fc3e1de0",
+      "statement": "The E2E job sets DANGEROUS_BYPASS_RATE_LIMITS to true, so rate-limit specs (for example the v1 organisation rate-limit spec and the report-sender spec) skip themselves in CI; those specs are intended to run locally with the bypass disabled.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/e2e-tests.yml#L45-L46",
+          "version": "repo-lines-v1:sha256:9af1ac7219fb82191c6ac80ab61d5fc72564ce64af034cee1f8f9b6cea538b9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU4YTg5MDE4OGNiODUyMGMxY2E3MmFiNzAwZjdmMmFmZTIzYWEyNGJkNTBhZjRiYmZmNjdiNmRiYzFjNmI4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmY1NWViNDA2NmU5OWE5OTE1ZGZiY2JjOWExOGMwZDFiNTkyY2UwYmY2MjQ3MTVjODA5NWU1YzExODExZTQ0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWQyZGVlNDZjOTg0YzIxZjI5Y2E2MzFmMDJjOTg3YzA0OWYwZDBmODFiODAyY2IwNjlkYzhjNzUyYWFjMjJjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODc0MjNjODE1NzYwNjFhZjI0YTc5OWYzMjEwYzc4Mjc5N2E2YzRiZDRmMDUzNTgzMjYzYjhjYjEzNWQxMGZkNyJ9"
+        },
+        {
+          "resource": "repo://packages/app-tests/e2e/api/v1/organisation-rate-limits.spec.ts#L64-L70",
+          "version": "repo-lines-v1:sha256:72ea86f3c924d901311023210e0ad18df60798f1dc09bacdd1cb204170356fae:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ0ZDQ2NTQ5M2MyNjUwMGI0Y2Y5MDNhZjJmYjQ0MzgyNDE5ZTdkYTA4OTliMWRhNzA0MzNiMjY5OGNmMTA3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWUxODRiNDM5Y2EzY2VjZjFiNmRlZjUxZDJjZmUxMzYwOTc0ZTVjOTUzMTgyZGY4NjUzOWQ2YTVmYTFkMGZmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDA3M2ZkZWNiYzAxOTk3OTAxZDYwM2ZmMzVhNmQwOTYyMzNhMmQzYWFiYTJhMGFmZjAzMzRlNjZhMDkzNTlmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjFlMTE2NjQxZjRlYTlmZDZhYjc5YzUwNzQxODQ0NjAwODM1MmMyNzk3ZTM0M2M0NDY5Y2I4MzM3ZGFiYTgyNCJ9"
+        },
+        {
+          "resource": "repo://packages/app-tests/e2e/recipient/report-sender.spec.ts#L43-L43",
+          "version": "repo-lines-v1:sha256:7d520c1bd390ebd3cf6a512faba4a99c3a1095ea403aab0191a30e6b83853998:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q1MjBjMWJkMzkwZWJkM2NmNmE1MTJmYWJhNGE5OWMzYTEwOTVlYTQwM2FhYjAxOTFhMzBlNmI4Mzg1Mzk5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q1MjBjMWJkMzkwZWJkM2NmNmE1MTJmYWJhNGE5OWMzYTEwOTVlYTQwM2FhYjAxOTFhMzBlNmI4Mzg1Mzk5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjhkZjY3ZTY2NmU1MmY4NGNiYWVjMWM1NGM5N2UwZjAzMWQ0ODlmNWYxODA1MGIwY2JlNjNjMWU3Y2RiMjIyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWM2YmI5MjM0YWU4YWVmYjA0YjM0NGRhZGVjNjliNzZjYWU1Nzg5YmIyYmJmNmI0ZjRlYjIwY2EyMGQ4YzM1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd604d0a59d14d41b8214b6507039a9d",
+      "statement": "The E2E job sets NEXT_PUBLIC_UPLOAD_TRANSPORT to database, so document uploads go to Postgres and MinIO is not started in CI.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/e2e-tests.yml#L47-L48",
+          "version": "repo-lines-v1:sha256:5a96c972de1bc5e8a7a72fe01b5f28ffcb0a9ef2ced2857c4a9ee04d73c5d3ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiZDNlNDE0YmI1MDA1NzQ5ZTc4YzA4ZjNiMTk5ZmJkODg5NDM0MjUwM2JhYzAzNTkwYzJlZTRhMTk2MTVhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAzMGZkZjk4NGU2ZThhMmM4YjY1NmFjMDdkM2FkNmJlODhhODJkM2ZhZWI5YTUyMDk4N2NiYzQ5NjE0MjlhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTgxYmE3OTZiZjljMTFjYjViZmZhMDIxNGVlYjhkZDUwNGI2YjQzMzU3YjhkZWQxYmJjMDFiNDU5OTdiMzI3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQyNDQ4NGFkMWZiZDA0YWE1ZmM0M2Q5OTlhODIzMDYxODUzNTZhYTg0ZGU4YzQ0YmU2NWIyOGJlZTM5NGJhYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b0935908ea5462db8cc2b072a4c25af",
+      "statement": "Binary-dependent integration tests use describe.skipIf(!binaryExists(name)), where binaryExists checks only whether the binary is on PATH via 'which'; the soffice tests in convert-to-pdf.integration.test.ts and find-binary.integration.test.ts and the qpdf tests in decrypt-pdf.integration.test.ts and find-binary.integration.test.ts are skipped when the binary is missing, while the non-binary validation and nonexistent-binary tests always run.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/utils/convert-to-pdf.integration.test.ts#L13-L38",
+          "version": "repo-lines-v1:sha256:00966fec5409b1601690b4cad776e427f84a33cbc9b03deed7802fc7825c4ab1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZTkwMmI2NDBlNjlhODE3MDFlNWRmYjY2MDMzMjFlNzgwMWNmNzBkMTc2YzZiMjYwNzdmZGUzYWE3YmE4OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4MWY4MWVmY2QwMjdmOGYzZDRjMmY0MzVlZWIzM2NmNWU1MmQwYTAxNmJiYzY2YTgzZjBkY2UwNDJmYWQxMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/utils/decrypt-pdf.integration.test.ts#L13-L13",
+          "version": "repo-lines-v1:sha256:a8ede61b88394e682cda35a21596f0d73e6da226584637f3e924fb20d2bae4c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYThlZGU2MWI4ODM5NGU2ODJjZGEzNWEyMTU5NmYwZDczZTZkYTIyNjU4NDYzN2YzZTkyNGZiMjBkMmJhZTRjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYThlZGU2MWI4ODM5NGU2ODJjZGEzNWEyMTU5NmYwZDczZTZkYTIyNjU4NDYzN2YzZTkyNGZiMjBkMmJhZTRjOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNiMDdkMDMxZTU2Yzc4NzM0ZTM1Yzg0MmMxMWU2MTNjOWE5MTc0YTMxOTUxYTNmZGU3Y2QxMGIzZTU2MGJjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDlhZWM0NzY3Y2YzMTBiNTg4MzU0OTg2Zjg1YmNkNTBmMWJiZjIwZmQ5NDhlZDA0MzE4MmY1MWIzOTRjY2ExZCJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/utils/find-binary.integration.test.ts#L10-L66",
+          "version": "repo-lines-v1:sha256:1888e9c0073dacd30fb02a71e0e5128c836f6b6c65101fb2b6a72cec5b77adf4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMWVkMGUwMTE5ZGUxNzA2ZjA1ZTExMTRhMWYwNWJkY2Y3NzVkNWUwZmMwYWZiYTA2YTQ2Mzk2MTM1YmZjMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwODRjYTY4MjQ5MGVkMmIzNTBhMjBlZGIyYzEzOWEyOGUxNDIwOTU4OGVmODRmMWY0MjRhYzNhZjY4MjdmOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/utils/test-helpers.ts#L3-L17",
+          "version": "repo-lines-v1:sha256:d58c761b6d815efa061d9218572809adfa6565cb4fb2735effcee7ae8e85fbeb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkN2M3NzgxYTA3YjU5MmUwZjZkMjg0YWM1MWIxNzA0ZmI0ZDFiMTEyMDhiZDZiZGVjYjJhZmFhN2NiNWMxMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViZWU3Njk1NTQzOTU5NmYxNjVhMDgyY2E2NWFhODU1YTY2OTliZGY0OWIzMDE1NDhlZjQ5YmE5NzYxNmEwZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_70b353cd2ea2413a8e5c62e1746ff6f9",
+      "statement": "The production binary resolver findBinary tries 'which' first and then known install paths such as /usr/bin/soffice and /opt/homebrew/bin/qpdf, and throws DEPENDENCY_MISSING with install instructions when neither succeeds, so a binary present only at a known path is usable by production code even though the PATH-based skip guard in tests would skip the test.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/utils/find-binary.ts#L24-L33",
+          "version": "repo-lines-v1:sha256:9b46f1a91161bcbeec89d9a99b88066ecd6399ae74b0f7921a0bcd6a36a542bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZmE1NThiYWEzZDU0N2IwZjZlNzZkMjJiMDMxYTQ4YmM3NWUxOTA4MjY3NDdiMjNjZGYyYTliZGRhMWI0YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNjQ4YmMyYWEyODlkNmM2YzcwZmQ2ZjIxMmY1OGQwMDU5YmYzMjUzMWU0YTQ1M2RlNzc2NjMyOTZmZDE1MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4YzBiNjE2ZTYxOTkxMWEyMGZkODYwMDM5ZDA3NDRlNTM2MDIyMWZlOWI3OWZiNmE1MmI5OGUwZmQwZjEyMzkifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/utils/find-binary.ts#L86-L118",
+          "version": "repo-lines-v1:sha256:f7f48deadfea63a42554cc1bbe974c7f67c7094f40bbf7091f2c1e2b15c07f97:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OTU2MjUzNzUzMWMwM2ZmZmI2ZDBhNWU1ZWU1NDU5YzdlMjgyMjRiMmVlMDZhZjA2YWUzNjBhOTIwYjdlMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NzFhYzAwZWRlZjE2NDNiMzgxOWM2ODgyYWE5NDZmNzlhOWQ2ZWZiNzM4YzMzZjRlZWY0NWQxNjYzZDlhNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d77a5d1013304e4caa5390e29c45439e",
+      "statement": "The CI build_docker job smoke-tests the built runtime image by running 'command -v soffice', 'command -v qpdf', and 'fc-list | grep -iq liberation' inside the image, and fails if LibreOffice, qpdf, or Liberation fonts are absent; the step's comment ties these to .docx/.doc uploads and encrypted-PDF decryption failing with DEPENDENCY_MISSING.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L31-L61",
+          "version": "repo-lines-v1:sha256:bf561c02d4961a5ea25c1c4fed81b532f043e51d11f394da2b3c833033a35b0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNzdmNzFmNzZlYzE0OWYwNjk0M2Q5NWMzNmNlZjJlMzRlMjdlZmM1NmU5NGRlNDc1ZjRlZjQ0MjYzNmY1NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NDI4YzZkMWQ2NzZkODU1NmI4OTMxOGFiOGVmOTY3M2VlYzM0YjQ5ZGQxM2FlMWIzNDdkNWU3YzM0NDIzMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzNzZlOTZlMThkNzU2NDY4YmU5Zjc2OTA5YzY3NDAwYmNlNzA0ZmExMTFlMTk0MmE4YjBkOTM5NWQzOGYyM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbb5329f160943a89ce6d6015e797de8",
+      "statement": "The runner stage of docker/Dockerfile installs libreoffice-writer, font-liberation, and qpdf with apk, which provides the soffice, Liberation font, and qpdf binaries checked by the CI image smoke step.",
+      "evidence": [
+        {
+          "resource": "repo://docker/Dockerfile#L110-L122",
+          "version": "repo-lines-v1:sha256:265cc2e65a705480617e52b42f4a53880321523e1d66e80ce69eee79fe237f65:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwN2Y4NDlhNDJlNDcwMDk4ODU0MTAzYzdjMzRjMGMzNmQwM2I1ZmZkMGY4YjgxOGE1YjljYjJlNWUwNmFlMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NjM0NDAwMmMwOGRmNTlkN2VmMDAzZTAzNjIxZjQyNWUyZjA2YWMyMTg2ZjM2ZmJkMDZjMTJjZDAxMjFlYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjZjU5OTkzZWIxMzgwMWQ4OTVhZGM1OTQzZmQ1NTYxZGUyMTk4NGNhMzgyMDI0M2IwNDBlZThjZTdlMzM4MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YWNjODRkYjQ5MzZhZmQ4MDUzODc3ZTRlMTA3ZTVhMzNkNmYwODc1ZDUyMDYwOGY4ZGFjNGFmODg4NmYzM2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7cc62e138fdc464caa8f75fa3ff3da6d",
+      "statement": "No workflow under .github/workflows invokes vitest; the CI gates are the app build (npm run build), the Docker image build with dependency smoke checks, and the sharded Playwright E2E matrix, so vitest unit and integration tests are not enforced by CI.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L12-L61",
+          "version": "repo-lines-v1:sha256:6778e7b3cdb9a5f0cf0134370aa96a00636a9d9c57813566f00db565f9cc6436:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NDI4YzZkMWQ2NzZkODU1NmI4OTMxOGFiOGVmOTY3M2VlYzM0YjQ5ZGQxM2FlMWIzNDdkNWU3YzM0NDIzMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5ODU0OWE3YmJhNzk4ZDE3MjM1Mjc4N2RiNjg0NzIzZTZhYjM4OWM0ZGE3ODM5Y2YwM2IzZTE5ZDhkMmIyNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/e2e-tests.yml#L10-L42",
+          "version": "repo-lines-v1:sha256:7ac916aca24599b06c261eede43f6f9c8c94abfe840a3536f947f207493d717e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MWEyNjJlOTdiYzEyZWViYjM5ZTA3NDIxMDUxOWJmZTI2MjI2NGExYTFhOTJjYTM5MGNjZjFmYmE4M2VmMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3MGUyMWRmNDRmZmZiMTg3ZmIwZjVlYzI3YzU3ZTFiZmQxOTZhMmE2MTIxMDkwZTdhNzI2ZjI4MjdmNjVhNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3YTM2Y2M3NTg4OGIwZTgzZmI2N2E3MzAzODI0NTFkYmRkNjIyMjM0MjVhMTUzNjAyYjQxYzNmZDRhZDkxZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_51f143e68c844f3a92dc00be89816f11",
+      "statement": "Representative unit tests mock module boundaries with vi.mock: the JobClient test mocks the local job provider and env helper and asserts that a cron startup provider failure is logged and rethrown, and the directory sync sweep handler test mocks Prisma and sync modules to test sweep behaviour.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/client.test.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:5d3dde142e2b9ee3b2693ac403184095c6d3e6164437fe8388cb30849e9a5a50:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNzBiMTMyMmI2ZWIyMjkwYTY0N2U3NzkwZDVmMTJmMjA5YTViZjY5MTAwYWI4MWUxNWM1ZjY2OTIxNTI4NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhYzQzNmRlYjRkZWFkZGNiMWQxNDJmMWJlNzYxNTgwMTU2NmViMGRiOTcwNWQyMWRjNDdmMDkyOTRhMjU2ZjYifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/directory-sync-sweep.handler.test.ts#L1-L80",
+          "version": "repo-lines-v1:sha256:4e27d9f543083aa9a7d8be9893be64e4faab901c468b9d0ae9148ccfa1512d9d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NmM2NDZhMzY1YTc0YzdlYjFlOGE5ZmY3NzkyMDFhYzEwMmI2ZWE3ZTg3MjY3NzM3ZjBiMWRmY2VmZTEzZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlNGJkM2FlMTkyNWQxYjY4MjEzOTc0ZjE1MjI5Zjc2MGU1YzViZDI5OTliOGZmOGUzYzEzNWUyYTdiYzY1OTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4OGIwYTVkNDhiMzIxMjg5MjJiOTRhY2YyNmZkNTQ3MzBkMjQ2YjJiNTI4Y2FhMDcyZGFjNzg5ZTg2NjRiZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cde8b52b84e144cdb39d9658f235c817",
+      "statement": "The envelope-alignment and envelope-overflow E2E specs read PNG baselines from packages/app-tests/visual-regression with fs and compare rendered output against them, so rendering or PDF changes can fail these specs without changing assertion text.",
+      "evidence": [
+        {
+          "resource": "repo://packages/app-tests/e2e/envelopes/envelope-alignment.spec.ts#L314-L329",
+          "version": "repo-lines-v1:sha256:4ec49c8d72ec5deb77df4d501891faa8240ce27c5e4a6c845da2db243f01c8ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNzM2MmU0MWZhNzY4ZjVhZDNiYjE3NjdhYjYxMzEzNGI3NGJhMzc3NzVkYTNkNTBmZDc0MGQ2NmMzNjBhZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMjc3NmViODMwNzgwMmY5MjU2M2NmNjNlZmRlYTgwNmMwMjMyMWM2NTM1MzUxMzQzNTRjOTc2M2YwZWYwMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5Y2QzM2E0OWNjY2FjYWQyN2VmMWI0MWMyMmQ2MmMyMjliY2I3NGM0N2MyNzc0OTJkYjgzNDVjZGRkYjhhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMGY5NDk1MzUyMGU5ZDJlOWUwM2NlMTJiMjY4NjNjMjFmY2ExMDM1M2YzZWQ5YWNkZWFjZjE5MmUxM2IwODYifQ"
+        },
+        {
+          "resource": "repo://packages/app-tests/e2e/envelopes/envelope-overflow.spec.ts#L274-L292",
+          "version": "repo-lines-v1:sha256:986e3d341c1fbf6d8e15e00d0adaca66b304c69cd59f24494a9a30f7f21276a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNzM2MmU0MWZhNzY4ZjVhZDNiYjE3NjdhYjYxMzEzNGI3NGJhMzc3NzVkYTNkNTBmZDc0MGQ2NmMzNjBhZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMjc3NmViODMwNzgwMmY5MjU2M2NmNjNlZmRlYTgwNmMwMjMyMWM2NTM1MzUxMzQzNTRjOTc2M2YwZWYwMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5Y2QzM2E0OWNjY2FjYWQyN2VmMWI0MWMyMmQ2MmMyMjliY2I3NGM0N2MyNzc0OTJkYjgzNDVjZGRkYjhhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3MDhkMzdjZTVjMWMwNThjODM3NjRmZmMzY2U0ODdkNzBlNmEwYTY1NTM5MWNiZjEwZDkxYzg4ZTE5ZjkwMjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab7fb25eacdf4713ac10154dc38bef7a",
+      "statement": "AGENTS.md instructs contributors to prefer the narrowest quiet validation that proves the change, to preserve complete failure output, not to run npm run build to verify changes unless asked, and to use npx tsc --noEmit for specific-package type checks.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L3-L14",
+          "version": "repo-lines-v1:sha256:a319c20c9597b492ad09e0f4cc053c525883da3e98beef684079e7fe2114a562:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiMmVjYzVlMGRkMWUzMzAwNmE3YzZhMTNhMjQ4ODg3MWNhMTdhMDBmYWMyYTg4ODY2ZWEzZjkxOGE0MzEwMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjODkyYWZiNGNiNDFlNzNkNWJiMzM3YmNmODFmZjZlYjQwYWNmZWUwOTM4N2NlZDBlODhiMGJhNmU3NGM2YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhZTIyY2Q5NTdiMGRkZTU2Y2NiMjhiZjNhNDJkODEyMzBmZDExNTJkMmEzOTNjOTBmMzYwNmJiODE4NDhmMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNTE4Y2EzNzRhOWI1YmU0MjI0Mjk0ZWY4NjA2MmU5ZDMyZWJhZTJjYzRhMWUxZTI4NDMwNTM5MzhkZTlhYzMifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L72-L72",
+          "version": "repo-lines-v1:sha256:bcb305dcb14dcb4153e1a3f259465ceadadc9b044a793da427d2c43d3a09d491:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmNiMzA1ZGNiMTRkY2I0MTUzZTFhM2YyNTk0NjVjZWFkYWRjOWIwNDRhNzkzZGE0MjdkMmM0M2QzYTA5ZDQ5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmNiMzA1ZGNiMTRkY2I0MTUzZTFhM2YyNTk0NjVjZWFkYWRjOWIwNDRhNzkzZGE0MjdkMmM0M2QzYTA5ZDQ5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDhhMTMzOGFlN2QxMWM5NDRlODVjNTU0N2JiNmVmNDRlZTljMmNkZjA4ZDZjOWIwOTI3ZDgzMGIxNzFjYzBlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU1MjQ4YjYyZjU1MmY2Y2I2ZjcxMTA5YzgzY2E0OWZlOTU1MmU5NjYyYTBhZmNjZTdjNjY5YTJiYmEwZWMwYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_33b5d10b34634b7ea7875b15cd686388",
+      "statement": "Some E2E specs are skipped by design: license-status-banner and enterprise-feature-restrictions use describe-level skips, manage-team skips when NEXT_PUBLIC_FEATURE_BILLING_ENABLED is true, and several seed or download helper tests are marked test.skip unconditionally.",
+      "evidence": [
+        {
+          "resource": "repo://packages/app-tests/e2e/envelopes/envelope-alignment.spec.ts#L36-L36",
+          "version": "repo-lines-v1:sha256:d8f9216f9ff118c370305a734e83bb1f5cea4fd36f2981db4e79bc5489c71a19:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhmOTIxNmY5ZmYxMThjMzcwMzA1YTczNGU4M2JiMWY1Y2VhNGZkMzZmMjk4MWRiNGU3OWJjNTQ4OWM3MWExOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhmOTIxNmY5ZmYxMThjMzcwMzA1YTczNGU4M2JiMWY1Y2VhNGZkMzZmMjk4MWRiNGU3OWJjNTQ4OWM3MWExOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzk4NDBkMWQzOTEyZDIwNWQxMDIzZDI0MTJlYjdjZGViNjQ2ZGFlOGJjM2Y2YjA0NWVkMjRhOTA0MzQ1MTc4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzU3ZTk5ZDBiZWQ2NDEwMzM1ZWIwMmIzNzIxOGQwZGNiYmYyOGQ2NTI4YTQ1OTYyNGFjZjIwODJhMDdhYzVmNSJ9"
+        },
+        {
+          "resource": "repo://packages/app-tests/e2e/license/license-status-banner.spec.ts#L119-L119",
+          "version": "repo-lines-v1:sha256:577ad1188385233df11702edbeaa5c74858189fb30cc6c869ee0ecee708415c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc3YWQxMTg4Mzg1MjMzZGYxMTcwMmVkYmVhYTVjNzQ4NTgxODlmYjMwY2M2Yzg2OWVlMGVjZWU3MDg0MTVjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc3YWQxMTg4Mzg1MjMzZGYxMTcwMmVkYmVhYTVjNzQ4NTgxODlmYjMwY2M2Yzg2OWVlMGVjZWU3MDg0MTVjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzY0M2VjODA4OTQ1N2M5NDc4YmE2OGE0ZjUzOWI2ZDBhMDliNDc4ZDdlYmVjYjMwZWQ5OGIwZjIwNzU4OTgwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDgwZjAzZmY4OWMxMjJkMzFlN2FjNDJhZmQ4Y2I2YzM4MWRjMTljOTIwYzNmZTgwYmZkZjk3ZjUzZTZhMDIzMSJ9"
+        },
+        {
+          "resource": "repo://packages/app-tests/e2e/teams/manage-team.spec.ts#L11-L11",
+          "version": "repo-lines-v1:sha256:8a9390a067a05599706e0e98e7991386fdc32817a933831be7e84fdd29e428d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE5MzkwYTA2N2EwNTU5OTcwNmUwZTk4ZTc5OTEzODZmZGMzMjgxN2E5MzM4MzFiZTdlODRmZGQyOWU0MjhkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE5MzkwYTA2N2EwNTU5OTcwNmUwZTk4ZTc5OTEzODZmZGMzMjgxN2E5MzM4MzFiZTdlODRmZGQyOWU0MjhkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTQyNmNiNjNkMWZhNTk1YmZmOWZlMzQxNjRhNjg5MGE5N2UyZmRiMGQyNDFkN2I3ZDEzY2FiOGQwMTlkMWJkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTIxNWViODJiNGFmMDNhZjBlZDA2Yzc1ZDU3NzU3YzY2MDdjNDc4MzllYTkxZTg4N2M4NzliMzdhNTk0MzFkZSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-14T08:15:33.500Z"
+  }
+}

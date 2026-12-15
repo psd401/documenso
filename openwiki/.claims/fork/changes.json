@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:44b9508ad9658c298b08706d4113aa75d94cbd066847b4bf8817732d50a92ddc",
+  "claims": [
+    {
+      "id": "claim_e65fc5fd5f3447308ba97feb12590ce0",
+      "statement": "The root package.json reports version 2.18.0, so the fork's current version is 2.18.0 and the earlier 2.9.1 base-version note is stale.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L1-L10",
+          "version": "repo-lines-v1:sha256:896ece2ca05ae60f666aed86f76398276c6cad9dc0cb57048376bf8fd76a0e05:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNDEyZmQ3NjEwNTlhMWMxZTI0NzQyYmRhYmVhM2U5ZDAwYTI1ODcwMmRlYzY4ZmZmOWM1ODUyNDhkYTA0YjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOTg3YTlhMzdhYTM1MjdjZjlmOTYwNTIwYzE3ODM3ODYyY2M1OGRiMGY2YTYwMzA1ZTNhMTcxMmVlZGMxZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_54b2000f03954c228160cf08ab9a5d6a",
+      "statement": "IS_BILLING_ENABLED() returns true only when NEXT_PUBLIC_FEATURE_BILLING_ENABLED equals 'true', and it is the single runtime switch that gates Stripe-dependent behavior; the Stripe code is retained rather than deleted.",
+      "evidence": [
+        {
+          "resource": "repo://packages/ee/server-only/stripe/sync-stripe-customer-subscription.ts",
+          "version": "repo-file-v1:sha256:17492ea7ee882cb13640e73a837cab9c782e0ec72afcc884c74bd8fde6a9709c"
+        },
+        {
+          "resource": "repo://packages/lib/constants/app.ts#L54-L54",
+          "version": "repo-lines-v1:sha256:08e3e5f03d24056495455c1ba219a6b5b86d41b7710a92069d0e0c8e6aa47949:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhlM2U1ZjAzZDI0MDU2NDk1NDU1YzFiYTIxOWE2YjViODZkNDFiNzcxMGE5MjA2OWQwZTBjOGU2YWE0Nzk0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhlM2U1ZjAzZDI0MDU2NDk1NDU1YzFiYTIxOWE2YjViODZkNDFiNzcxMGE5MjA2OWQwZTBjOGU2YWE0Nzk0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FjNDVhOTYyYzJiMDdhODgxZjI1MmNlZTNlMTM2NzUzNGJkZWM5MWEzNjBhZGViMTMzNzQ5Njg4YTcwZTk2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmI1YjYyMWJmMGUxNjZkZjY5ODI2MTA5YzFiMjgzMDM5ODY1ZThmYmVlZjEzODJhZThhZDhjN2RlZWU2ZDA3NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f45797870ea434bbf8bafb52d3677e0",
+      "statement": "The tRPC enterprise router mounts billing routes (plans, subscription get/create/manage/sync, invoices) alongside organisation email, email-domain, and authentication-portal routes, and the billing procedures check IS_BILLING_ENABLED at the start of the handler and refuse when billing is off.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/enterprise-router/create-subscription.ts#L26-L26",
+          "version": "repo-lines-v1:sha256:9e6ee8083b6237060029df8a331c77391427e28a8ace4f75d9e5338a0cd74e1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU2ZWU4MDgzYjYyMzcwNjAwMjlkZjhhMzMxYzc3MzkxNDI3ZTI4YThhY2U0Zjc1ZDllNTMzOGEwY2Q3NGUxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU2ZWU4MDgzYjYyMzcwNjAwMjlkZjhhMzMxYzc3MzkxNDI3ZTI4YThhY2U0Zjc1ZDllNTMzOGEwY2Q3NGUxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjdjODQxNjM3ZDljZWE1OTUyY2Y3Mjk1MjMwZjUzYTJmNGQ4NmQ4OTRlMDNkMTEwNDIzZTgwMTkzNWMxZTQ2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGM5ZjhhODViZDk2YjNiYTI4ZDQ1YTg5NmM4NmU3NjlkMTlhZjZhYjU5MjdkNWM1NmU3ODc0ZjI0MDkxMTNjYyJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/enterprise-router/get-invoices.ts#L24-L24",
+          "version": "repo-lines-v1:sha256:9e6ee8083b6237060029df8a331c77391427e28a8ace4f75d9e5338a0cd74e1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU2ZWU4MDgzYjYyMzcwNjAwMjlkZjhhMzMxYzc3MzkxNDI3ZTI4YThhY2U0Zjc1ZDllNTMzOGEwY2Q3NGUxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU2ZWU4MDgzYjYyMzcwNjAwMjlkZjhhMzMxYzc3MzkxNDI3ZTI4YThhY2U0Zjc1ZDllNTMzOGEwY2Q3NGUxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjdjODQxNjM3ZDljZWE1OTUyY2Y3Mjk1MjMwZjUzYTJmNGQ4NmQ4OTRlMDNkMTEwNDIzZTgwMTkzNWMxZTQ2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGM5ZjhhODViZDk2YjNiYTI4ZDQ1YTg5NmM4NmU3NjlkMTlhZjZhYjU5MjdkNWM1NmU3ODc0ZjI0MDkxMTNjYyJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/enterprise-router/get-subscription.ts#L27-L33",
+          "version": "repo-lines-v1:sha256:596e01cc133a673cd0c72ff6e4540ebb5321ff354e319b32396911675b4262e1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJkYTZkYTE5ZGM0NjU5MGE5MGI1ZjI3NmExNjAwYTRmZjE3NjZjOTM5NzdmZmE1ZWY2OTk2Y2IyOWNiZjBmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzVhY2Q2NmIxOWQ4ZjlhODQ2NjczZGNjM2ZiOWY3MjI1NGNjOGQ3MjFmZGY0OTNhYWJmYmFmZTZjMmQ1YzlkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTU3MjcxNzdjOGM5MmNkZmQyMDU3Yjc1OGYxODlkMDRhYjNkNTFlOTk5ZDM4MGE2MGMwYmU3YWI3ZTMyZDI5MSJ9"
+        },
+        {
+          "resource": "repo://packages/trpc/server/enterprise-router/router.ts#L23-L58",
+          "version": "repo-lines-v1:sha256:2143333da35567614120fb80e761e225bccc64132dab8640133094318b9e4890:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZWQ4MzhmOTRhODg2YzM3ZDhiOGU2NDZkZDdjYWQwZGUzMDgxZmQ0NTEyNDAzZGE5NjAzNGRjNjMwZjE5ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMDY5M2I3ZjIxNDRkODE3MjQ2NjFlYTc5ZjUyMzRiODU3ODBkMWM4MGI3MGFkN2UyNzFiZDliY2ZhNDBlMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjOWQ5MDRlNTIwNmRlNjdlODQ1YmQ3Yjc3M2ZiODYwOGUzZDkxYjFmZDJmODU2OTE4YzZlMTA1MTBjY2Q0YWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_306c225ce4b84df2b33c229463ffc0fc",
+      "statement": "createOrganisation only calls Stripe createCustomer when no customerId is supplied and billing is enabled; a customer-creation failure is logged and the organisation is still created without a customerId.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/organisation/create-organisation.ts#L23-L49",
+          "version": "repo-lines-v1:sha256:d9fcea4b25090a3f5468e25605bc5988f23d14427e03b2fb02cec2085a415e0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZjMxMWY0N2NlMjkzNTAzNGIxNzg2MDM4YWUxNmRiYWM2NDExNDZmYjM5OTZlZTdiMGQ2ODdhZjVmYTNhNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4NjJhZDczYTRjMzkyYjZmMjk5YjNmZDMyOTQxYTgxYzhlYWU4YjhlNDZhYTI1ZGRhZWFlYzI1ZTFlMzM3ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkY2I4MjM4N2ZlZWEyNGNjODcyZDhkYzI0YTQzMDM4MWMwMWRlMTIyZGNlY2RiOTg4MDM1OGVkNGE1OTc1MjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_93dec559a9974c7ab81359e68f825467",
+      "statement": "The admin createStripeCustomer route calls Stripe createCustomer for an existing organisation without checking IS_BILLING_ENABLED and stores the returned customer id on the organisation.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/admin-router/create-stripe-customer.ts#L23-L55",
+          "version": "repo-lines-v1:sha256:6b03b4301817aa0f7885a58d645b17dd9845efef66bf84ee6f01bf33e68e56cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzZlZGM2MTk1YzU1MmQzMWU4ZTkxOTZiOWFiOWRhOGY2ODczZDJkOTk4MDI1YjA5ZTZiMjE1MTAxNzY3ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1YWNkNjZiMTlkOGY5YTg0NjY3M2RjYzNmYjlmNzIyNTRjYzhkNzIxZmRmNDkzYWFiZmJhZmU2YzJkNWM5ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c7955c9b593430aaed89c611cc2d01f",
+      "statement": "When billing is disabled, the team-count cap is not enforced: createTeam only checks organisationClaim.teamCount when the value is non-zero and billing is enabled, and a teamCount of 0 means unlimited.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/team/create-team.ts#L77-L90",
+          "version": "repo-lines-v1:sha256:3a6faf5163a64c6cc516adc28118e8872587d6ea731565b7dfcd92f5dfcc5c4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjMzE3MDZmOTM2YTJhNWMwMTUyMDc0NmNlZTE0OGI2NjFiZTdlMmUxOWNmNGExMjQyNzdmN2FjYzQ0YWE1ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyZWRjYTU3NDc3NDg3YzU0NWYyNWU1ZWM4Yzg1NDQwYzhhNTk0YjlkYjQyZTc5OTkyMzc1YzQyZjcwNzljMDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3b6b19be69c41bf93435612dfc7ef52",
+      "statement": "With billing disabled, no subscription is required and no organisation is treated as pending payment: validateIfSubscriptionIsRequired returns the subscription unchanged, and isOrganisationPendingPayment returns false when IS_BILLING_ENABLED is false.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/utils/billing.ts#L7-L45",
+          "version": "repo-lines-v1:sha256:79477ca8355bf6f08f6e9df0d3e730048c82053e31888d2b204caea955bf8531:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiMTAxMjE5ZWQyYTUzNzA4ZWQ2ZTVhYmViZDU2NmVjYjU5ODIxYzJiM2JjZDY3NWI5MWEzODc2NzNhODZlZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b39a10b3aeb1459ba613a79783ffe6da",
+      "statement": "getServerLimits in the self-hosted limits module ignores its userId and teamId inputs and always returns SELFHOSTED_PLAN_LIMITS as quota and remaining, with maximumEnvelopeItemCount set to Number.MAX_SAFE_INTEGER, so the fork's limits never reflect a Stripe subscription tier.",
+      "evidence": [
+        {
+          "resource": "repo://packages/ee/server-only/limits/constants.ts#L15-L19",
+          "version": "repo-lines-v1:sha256:2fed16c2b8916cd3d33924a2948827d4765bd25e6c2a89b3ad389ffd0f2821ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdlMTk0ZDZjZTMzNmFiZjExNTRiYWNlNWQ2YjA0MjA1ZGQ3MWY0NTI2NzNiODU0NTZhNzQ4OTIxOGJkOWE0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZDFhNjMzOTAyMjljNzk4MzQ3ZTgzYTA0MDU0NDFjOTQwMDAzNTI4NGFkMTY4YzFiZjZjZGYxZDcwYTM3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzQ4YjhkNmM3NGNlMDJmOGIzMmQzMDk4NjFlMTkxNTliOTUyYjg3MjA2NjllYjAyMDdjZmIwNDNiZDZlMzM1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGE3NGQzM2EwYThjMjMyMTg3MjFhZjA1NDdiMjdhMjlhNzM0MzllMWU2NDcwZWM4YmUwNDkwNzE5NGRiY2I1NSJ9"
+        },
+        {
+          "resource": "repo://packages/ee/server-only/limits/server.ts#L1-L19",
+          "version": "repo-lines-v1:sha256:3b3e13d6c4ce725c7f2a3f7874bf71f8c89f941a4a25d0f1f776efdd46039e87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NDMzMjhkZmVhMjZmM2UxMWViZjJlOWYzN2ZjNjdhNTJhMzg4ODJkY2JlYmExYWUyYzdlZWRmODFmODI0NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ffda668ae6644b79aaa7858bacef9b5",
+      "statement": "The OrganisationClaim columns teamCount, memberCount, envelopeItemCount, and recipientCount are required Int fields with no @default, so a Prisma create that omits them is rejected rather than defaulted to zero.",
+      "evidence": [
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L296-L307",
+          "version": "repo-lines-v1:sha256:f0d9c01fa541666ac2a8df256cb889cd231cabf23dc4d7799c177fc62e1890ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjlkYjljNTdlNjE4MTg4Mjg1OTdiMTYxMzhiYzI2ODU3ZmMxZjllYTU2OWFjYThmNGI3NDc0MzU4ZDhhYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5NzZiYWNhY2UzOTk2YTNkOTIzOThhNDVlMzZjZTU3ZmI1ZjlmNDE0NWJmYjk1ZmVmYTU2YTUxMjc3NTVjMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlY2E4Zjk2NjM1OTM2NjUxZWYxNGJiZjVhNWJmN2MxNjg0OWUxODkyZDMxNDJmMTQ3OWMzZDM0MDAwYTE3MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5OTU5MTExZTM3MGVhY2JjNThiZGMwZjY0Y2Q0NDcxZWI1M2RmNjBmMzlmNzQxZmExOWZmMzQ4MmYyYTQzNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b01b5428b749439285c7ba62eee31309",
+      "statement": "The enterprise entitlement is a SubscriptionClaim database row with id 'enterprise' that is loaded at runtime through getSubscriptionClaim; the internalClaims TypeScript object only defines id and name for each internal claim and does not hold the limit values.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/subscription/get-subscription-claim.ts#L5-L19",
+          "version": "repo-lines-v1:sha256:ee0bf6b265e2bc1a9dada32fe42e34981f2b4b3da2ae75b7953dfd33f38b1dd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNWZhYzMzYWEwNzdkMWY5YzRlOWEzOGExMmNhOTc1ODBiYWU1YzVhNWI1YTc4ZWMwZjllZDcwMzEzNjdmMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljOWFjOGFiY2ExNTZlMTVmN2Y3ZGE1MTQwNTYzZDczZjAwNjViYjM1MTVhNGZiZDNjY2Y2NmVkN2FjYjVjOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/types/subscription.ts#L169-L212",
+          "version": "repo-lines-v1:sha256:cd7b9d7ab2bfb342d93c521026259bc62858818b9bcb8cfb2ead409314e18df1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3YzM5NzZiYTViYmVmODI3Nzc5ZTMzYmJhMjk3MzQ5MTAwYTRjNTExMGM3OTAxNTFjMWY5MGNmNTAzMjgzMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NGVlOGE4ZDFhYTg0NTM5MWJjNjc5ZWI3MGNlN2Y0NmEzY2Q2ZmIyZDE2ZmNjYTY3ZmExNzhmNGY4YzFlMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhMzhlZTljYzczYzlmMWYyYzhmOGM1NmQwMGJkMDBkZTViMDczNjlmMTJlMDgwYWJiZDc5YzhjNDM3NTZjMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ed88070e7d54ffbb49a3cc0704f2b5c",
+      "statement": "The add_organisations migration inserts the enterprise SubscriptionClaim with teamCount 0, memberCount 0, and an enterprise flag set including unlimitedDocuments, allowCustomBranding, embedAuthoring, and cfr21.",
+      "evidence": [
+        {
+          "resource": "repo://packages/prisma/migrations/20250522054050_add_organisations/migration.sql#L310-L310",
+          "version": "repo-lines-v1:sha256:01d4b2906d19a351d2b25dc7b2555db63a3d84e5b9be47012eadafbd896b5595:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFkNGIyOTA2ZDE5YTM1MWQyYjI1ZGM3YjI1NTVkYjYzYTNkODRlNWI5YmU0NzAxMmVhZGFmYmQ4OTZiNTU5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFkNGIyOTA2ZDE5YTM1MWQyYjI1ZGM3YjI1NTVkYjYzYTNkODRlNWI5YmU0NzAxMmVhZGFmYmQ4OTZiNTU5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk2OTY2ZDMxYjlkMDE1ZGE1YTc5NmExNjg2MDc0NGVkYzQ4Y2MwYjlkYmZlN2YxMDhmODk3MzdiNmNiYjYxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjE2NWYxNjJhMzY4MDQyNmI0ZTEzYWVkMzMyNGUwZTA2YTRlMWU3ODcxOGQwNjU1MjA4YTRiOGI4YWIxMDFlNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_48df8e8fdcfe47cab663c318b63a4a19",
+      "statement": "The add_envelope_item_limits migration sets envelopeItemCount to 10 for the enterprise and platform subscription claims and for organisation claims originating from enterprise, so envelopeItemCount is 10 (not 0) for enterprise organisations, while teamCount and memberCount remain 0.",
+      "evidence": [
+        {
+          "resource": "repo://packages/prisma/migrations/20251023021214_add_envelope_item_limits/migration.sql#L1-L17",
+          "version": "repo-lines-v1:sha256:4cb411af196ca6c6c64909dec7564989384c1505200070b0034c0af72a8513c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2OTg5NGY5NzNjMmViNGMwNTYyNzc0YjhjOTg3NjcwNTVjYWIzNDRkMzg5ZGQxOGFjNDU0N2ZiNTM3OTI1MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkNzdiOTFjMjlhNzhlMDhkZDUwMzA5YTY4MGMzNDBkZTk3YzM3YjM1YzBiMTRmZTdlOGUyMjI0MmU3MTdlMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjY2EyMTE0NDY3OTk1YWYyOWM0YWYyYWYyZTQzZGJiYjZmZTdiMDdlOTk2ZTQzODVkYTE0ZDg4YjM5ZWU0ZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b0683dc520264ba28db5de36a7eb6975",
+      "statement": "createOrganisation always writes its OrganisationClaim explicitly from the supplied subscription claim via createOrganisationClaimUpsertData, copying teamCount, memberCount, envelopeItemCount, recipientCount, flags, and rate-limit fields.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/organisation/create-organisation.ts#L190-L215",
+          "version": "repo-lines-v1:sha256:fc9a8a2c1c03d0ab3cee03a61f9805dbeb5ec6e4a17823249c7679d0c9ad1dba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMzczYmNiODdmZDg2YzkzNDZlMTEyNDE1MzViNTg0Njg5ZmRhMDc3ZGJhN2U4Yjg3NGI5ZjdmNjUzMjkyMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NmFjZTA5N2Q4YmMwZTQ5NGVlZTFlMmNmYTY3YzkzZjI1MTZjMDE4NTAxYTU0ZGMzMTNjMWE3MzljYjI4ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/organisation/create-organisation.ts#L60-L66",
+          "version": "repo-lines-v1:sha256:db090da73135a291a73402f96f0b8c580712c1f4149e4f5f33d5e5c2bbd1bbe7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE4YTMxMDBlYmE4Y2MzMzEzNGNjYmFlMGJjM2Y5ZTUyZTI0MDI0YTMzYjMzNjdlOTgyZDlkZGNkMWZjNzQyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJkMTFjYWY0M2U5N2VmMzY5ZTZiZWVkMWEyNjhiZDA1ODM4ZjI5YjlkZDI1NGJmNjliYTY0ODg0MTQ3MjM0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzVhY2Q2NmIxOWQ4ZjlhODQ2NjczZGNjM2ZiOWY3MjI1NGNjOGQ3MjFmZGY0OTNhYWJmYmFmZTZjMmQ1YzlkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDkwZmIwZTliZDAxOTE5YzgxOGZjN2M1MGZmNTNlYzdlYTQzNDc1MTE4N2Q3OTJhNWQyYjhjMWI2NWI5YjJlZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d053f063bafa46d6bac9cc8b6b7af762",
+      "statement": "createPersonalOrganisation assigns the enterprise subscription claim instead of the free claim, and in this repository its only caller is the database seed script.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/organisation/create-organisation.ts#L147-L162",
+          "version": "repo-lines-v1:sha256:e551865d045904a91bdfb9e9ae6034b57b55aef4a0e89df10da2d914cca73c46:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZWMxMThjMDhjZTk3ZDczMjY2MWU4YTJjYmVmMzRhYWQxODdmNjgxN2Y3YzExODBlZTA4YzI5MWFjZjZkMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MTdhZmY1YjVmZTVhMjM5MTEzYTU5ZWZkZDc4ZTI4YjBlZmRmYTUyZThiOWExMzBhMTJmNTBiYzRmMmQ5MzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlODRhZDFmMTQ4MTZjOTJiOWVkYTY4YWMyZjE1OTMzNGM5ZGQyNTM0NmE5ZjRiYWYzMmNiNjM3NWNiOWFmYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlOGU5MDhhM2Y0OWRjOTJkNDM2ZmE3NzlhMDY1ODg5ZjBmOTk5Y2NmMWMwMzQ1MzhmOGRkMDhmOTkwNmIzNDEifQ"
+        },
+        {
+          "resource": "repo://packages/prisma/seed/users.ts#L50-L50",
+          "version": "repo-lines-v1:sha256:aa639e38eaa3ac418cfb7360eabc58c69d56289ad4a0fcf2d10f8b34ae4f369d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE2MzllMzhlYWEzYWM0MThjZmI3MzYwZWFiYzU4YzY5ZDU2Mjg5YWQ0YTBmY2YyZDEwZjhiMzRhZTRmMzY5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE2MzllMzhlYWEzYWM0MThjZmI3MzYwZWFiYzU4YzY5ZDU2Mjg5YWQ0YTBmY2YyZDEwZjhiMzRhZTRmMzY5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDljZDMzYTQ5Y2NjYWNhZDI3ZWYxYjQxYzIyZDYyYzIyOWJjYjc0YzQ3YzI3NzQ5MmRiODM0NWNkZGRiOGEyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzdhZWQ4MWI2NDY1YTkzYWExMzNlZGMwMTI1MTY5OWY5MTBlNTFjMDk1MzYzOTY3MmNjZGJmMzAyODc3NGQzOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ce807e7030a4987ab5e89dfa19c1a67",
+      "statement": "The hand-written psd401-fix-org-claims.sql script in the migrations directory is not a timestamped Prisma migration and is not referenced by any code in the repository; it sets every OrganisationClaim to teamCount 0, memberCount 0, envelopeItemCount 10, and a full enterprise flag set, and must be run manually.",
+      "evidence": [
+        {
+          "resource": "repo://packages/prisma/migrations/psd401-fix-org-claims.sql#L1-L22",
+          "version": "repo-lines-v1:sha256:a00b51a70f1707c1f807bc41ade602ac2f8a938c09576aae1d13dbf50f484fab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4ZTFjZmI2NTM1OGMyNGIzODg1MzhjOGEzOTMyZmFlZjFhYjQxNjJkMWVkYjI0MWFiM2FhZTVmODVkZjM2YjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3731d9b0538344338d7dd23be19d44c6",
+      "statement": "packages/ee/FEATURES lists the Documenso Enterprise Edition commercially licensed features, including the Stripe Billing Module, Organisation Authentication Portal, Document Action Reauthentication, 21 CFR, email domains, and embed authoring; the fork unlocks these through the enterprise claim flag set rather than by rewriting the packages/ee code.",
+      "evidence": [
+        {
+          "resource": "repo://packages/ee/FEATURES#L1-L11",
+          "version": "repo-lines-v1:sha256:59234c8265461897da4830829d011ab185245a0c4ce2de8fcebdd8e5acaec76f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNjgyNmQ2Y2U2MzNkODgxOTllZDk1ZTg3ZDAxM2FmM2M3ZWVlNDA1ODY0MTRiOWZhNzMyNmQ1YjcxNWVjNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MWVmMWY4MzVmNTBkZGE0NTU0Y2U1YzQ3NzJhYmMyMzllNTMxNWM5OThhMDkwYjk4MjY5ZWU5MDE2MjllNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/types/subscription.ts#L150-L167",
+          "version": "repo-lines-v1:sha256:c27587fc406b793ae34700b0eb854beb0eb9fe0e899dbbfe2e25ecf0e8e6b2ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkZjY2YWM2YzE1ZDJiOTNkZTQzOTE0ZmQyY2UzYTM5ZmIxYTJmYjc4YjVhMGY3YzA4ODRlYzUyNjdlNGIwNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjMDA4MzA2MzZlNTY1OWY3Y2ZjOTYwZDMxYTg1YTgzZjc2N2ViZmM2ODBiOTU5ZmJiNjlhNjI0NmM3YmI2ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiNDFmYzM1NGQ5YTFjNmIyNGNjY2UyM2FhZmRiZjA3YThlZmE1NjgyN2ViNGRmMTBlYmI4MGI1ODVmNWI1YjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6632e6a7e524c0c9e8e2839abd47b0c",
+      "statement": "NEXT_PUBLIC_DISABLE_SIGNUP set to 'true' is a master switch that disables signup for every provider before per-provider flags are checked, and NEXT_PRIVATE_ALLOWED_SIGNUP_DOMAINS is a comma-separated case-insensitive allow-list that allows all domains when unset.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/constants/auth.ts#L177-L194",
+          "version": "repo-lines-v1:sha256:ecfd2a2799369829f3a5537dcc806441c0ec2140e19c4c830c73a5cfa6240542:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjZjljZTEwMjNlZGQxZTEwNzBlYmI2ZWEwNjQ3NjcyZDJlNjY2ODI5OThjZGUxYWUyNGYxZWEyY2MwNDNlYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjNWNiNDk0M2Q1YzZlOGUxNTZlOWMzZTAzYWNkNjEzMTVlMWE5MjJkOGJjOGUxYTMwMDlkNWRhY2JjZDc5NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViMmQzZWFkNjEyMzRjMzVkN2YwMjE2ZWQzODQwNDlmOWFkYzRlNWVjNGU5MTEwZDI5MzFmZDc0ZGJkM2NjMzEifQ"
+        },
+        {
+          "resource": "repo://packages/lib/constants/auth.ts#L85-L96",
+          "version": "repo-lines-v1:sha256:0e6e0387e42983e78c59e4547e43d3bf7c08d2632147cfeaba735b14d8f481df:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1ZjVmNzEwNmJiMTYyYzc3OTg1OGYyZGVkNTI4NzdkNzZjYzFlODc0N2NjNTBkMGFjM2YzYmQ0ZTY3N2E2MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliMTUyYzFjY2U0Nzc5ODdhZGE2ZGYyMjQxMmRiMzc2M2NjYTQ4NzJiM2UyZjc2YmViODcwNjFiNDM3YjJhOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxNTUxNmExNWQ1YWY2ZWYxZDI5ZDQ4NDQ2ODkxYzVkMjQwMTdkNGUyNjQwNzRkMjI1Yjc3MGNmZGI3N2I0NzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_08a526d83e9c40a49f994c7bdf4ead1f",
+      "statement": "The AWS cutover plan sets NEXT_PUBLIC_DISABLE_SIGNUP to true to stop external users from registering with email and password and auto-joining the PSD401 organisation through a database trigger, and sets NEXT_PUBLIC_FEATURE_BILLING_ENABLED to false because the fork strips billing; the development compose file deliberately sets it to true to exercise enterprise gates.",
+      "evidence": [
+        {
+          "resource": "repo://deploy/docker-compose.dev.yml#L54-L54",
+          "version": "repo-lines-v1:sha256:9550c0acecf25cc9d3fe58049dca20764ad578d101b67500bb9680305113c65f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTU1MGMwYWNlY2YyNWNjOWQzZmU1ODA0OWRjYTIwNzY0YWQ1NzhkMTAxYjY3NTAwYmI5NjgwMzA1MTEzYzY1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTU1MGMwYWNlY2YyNWNjOWQzZmU1ODA0OWRjYTIwNzY0YWQ1NzhkMTAxYjY3NTAwYmI5NjgwMzA1MTEzYzY1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Q5NDVhNTFkMGYwYTU4ZTE1MjVkZWRlZjY0YTA4NGFhNmVlM2JkMDA4MDA4YTZmMjQ3NDQ1MGJjMTYzYmIxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJhMmI1NjMxMjcxMDQ2MDdjZWIwZjRhYzdiOWI1NDA1ZDM4NGYzOGNkMDQxNmIxZjQ2NWMyZDNlZDgxOTZjYSJ9"
+        },
+        {
+          "resource": "repo://docs/superpowers/plans/2026-04-30-aws-cutover.md#L38-L47",
+          "version": "repo-lines-v1:sha256:9889b70294e16daf9786e0104c693ad69f3efcaee597351758af4f4fb318e1f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzOWRmMzRmYzEzZDg3YmZkYjQ1ZGM3NDFlYTZjNGIxZTE3N2M0YmUxMWIxM2E1NjQ2YzQwMTNiZWY4YzcwMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMTNiNWNiYjk3YThhYTdlNmRlOGJkMjBmYjVjYTI1NTIwZWZiYjQzNDlhYzg5M2VlMGJmMTY4YThmYjNiYjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2MDRkMDQyMjAwYmFmZDY2NjI4MTc5ZWIwOGI0NmNiMjBmODM0OTZiMTIxMDI5NjkzNWNmOGY4NTE4YWY4M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1YjZjM2M3M2JmODVhNDBlYzQzZjcwNjJmNDQ5NGU1ZWNmM2JiMGJkNmE4ZWRhYzg1ODBhYjIyNGVjMTc5ZjIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-14T08:15:33.500Z"
+  }
+}

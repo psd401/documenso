@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ee3c579e0f10d301171d057d9a216f6cbdec9b98dea52c890cd18755fee5f45f",
+  "claims": [
+    {
+      "id": "claim_263a0ebb63ac45adbfcce6bfc1687cfa",
+      "statement": "The distribute route schedules the envelope when scheduledAt is supplied and otherwise calls sendDocument, then returns each recipient's signing URL built from its token.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/envelope-router/distribute-envelope.ts#L50-L84",
+          "version": "repo-lines-v1:sha256:7fdbe114e2a6117fcaa03ef7e12f88f8e5a5da5a913af1c40f466a0c358af614:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiN2E3YjdlNmJkYzZhYzczMjdhZmM4ZjExYTNlNjhiN2ZjY2EwZTc3YzQ3OTgzNWU2OTk3MWE5N2YxYTRiYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNjNiZjJlNzlmMDBjMDliZmUwNGExMzVkZmRjNmY4NTk1ZjUyODU2MmIzMWFlNDIzY2ZkN2MxNGI2MDlhNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa4d41be659249a694497b43f30e0a55",
+      "statement": "sendDocument refuses to send when the envelope has no recipients, exceeds the organisation recipient limit, is already completed, has no envelope items, lacks a valid email for an auth-required recipient, or has signers without assigned fields; it also refuses disabled users and, when restrictDocumentSending is set, non-admin or non-manager members.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/send-document.ts#L58-L236",
+          "version": "repo-lines-v1:sha256:290abac6b95be3541f9d3a8f82a9edc4cac0e8b7a73c62efe98dbbea326b5af8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTc5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyZTZlMDBhY2ZlMzA3YTYxMzQ3ZjY3YWU1YTlhYmNjMDU5MDExN2ZiMGEwNGRhNTJmMWE0NGQ4MGNiMGEyZWQ5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwMmFlMGFmMmNmMDJmZGYwZTk3YWQ1Zjg1MGY0NWRkYWU3YzdkY2NmY2FiOGU3NWQ4NDc1YmE1NmU5MDkwOWUzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkODkyMTgxNWEzMDBiNzVjODFhZGM2OTk4NDE3YmE4NTE3YzVkNzc3ODNjZjRlYTQwODEyOWNjNjZhNGQ1ZjU5In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_668566cc42a44037a2b1d5aa68ce1c2e",
+      "statement": "sendDocument moves a DRAFT envelope to PENDING and sets expiresAt on unsigned non-CC recipients in the same transaction that writes the sent and auto-insert audit logs; expiresAt comes from the envelope expiration period, and null means no expiry only when disabled.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/constants/envelope-expiration.ts#L45-L61",
+          "version": "repo-lines-v1:sha256:37761bf80775ed0a233292dd681ab190fed4a5872d8f70efe14017489e11122a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YTJmYTBlZTMzZGQ4MjMxN2E3MmE5NzNlMDBiZWI5NGM0ZGQ2NTU0YzY5OWFiYWIyMjhmOTFkNjExNGE1NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3ZGI5NjU1ZTA2MzhiN2Y0OGY3ZGEyOTU4MzliNmNmZDJmZGU1N2FhY2M2YTE4OWZlOTQxYWJlODQxOThmMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/document/send-document.ts#L291-L369",
+          "version": "repo-lines-v1:sha256:5eaee05b0d079df7c1e0a87bf90ee01e030778a0a082b732140b7c5cacb6f2c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZmY4YWZkZjZjOTFhNDVhZmRhOTk3YjhmZDQ1NzQzOGU0M2MyMGM4YTQyNzQ3NWI0NmIwZTM4NzdhYzk5OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjMGJlNjNmMTQ4MTkwMzkwMDIzNTlhZTMxMmRkMWFiY2IwMmU5ZjMwZTRiMTYwMDQwZWRmZGM5ZjBiMmFmOTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_96bca8d910a0443297ec99c1a35a192d",
+      "statement": "When every recipient is CC or already signed at send time, sendDocument triggers internal.seal-document directly and returns without moving the envelope to PENDING.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/send-document.ts#L238-L261",
+          "version": "repo-lines-v1:sha256:70cc4ad597d65820016036c279a9d676aa92d83dca64e5a271fc88e6f52eed2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MjhmN2Q4NWFlYmU3ZWU1OTYxMzlhZmY0MGNhM2UxMTM4OGE0NjVhYjIyYTFkYzMwZDA5NmZmZDcwNTJmMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkZTUxYTZkMDk2Yzk4YTc4M2E1ZDIxMTQ4NDBlZDVjNjBjYmI0MzM4NjdhZjVkZDdmMjM1ODQ5YjYwYzc2NTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd9f393cb4f64cd48a65c49df1e75109",
+      "statement": "For sequential envelopes sendDocument notifies only recipients in the lowest open signing-order slot, and it never sends signing requests to CC recipients.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/send-document.ts#L175-L193",
+          "version": "repo-lines-v1:sha256:40d4981edd7a7adf059ad37a9d5baf7f0fcfa26394719228b8efc3b57a764086:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMzdlMGViOWMwN2M1ODNmODgxYTYwYzFjMzk5NDg2MzExYzgzZTg3ZTI0NzA4ZGNkYTUwMzNjMDA5N2E4ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NjJiOTU4ZGNmZTE0ZWQwYmM3OGYzYzIzNmYzYzU5OWE0YWM0NjUyYTNkOGQxNTZmNmQ3NzE0OTk1MWM5MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMmJkZWY0NDE4ZjJkZGNmNmE3ODg0NDkwZGE3M2Q4ODE0MGMxODI1YzRiYWRiOTk0NDFiOWZiMzliZjE5MDkifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/document/send-document.ts#L378-L396",
+          "version": "repo-lines-v1:sha256:bb5ddc0dc872facaf4ac1cf330cf1c4572932e1d2e19b4acf2df91bcd102b955:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NmUxNGQyYzczYWZlNzczNDlhOGRjYzIyMzJjZDk5MWFkMjNjM2ZiODFmNjNjMWVmYTA3ODE4NjE5MGQ1MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5MDQzZGI3MDQxMTFmOGNmN2Y3ZTViYWEzYTlkZTVmMWE5MGRmNjdlMzYzMDI2MTQ3ZmI4ZDQ1NzFlMDkwYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ZDE2ZTNjYjgxZmZlN2NlNTQ5N2I5NzI0MmJmNjY3YjM4MGM3ZmFjZGM4N2YxNDRlMGU1ODkzMTE2MTIyNzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f6add70d920435da331ac638acb5fdb",
+      "statement": "scheduleDocument accepts only DRAFT envelopes with a future send time and at least one recipient, stores scheduledAt, and leaves the envelope in DRAFT.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/schedule-document.ts#L56-L74",
+          "version": "repo-lines-v1:sha256:736d9899375648a2e62996b681c27c3b63bd70940b714672a038d2e1e771f54a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NGI5ZDA1NDg4YmM2Y2VlM2NjODU0N2Q1Njc5YzAxNDQzNzU3M2RkNjFmYTI4YTc3NDgxMTMwNzE2NWVmZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlOTRiNTJiYzY3ZTBjYzEyYTM0Njk5MzRkZDk1ZDE2MmNkNWNkNGIzZWM3NmU0YmJhMzcxNjI3ZTg1ZmVlMWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_56816bc897b94a718503bb00446920db",
+      "statement": "The scheduled-send sweep runs every minute, takes up to 100 due drafts, and claims each one by clearing scheduledAt with a conditional update before calling sendDocument; a failed send is logged and not retried, leaving the envelope as a normal draft.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/scheduled-send-sweep.handler.ts#L15-L84",
+          "version": "repo-lines-v1:sha256:6164f9ff6d335afb7437dd31030fc44fbae97c37c0ac095f08bb7c1d23845bab:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjQ3MmRlNzk2NDNhOTQyMTQ1ZjMzNjg0ZmYxNGFhY2QyYWVjOWNmY2YyMmFkYzYwNjgwN2IwYTRkNzk4NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhOGFiNTE1YWEwNWNhNzQyOGQ3Nzk1OTQ2MjNlNWNmNzI2OWE3NDFlZTMwYWJjNzMxMmE1YmU4YjJkYzEzNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/scheduled-send-sweep.ts#L20-L20",
+          "version": "repo-lines-v1:sha256:7420256ebcb8351e659ce37123ec871a7c6a3af6e5908af2304fc8da9ba435d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQyMDI1NmViY2I4MzUxZTY1OWNlMzcxMjNlYzg3MWE3YzZhM2FmNmU1OTA4YWYyMzA0ZmM4ZGE5YmE0MzVkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQyMDI1NmViY2I4MzUxZTY1OWNlMzcxMjNlYzg3MWE3YzZhM2FmNmU1OTA4YWYyMzA0ZmM4ZGE5YmE0MzVkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDI4MTA3MTMxMTdlYTlkZTZlNDQ4ZmFmOTY1OGY5YThhNmU1YTc3OTU1ZTYwNmVjMWFiM2QxNDY5Mzk2YTlkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjY5MzBhMDMxYmYzOWY5NWE3ZGUzNTYzZTE2NWFkOWNjM2I3NDE0NzRjYjkzMWI3NTllZDU5NjE4OWVmYjkwYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a2bd21bdf3e46f3a5c2c456fa7a358e",
+      "statement": "The V2 field-signing route requires a version 2 envelope in PENDING that is not deleted, a recipient that is not expired and has not signed, and a field that is not read-only; it writes the field value, upserts the Signature for signature fields, and writes an inserted or prefilled audit log in one transaction.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/envelope-router/sign-envelope-field.ts#L207-L295",
+          "version": "repo-lines-v1:sha256:ecdff557b261b96a15bad445f946b0655e0644664124c9ce414ffec11e45253f:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNGMwZDJiNDEyNWMxNWIwODRhZjYzYjNjMDIyMWEwYWYwNDI5ZmQwZGM1NGY1Mjk5ZDEyMmEzYWFjYjE5YzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0YjlhMGIxNmI5OTEwYmFhNWQwYTRkY2FmZjhhNjBjNDI5NjMzYmYyYWUzY2JhY2M4MjAyOTA3NTgwZDEwY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjcifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/envelope-router/sign-envelope-field.ts#L77-L121",
+          "version": "repo-lines-v1:sha256:fd25d601617a50e1ab2682d504d8fa321c6a437c658377d04a952d5f7a7b818e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZjEwMmM2M2E0MTlkZmUzZDIwNDE0M2VhZmIzMWYyNjA3MWVkYjBmYTI4ZThkMDFjYTM2ZmU4ZWU1MWVjMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjOGFiOWVhNTgyODEwYjNmNGVjN2ZhMDVmOTViYTYyYjBjMWRmODI3ZTQ5Y2U0NDkwYWIyNGNkZTk0ZjMwYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiZTdlMzc2YjBiOTZiMDhkYjMxYzEwMzkzZTYwMzNkNmYyZjhhMDhlN2M2YWZiOTcxYTdkZjUxZmE5MGM0ODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d581fe2d9fd4d098ce19290adff5295",
+      "statement": "The V1 token field-signing path enforces that the envelope is PENDING and not deleted, that the recipient is not expired, and that the field has not already been inserted.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/field/sign-field-with-token.ts#L104-L120",
+          "version": "repo-lines-v1:sha256:e418935e58fcf3d19e2de6d7abda91cd1e48437b75035dd7fd5754a4748eb744:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxOWRhZTE5Y2VhOTAwZThjOGU3MjdjYjQzN2MxMTAxYjllMzc1ZmQyNzI5OTZiMjYwYjVkMzdiNWEzNmFjMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmMjEwOTRjYzYxZjcxNTc0YjM1Y2YyMjc5YTA4YjMxMzM5ZGRhZWJmMDk2ZjlmZDY5ZTQ4MDQ5YWYxMjk1NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5ZmU2YjQwZTRlZTZlNTBlNzkwYWM4MzQ1MjViZjNlZWY0MmVkZmY3NDY4MDQ3NTM1NTI1NzYxZGIxZTMyYmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eba685a52f554f1a8be848789d4916d5",
+      "statement": "completeDocumentWithToken rejects a completion when the recipient has already signed or rejected, the envelope is not PENDING, the recipient is expired, or (for sequential envelopes) it is not the recipient's turn.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/complete-document-with-token.ts#L106-L149",
+          "version": "repo-lines-v1:sha256:5e89f785929fa49177e2daae1d5d3d85471528f53da36666477093f590567651:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4OGFlZGYyODczMjYxN2E5ZmJkOTQ1MmE3NWM0NWM1YjM2ZDRlNDYxMTZlNjM4NjE5ZTQzYzY4ZTBmMjZiMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjYTdiNmE3M2QzODEzMjViYjBhODNjNTA2NDQwNjNhODhiMWVjY2VhOWUwMTM4MzE5NTA2ZDJhYTAyNzlmYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlYjEyNjRhZjI5MDFmNjk1ZDdlOGE2YzI3NWM0NTBkZTE0ZTIxZjIyY2RjNzQ0M2E5OTMxMzU2ZjVmNTBlNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_23f92a9634454f289a1f328b890b10db",
+      "statement": "Recipient completion marks the recipient SIGNED with a conditional updateMany that only succeeds if the recipient is not yet SIGNED, so of two concurrent completion requests only one applies its side effects.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/complete-document-with-token.ts#L382-L409",
+          "version": "repo-lines-v1:sha256:936e260661308df589a0ec1be6c35ce20b4b52e0d50cc66ae27c45aee6b7541a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhN2U1OWFlNzUyZmIzNWQyN2I5YmI5MTcwNDkyODMwYjdlMzQzYjc3MjQ4ZjJiMmM5MzZhMTZhNTNkN2ZlMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5YzY3Y2NjNDU5MzIzMjA3YTA0M2U4MjgwY2I1NWE1NjI3Y2EyMjQ5OTM0YjU1NWI0ODdlMzc1YTA1NzY1YzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa78151b3c4444c2a519f5469b357869",
+      "statement": "The recipient router maps a RECIPIENT_ALREADY_SIGNED error from completion to an idempotent ALREADY_SIGNED response, and routes TSP envelopes to CSC signing before the SES completion path.",
+      "evidence": [
+        {
+          "resource": "repo://packages/trpc/server/recipient-router/router.ts#L604-L657",
+          "version": "repo-lines-v1:sha256:a60f73e6ad95643c2c314d21a0fafd887048fa7cb986d1528ae26f8214ddfdd6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ODg2MWY5NjE3Mzk4NTBhZjkxZmM4YmVkZGI0NzQ1NjJlMzJhODcxMmFhNDY1YzJlMDRkMmJjYWVmZjRlMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1ZDYyODFhODNjZTQyODA2NTczM2EzMjM1YzY5ODg0NWYwMmE1NDBkYzc2OGU3YzEwMjk5OGM0ZDhiMzQ5OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlZmY2ZThiNjJkODk4MTEzNDk5NjJlMTJkYzk2NDhjMWZlNTRiMTA2NWEyY2Y2OWMxMjkyMDc4YTNjMzMyNmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd656c5d78bc441f8c4fc3b7a633e76a",
+      "statement": "After a recipient completes, completion triggers the recipient-signed email and the DOCUMENT_RECIPIENT_COMPLETED webhook, notifies the next signing-order slot for sequential envelopes, and triggers internal.seal-document once every non-CC recipient is SIGNED.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/complete-document-with-token.ts#L468-L615",
+          "version": "repo-lines-v1:sha256:eddcbaeb15fccef63993986a063621954ec774a753992fb2744966492d0a0939:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ZWQ2YjdlMWFiODkzZTQ5NzNmMGQ0NTkzYjM5MmUwZGJhNTY2YmU2MWMzODVkMTYyNDVlZWFmNjEzM2RmZDg3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiMTY0OGJjMmFhMjg5ZDZjNmM3MGZkNmYyMTJmNThkMDA1OWJmMzI1MzFlNGE0NTNkZTc3NjYzMjk2ZmQxNTMwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhNDVjZTZiZWViMmJkNmJkNDlmMWU5M2JkNzg0NjY5ZWY1MjJjNzIyODg4MzllOTFiMDJmYjVmZjNhMWIxNTVlIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c8943744b7341e3b549c0c8a4e10334",
+      "statement": "Recipient rejection sets the recipient to REJECTED with the reason, writes an audit log, and immediately triggers internal.seal-document without waiting for other recipients.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/reject-document-with-token.ts#L48-L97",
+          "version": "repo-lines-v1:sha256:c4594624f929f7ef19b015f2d673051024aa4c3cef4e456a90ae6d071f25ca0c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3YTViMDk2NjlhNWE3ZTQxOTgwM2I1NWExZTc5N2Y1ZDViMTdhMjc3NDZiNGUxNTQ3OGViYmFmNDU1ZTY4YTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5ZWM5M2VjNzRkYjY5YzYzMjRhY2IzZjBiMGMxZTMzNDhhNWE3MzMxZmIwNzZjMzcwYmFiYmM1YTA0YzYxYmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de7932b6591c4812aaa09fb308f8eb7f",
+      "statement": "The seal handler accepts completion when any recipient has rejected or every non-CC recipient has signed, bypassing that gate only for early completion; all loading, PDF processing, signing, upload, and status update run inside one runTask named seal-document.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L43-L109",
+          "version": "repo-lines-v1:sha256:d3286a5b2ab38660f5811ffa946f137d3b82c6ccb56825e340cb437651735419:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2M2JkOTVkMDk3MmM5M2U4NTgxMTUzNDg4NDJmYWJhMWFjYmFmOThmOWEzODdkZGQyZThjZTM0NjM0YzllOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljY2VhOGEzZjk5YjVhOWFlNjVlMWI2NWIwNDk1YjU2NDBiYmQzZGYyOTc5NTk2NjQ5NTg5OTE3ZWFiZWNkOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNTg5MmEwNjM3NGI5YWRkOWU1YjBmNGMyZWQ2ZjEzYWY1NTVjOWQ4Nzk1YWQwZTYxYWYxMzFlODBiOTgwODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_13baa60f050d4d6f936896d9df98a1d0",
+      "statement": "Sealing sets the envelope to COMPLETED, or to REJECTED when a recipient rejected, records completedAt and the DOCUMENT_COMPLETED audit log in one transaction, and fires DOCUMENT_COMPLETED or DOCUMENT_REJECTED; the completed email is sent for normal runs only when the envelope is not rejected.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L173-L173",
+          "version": "repo-lines-v1:sha256:f82f6f57b12cf907715a0dca6088bdb9c910fe779f27f54456ed864997181632:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjgyZjZmNTdiMTJjZjkwNzcxNWEwZGNhNjA4OGJkYjljOTEwZmU3NzlmMjdmNTQ0NTZlZDg2NDk5NzE4MTYzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjgyZjZmNTdiMTJjZjkwNzcxNWEwZGNhNjA4OGJkYjljOTEwZmU3NzlmMjdmNTQ0NTZlZDg2NDk5NzE4MTYzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzVhY2Q2NmIxOWQ4ZjlhODQ2NjczZGNjM2ZiOWY3MjI1NGNjOGQ3MjFmZGY0OTNhYWJmYmFmZTZjMmQ1YzlkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc4ZWIwODQ4ODBmMTExYmIzNGYxYmRhM2U4NmU2ZTI1MjJjNTNkYTExYmFmYmFmMzU0ZjJiZTk4YWJkYzhlMSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L305-L371",
+          "version": "repo-lines-v1:sha256:c5aaf2be9d0a609c4a7a330853f331302ae0b583c2de437adddee4927c6985c3:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhZjJjZDBiNzk0MTM4YzljOTM3Y2U5Yzk4NDQ1NTEzOTcwZDRhMTlhYmFhZGI3MjUzNDU5NzMxMWI2MzJhYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxNGEyM2Q5NDExN2ViMzczNDJiMjAxMmVjMDkyNGYwZDI2ODhmMTk4OTM5ZDM4ZDY4ZGI1Y2MwODg1ZmI3ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmYzJmZDBhZTBhMmI0Y2VjOWZjYWI2ZmNlNjhkNzIzMDg1MTA1YmU4ZWIxZWRhMDNkOGE1MzkyNzdlM2U2NjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_17d32e75b0e14d548cf1c7473e6f8a55",
+      "statement": "The SES sealing pipeline merges content streams, flattens pages, upgrades to PDF 1.7, adds a rejection stamp when rejected, appends certificate and audit-log pages when enabled, draws V1 or V2 field overlays, removes the AcroForm, and then signs the PDF with signPdf.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L388-L500",
+          "version": "repo-lines-v1:sha256:6fe0fcf31ace83dc36ff723843f80140aa104ca95ab85beae549fec1a0491c05:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzN2FkNDAxYjlkY2ZhZmEyNDUwNWQyMDIxZWZhMGViZjI4MTJiYWU4ZTU5MzQ0ODg4NTA1MmY0MDRkZTQ1MWFmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyYzIxNjAzNjhmMzFiMWVjNzc3YWM1NjRhZTFmNTY5YjJhY2EzOGVlNWEzMzJlODBmYTI5YTJkODdiYjBkNzM5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwZjE1NzExNzQ4MmY3ZmJmYTYyMjA0N2U4NDhmNjM2OTg3N2Y4MTY4YmZiZjgxMjQ0ZGQwYzY4OWUyMmFiZTAwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI2ODhlYzYzMjIyMmI4ZjU1NGEzMTEwN2E2Yzc0YzMxMDNiZjkyYTcyOTU5NzkwYzUxZTg0Yzg0NGVkNjE1NDRlIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_86bc755502054f7481cb02f77dc3b04b",
+      "statement": "signPdf selects the local or gcloud-hsm signing transport from NEXT_PRIVATE_SIGNING_TRANSPORT, throws for any other value, and produces a B-LTA signature with an enlarged placeholder when a timestamp authority is configured.",
+      "evidence": [
+        {
+          "resource": "repo://packages/signing/index.ts#L18-L60",
+          "version": "repo-lines-v1:sha256:8c465642d43227a4af2b5263b74751b21662ba276329b3f19049a556a1e2d52e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0YmQwNmZiZWJmNWQ2MTEwMDE2NmYwMTk1ODBjYjc1Nzc4OGY5NTkxYTI1YWI1N2I3NjZhZjJhNThkMmFhOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3M2Q2NDA0ODhiNjZlZTdiOWIyOGQzNDY4NjFhY2Y4MzJjZjgwMDk3NzE5ZWZlODE4ZmIwOWNjNTMwZGU2NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_887305e4d7894b1cb06da88f7ca118b3",
+      "statement": "completeDocumentEarly lets the owner or a team admin or manager finalize a PENDING envelope; it refuses rejected envelopes and envelopes with no signatures, records DOCUMENT_COMPLETED_EARLY with the unsigned recipients, and triggers sealing with isEarlyCompletion so that only inserted fields are drawn.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L226-L232",
+          "version": "repo-lines-v1:sha256:ec6155941bc4f6dfa5900fd92a578f3de83d548e9b8fe6aa32c8edfde2da3ffd:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNmYTE1Mjc4NTI0Nzg2NzhiYzgzOTk1YmRiOGJkYjVmMjA0M2YzYTBjZDM5OGUzNzBlMjQ2YTNjOTE1ODlmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDViMWVmN2IwNTUyNGQxNTFhNDY3ZjQ1NTRlZjg3ZjAyY2YxMDZmNzgwMmUxMTdlZDQ0YjI3NzJmOGVlM2VkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTMxY2MwYTQ1ODgyZWM5YTQ1YWIwNTliMjE5OTY4NWM5OWFjNDY3MzYxYThhZDFhMmIzNGFkNDEwYjdjNTU0YSJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/document/complete-document-early.ts#L64-L141",
+          "version": "repo-lines-v1:sha256:908a31fc671f3c4aa854a4999184795e628ae389dea0ad57202c3e69f016f48b:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyY2U3ZmM1Y2U4ZjVlZmJlMjA4ZGRlNjY4MzI5MDBmYWNiZDkxOTlmZGExMDg5MDA1MGMwMzg2Yjg1ZDdiNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhZTczOTcwNjdmN2RhMjM3NmI4NDUwMDg1MWNhZWIyMDM5ZWQ4ODgzMmEwZjhhYmJkNzlkZTRkODUwMmViZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c307dc40c0b43f6866919ee42caa330",
+      "statement": "A resealing run reads the original initialData for each envelope item so fields are not stacked on a previous seal, and resealing or rejecting a TSP envelope throws NOT_SETUP.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L138-L187",
+          "version": "repo-lines-v1:sha256:32f8af63db9816254c1a645f5d859a7b2be91b6c029516e5c5b2c3c760518f14:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMGUwYTA0MWZmM2Q0N2Y5MTYwMTUzZWY1NWI4NGJkOGY0NjBiYjdhNDUxNGUzN2Q3NzM1NjU5NDU3YzEzOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YzJhOTg1MzJhMDFjZGVjYzBlM2NkYTNiNmQxYWQwYWRhNDgxMjY3OWY1ODljOTU3YzM5OTY0YzQ3OTg0Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmODVkMGMwZWFkZjkzNjIyYTUyYTY1OGQyM2UxNTU4OTYwM2NhODI4ZjA1OTJiN2FiZDMyMTM1OTY1MzhkZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_802be22d64df45d2aca2e4725ca4c24e",
+      "statement": "For TSP envelopes, sealing delegates to finalizeTspEnvelopeCompletion, which adds PAdES B-LTA archival data to each item and writes it in place on the same document data row, without merging certificate or audit-log pages.",
+      "evidence": [
+        {
+          "resource": "repo://packages/ee/server-only/signing/csc/finalize-tsp-completion.ts#L12-L100",
+          "version": "repo-lines-v1:sha256:d9c49bca64a8505ff88c0b0f3796e645778468c0bb6bf537f1372e3f64bc3c38:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YTg2NjYyZDYyNTgyYjJiNWRlMzU1ODY4NzEwNmJkMzUyOTc4MTlhZDU5M2IwMTdlMDU5Nzg1MWFjMDBmNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmM2Y2MDZkMjVmY2I3OGEwMDkwN2IyODg3MDUyYjZmZDkzNzg3YjQ2MDNjZmRiYWE0ZjY5OGZiMjM3NmUzZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4N2IyNDJjNWFmYTIzZWJjNjEyOTA4OGEyZGYwODIwMTZjYWI4ODM1MzY4MWQ4MDJhNmI4ZGFlNDMxMjIyYjYifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document.handler.ts#L175-L200",
+          "version": "repo-lines-v1:sha256:17c477f891272d7f4c128120304c59ad76108dedf2eb78dcb7a35edce0f0a188:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzOWRlZmM2NzZkNTk1NTA0NWYxMzk1Y2ZlZGM2MjJhM2ZhMmFkYmYxMDliZGEwZDRjNDk3YzA4NzU3NWU3MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwODFiYmM3MTEwZTk2OGM2NDE0ZDY0YmJhZDNlOGViZmFiM2JiYzRlODBmZWVhY2JkM2FhNDIwODk4NDcyMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmZWVlNGU3YWZjNjZlNjE2NzI0MTc5ZjkwNjA5MWE2M2E5ZDU0ODFjNDdiMTJhZjYyN2I5NWQ3NTZhZTI5OTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c79cdd8573149d2be53148367bd3527",
+      "statement": "In the local job provider, a seal failure increments the seal task's retry count and resubmits the job; after 3 task failures the task throws BackgroundTaskExceededRetriesError and the job is marked FAILED, leaving the envelope in PENDING.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L297-L351",
+          "version": "repo-lines-v1:sha256:8b42f727cec59f385f2f45042d8d2df2d297f6c7008fb5bcfa63075fe3388f4e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YTdlNjUwNDc0YWVmNGU5Zjg1MDI0MGY5MzgzMzkwNzNiMWRjOTQxNTg2OTI0NmM5YWM5NmQ3ODdkZDY0ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmYTY5MjhmN2YzYTU0NDg4NjQ5OTkzYWI2NTMxMjU1NjRmZTljZmJkZGI5OWMyZWU0YjBmZjhlODExNDM0MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwMWQ1YzQ0ZGFiNzBhMDIyNjJkYmMyMDA1NmU4MjcyNGNlZjI2ZTVkYWUwMTc1MDIwNjEwZGNjODljMmE3NmMifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L391-L456",
+          "version": "repo-lines-v1:sha256:2dc1aa772cbdc09793437844f75edbf6e4057371288bb7394c44724283776765:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwZWM1YWM5MDhiYWU5ZjkyOGE2MTk0YmQ4YzAwYjVhN2MxNWNmZmViMzZhNjI3ZDdhNzdkOGM5ZjQyN2I2NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0NjYyNzBhMzA4NDg1OWRiMTYzODEyNjBkZjhlMzA4MWI3MjZiNzg3NDFlOGU1YTM2NTI0YTUzZWY0OTZlMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ODNjZTNmYmY5MmUzZDlmZjhlOWQyYWYyZGFlNDYxZjY3NDVjYmE1ZmU1ZDQwMzBiMGNmN2I1NTgzNTM1MGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9acdae795714a29985f6508c04677f8",
+      "statement": "The seal sweep runs every 15 minutes, selects up to 100 PENDING documents where all non-CC recipients have signed or any recipient has rejected and no recipient signed or rejected within the last 15 minutes, and triggers internal.seal-document with isResealing true for each.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document-sweep.handler.ts#L10-L85",
+          "version": "repo-lines-v1:sha256:de4b9e457df445cecb4a9e8babff9ec951a905a209b8b122b92c3702d0de9717:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMGVhYzgwZDNhN2VjNDRlOGI4N2RlN2RkNTE4NzY1YjkzMzk3MWFmZTdlMTBiZmZhZjNlMTdkYTViODVhNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmMzdhODg5ZmNhMTkwMjViOWFhOTIyOWJhZWFmMGE1NGFmZjYwNzEyZDZmZThlODZiODViNDlhYWRkYjBhMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document-sweep.ts#L18-L18",
+          "version": "repo-lines-v1:sha256:5e2c066c61c83635c027c7843fb3aef5ab9b1bfc51541e188ed873e49f7bcb27:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWUyYzA2NmM2MWM4MzYzNWMwMjdjNzg0M2ZiM2FlZjVhYjliMWJmYzUxNTQxZTE4OGVkODczZTQ5ZjdiY2IyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWUyYzA2NmM2MWM4MzYzNWMwMjdjNzg0M2ZiM2FlZjVhYjliMWJmYzUxNTQxZTE4OGVkODczZTQ5ZjdiY2IyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmVmNWNjYzZmYWZiODBlNDgwOTg4MmQxYmY2YmViZDFmYjc3OGJlMzhkOTU0MjYzZjk0NjU5MzdkOGM0M2Y1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTRkMTFlMGMwZDg5ZmE0ZjM0OTJkZjhmMTUyMTAzY2FlOWRiN2E2YjU2Nzc2NTYzOGFhMzhiMGRhY2M1YzIwMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_25e8b96a554c488fb76708e66b096d18",
+      "statement": "The seal sweep has no attempt cap: each run triggers a new job row with its own retry budget, so a document whose sealing keeps failing is retried every 15 minutes.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/client/local.ts#L193-L218",
+          "version": "repo-lines-v1:sha256:0d6f00e85308d9ca335187793404771790c6660c7464d246572d989f66d7d35c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNTI2ZDFhMjIwYTk1NjUzY2RjMTI3ZDE4NjdlMjRmMzlkN2FhZTdiYWJmYmY1ODVjMTFhNGE3ZmYxZjFkZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTUzNGE4ZTk0OTczMDBiMjU4Y2Q5Mzc5YWVlM2JiMGVjZTMwNGM1NzhjZWM4NjA1YTMzMGE2Yzk1NjBkZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzMjYzZGI4Mzk1YTMzODVkYjdjMTEwNDNlOGNjNjQ3NDcxODI5YjRlMjc2ZmMxYTVhZDk4NTU1MTI5YTIwMDMifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document-sweep.handler.ts#L71-L85",
+          "version": "repo-lines-v1:sha256:e762b413461ff8c3b0e04c8f4430871f0b16e1d5c40b5a0c809afd3c37037b93:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMGE5MDdkZDg2MzIzZjM0NDQzYjkzZTI0ZGRiNGExMzRmYmFhNzJlYzdhZTlhMDQxZjY2NjVhNDVlNWUxMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMzZlNGZlMTk2OTQ2YmIwZTNkYjdjNjNiN2Y3ZWNjOTQxMDFjMjVmMDJhMTcwMjkyOGU0ODgwNDljZjk3YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fc6ea3d644324328a97985e2fb51a2ee",
+      "statement": "sendDocument and manual resend set expiresAt on unsigned non-CC recipients, and resend re-arms expiry and clears expirationNotifiedAt even for recipients that had already expired.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/resend-document.ts#L122-L143",
+          "version": "repo-lines-v1:sha256:0a37d3dd5f8343810a3329974e0d174d294951281143ff8882c0e1da425971dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0YjBjNTliODU0MmQ1OTA3NGM2ZGUzYzk0MGY2ZmUwNDFiOTQ4ZmRkYThkNDI1Y2NmYTI3YjE1ZThhY2E2ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNmFlODU1ZjRlNzM5ZGNkZDlkYjgzMTQyYzk5ZDZkNmFmMzM1Mzc3ZDc0ZjM1MDlkOTc5ZWY5ZGY1MjY5MTkifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/document/send-document.ts#L335-L355",
+          "version": "repo-lines-v1:sha256:807714be9bb8fc82f9192c7813648996149b5eb049ad93c3c4e88622dc0b7495:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjZmExYTA1YzA2MzM1ZTY0YzM5OTFlNDVmNmEzNjlkZGVhMjQzOWNkMmVkNmQyZTI5NDg1NDM0YTkyMGExYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNjNiZjJlNzlmMDBjMDliZmUwNGExMzVkZmRjNmY4NTk1ZjUyODU2MmIzMWFlNDIzY2ZkN2MxNGI2MDlhNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2MTA4MDg0MDRhZjllZDY4NjlmMTRkM2MwOGNmZDZhZmI0M2FhNmU4OTkwNGIzYjU2MzczNjY5NTNjMGRmNDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0f8d21edaa841f4bd1dd66a00490635",
+      "statement": "assertRecipientNotExpired throws RECIPIENT_EXPIRED when expiresAt is at or before now, and it guards field signing, completion, and rejection so an expired recipient cannot act.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/complete-document-with-token.ts#L129-L129",
+          "version": "repo-lines-v1:sha256:3bae04c45d0d71b333cfbd97f6d735bf10f8a153553b7b069404038a1aa2118f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JhZTA0YzQ1ZDBkNzFiMzMzY2ZiZDk3ZjZkNzM1YmYxMGY4YTE1MzU1M2I3YjA2OTQwNDAzOGExYWEyMTE4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JhZTA0YzQ1ZDBkNzFiMzMzY2ZiZDk3ZjZkNzM1YmYxMGY4YTE1MzU1M2I3YjA2OTQwNDAzOGExYWEyMTE4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMmI2MTE4OTQzZTMwYzAwNjgzM2U3ODE2MzBhNTNiMzJmNDE3ZWY1Zjk3OTVjM2YxMmYzMzA4MDI0YzVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTI5OGRmZDE2NDAwYjBhOTllOTFiMGNhNGIwMjgxZjgxNWE0M2EwZjdiZDRjYjY3ZGM3ZDNhZTdiNmMwMzk4NyJ9"
+        },
+        {
+          "resource": "repo://packages/lib/utils/recipients.ts#L210-L227",
+          "version": "repo-lines-v1:sha256:67747fbd806aedb711ca97237b8df7961b938615e6649966b0ff685dda628dcc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYmFlZWZiZmE1NDdhMDY4MTZjNTlkZDcxNDU5YTU4ZTcxMDQ2ZTk1Zjg2YWZhNDViNTI2MGFlM2VmYzk1ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        },
+        {
+          "resource": "repo://packages/trpc/server/envelope-router/sign-envelope-field.ts#L114-L115",
+          "version": "repo-lines-v1:sha256:9aea496faf636d20f2b84a08c44c1c7da172f9d7d1573e7075baede5713a99ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJjOWRlMWE2NGY1MDU5NzQ3NGZhN2JkMTFmNjQ4M2JkZjlmMTJlZDA0N2Y4M2M5NDRjNjMzOWM4ZjEyOGM5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM0OWI3YTUwZmFkMjQxYzhjY2U1YjdkNzQ4OTRjZGY4OTNjMzIyODYyMzczOGYzZjhlOGQ1YjY3NWMxZjE2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTNjMDU4OTM1ODhhNTgzMjI5ODk4ZjM3MmI0NTQ3Yzk0MTY4Y2RmZTY2YTkwOWQ1MTJkNTRlMDg2ZjdlOWJiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgxMjI3YTk3OTM3ZWRiY2Y5ZWVhYjJmYjcxNTVlMzMxMDJkYzJiZjBkNzQ2Y2E5ZDcyNzgwMDQ2MmQ3ZGUxNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd171b8f09a147aa82681b3939cd76d4",
+      "statement": "The expiry sweep runs every 15 minutes, selects up to 1000 unsigned, unrejected recipients with passed expiresAt and no expirationNotifiedAt on PENDING envelopes, and the per-recipient job atomically sets expirationNotifiedAt, writes a RECIPIENT_EXPIRED audit log, fires the RECIPIENT_EXPIRED webhook, and emails the owner, without changing the envelope status.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/expire-recipients-sweep.handler.ts#L8-L46",
+          "version": "repo-lines-v1:sha256:0f38f8fb8e9f6a8219f926082e26575e4a96dc80f8e4ca5358b67a3178454827:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2YjJhMmM4ZDU5ZmM0MzAyZjlmZWZkM2JjMDFjZDQ2YzMyY2Y4ZjM2ODNkYTY2YjllNWUxMGY4NjViZWVmYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjYzljY2FlNmRjOGE0Nzg2N2E0NjI3NjYxODU4YzNkNmU4NzAxMDUwM2Q2ZjFjN2U1NjM4MjNjZWNjOGM1MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/process-recipient-expired.handler.ts#L12-L82",
+          "version": "repo-lines-v1:sha256:cac734497e40c976c6053b02d447347e180c5e87840d2f45504ee7accfb285da:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZDRjYjY2MDQxNzg0ZDc0MTdkZDRmMzkyYTFmNWU1MzQ1ZDExZWJjN2MzY2EyNDQ2NzBkY2MzMzZmNDllM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhNDAzZmNmYmQ4Zjk5YmViMDgyYmQ1MjE2OWM4NGIyOGM3MjM1MmE0NGQ3ZTBkNzViNjM4OTcwOTY5ZWViNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36aa84c3b2c04a598ab519a09e6548ac",
+      "statement": "An expired unsigned recipient blocks automatic sealing, because the seal sweep requires every non-CC recipient to be SIGNED or some recipient to be REJECTED; the envelope stays PENDING until the owner finalizes early or cancels it.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/seal-document-sweep.handler.ts#L27-L48",
+          "version": "repo-lines-v1:sha256:2aea66f272c06a6b44074a1014178947310a09a1fc9c69103261af64e90b97fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YmM0YmY2NGZkYjdiOWI1NWM2ZWRkZmQ4MWNjZGNmNjQ2YWY1NWQ1Zjc3NmYzYTM1NjU1Y2IwMjFlYzU2MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2YzY2MjBlY2VhNDI5MmJmN2IyMTA0ODBlOTBjYWIyNzgwODc4NWQ4MDUzM2I2OTlkZWEyNGZlYmIwOWJlMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMjRhM2FjYzU2ZWE1ODY4ZjFkMGMyMWU5Zjc5NmZmYzcxNzZlNjY0ODM1M2I2ZTkxZTcwMTVlODAzYTZkYjQifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/document/cancel-document.ts#L71-L75",
+          "version": "repo-lines-v1:sha256:800cc3876ecde84aba70ac2c36810cd7c6d4416b17b704cefb0bb13e824c4374:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjdhNWIwOTY2OWE1YTdlNDE5ODAzYjU1YTFlNzk3ZjVkNWIxN2EyNzc0NmI0ZTE1NDc4ZWJiYWY0NTVlNjhhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUxMmI2MTE4OTQzZTMwYzAwNjgzM2U3ODE2MzBhNTNiMzJmNDE3ZWY1Zjk3OTVjM2YxMmYzMzA4MDI0YzVkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFjOGU4YzkxY2UwY2ZkOTdlM2I0OGJiNDEwYWMxNmRmNGIzYTNmNTg0ZGJiN2NhODE2MDBhZTM4NDdmNDMwNiJ9"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/document/complete-document-early.ts#L87-L106",
+          "version": "repo-lines-v1:sha256:ec802ef891ea43f87764bc7997acd04e09e5e267aa363cc992e9a5cf901188cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2MDQxNTM0NjU0N2QyZTQ3ODY4N2MyMzcyZmQ3NTk3ZjM5MGExOTFlMGNkODUyOTcxZjYzNzc2MTJiODVkNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0ODZkN2I5MWZmOGEwYjBhMTA2Yzg5M2VlY2M3NjVmY2EzNzdhMTBkZGJlMDM4YTQxNTA2ZmRhNGY3NWEyMzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_43a390df887f4329af540b70a9d6c6be",
+      "statement": "Signing reminders are scheduled when the signing email is sent: the recipient is marked SENT with sentAt and nextReminderAt is computed; a 15-minute sweep selects due, unsigned, unexpired, non-CC recipients on PENDING envelopes, and the per-recipient job atomically claims the reminder by clearing nextReminderAt and incrementing reminderCount.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/emails/send-signing-email.handler.ts#L237-L257",
+          "version": "repo-lines-v1:sha256:8009fc10527c7ca026716609020f4022d32628a6bfcfc7b50c5c9624a442a999:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMTgyYzM4ZDgxMDQ3ZWNmN2MxMGQ3ZmU3N2ZhNmYzMDhhN2MwN2ZhM2NmMThkYjMzMDcyNjcxNWY2Y2FlZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyNjZkYWIwZGE4ZGRlNzhmMzZlODM5NDJjYzc5MTUyYmIzMDg4MDU2NzdlYTUwOTMyYjY4MGI2NjVlZTMwMmQifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/process-signing-reminder.handler.ts#L40-L62",
+          "version": "repo-lines-v1:sha256:4a0f8ec5e11ec4027a762b9f214ca9114e3e1aa9ece078ad300ec0d83e3995e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZGQ2NmJhNDlkNTlhNGE1NDM4NWQxNmY3MzU0OTg1OTM0MjM3YWUyMDg1YmM4MWM3Mzg1MjY1NTllNWZkMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliYjAyNGRjMzkyNzMxOTI1MTM2ZGIzOWJhNWU4Y2E3OGVhNWMxZGI4Zjk3Nzk1ODc3MDg4YTEwZDIyNTNjMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5OWI0OTE5N2UwNjU1ZTc1NTcyNWFkNjg0YWE0YTQ4Y2YwZjMxMDA5NDA1YmZhMjA0NzAxZTE3MzhlMTJjNTgifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/send-signing-reminders-sweep.handler.ts#L11-L29",
+          "version": "repo-lines-v1:sha256:e77576d241304f877c02e5a635563745d3182a1c1e6430ea966d05777c1c355d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1NDdjZTk3Zjg1NTgwODVhNTc0YmIwYWFkMmQ2YmVlNzE0MDJjY2ZjYjMzYTNkZDNmMDIzYjBhYmRhYjNiYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhNTUwNWZhNmFmNTZlNjc4ZjljYzkyMGM2YmYxYzFkZWQ3MWNmMDkyMWUzMTQ0ODJmOTJmYmI2ZDM2ZmQwM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyZWFmNmMxZWM2NTFjMGM0OTM3MWY3NzRjYzBjMzg5NjQ2N2NkOWRlMWZmNzYwYTE5YWQxMDE1ZWVkODYyNGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3eff5909ee2a445bb2b820c65ff9aa9b",
+      "statement": "Reminders stop after 5 reminders or 30 days from sentAt, a null reminder config disables reminders, and a manual resend resets the reminder count and restarts the cycle.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/constants/envelope-reminder.ts#L37-L83",
+          "version": "repo-lines-v1:sha256:b3dddcef203cd66260224f0c4c840a0d818d1debd5c5319dafbfccd94bec95cf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkODAxYTA2NzMwYTlkZDczZGU3ZWFkYzllZWNhZjAxNGU1M2ViZGM4MGJlZWY1MjllMzAzMTAyZTRjZTgzMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkNDY4ODM1NTFmMTc0YzAzNWI2OWYzNDI4ZGFjZWU2NDE1NTA5ZmIxNTJhODU3MTg0ZDZlYjVlOWVkYWU4ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1NDUyNjc5MGMzMDY1MDkyNDFlZWY0OGZlN2IwZTYyNGMwZDliODRkZjZjYTU3ZmU1ZmM0ZjA5Y2YyMzZlYWIifQ"
+        },
+        {
+          "resource": "repo://packages/lib/server-only/document/resend-document.ts#L145-L159",
+          "version": "repo-lines-v1:sha256:9b6fc291ef7ac18d7701c4573cc6a804e8a992a5a57ed39fd7b57fe570cc20e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMjRkMGMxNDdmODNkZDk0MDY3NjUwYjhmMDVhYjhmYjAyNzI0NTM1NTQwMTMxZDNkODUxOTkxYzIwNGEwODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjMGJlNjNmMTQ4MTkwMzkwMDIzNTlhZTMxMmRkMWFiY2IwMmU5ZjMwZTRiMTYwMDQwZWRmZGM5ZjBiMmFmOTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9847ce3789ed413ca1f7a3b2973fa2cd",
+      "statement": "A reminder dropped by the organisation email quota still consumes a reminder: the count was already incremented during the claim and the next reminder is recomputed.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/process-signing-reminder.handler.ts#L165-L181",
+          "version": "repo-lines-v1:sha256:298e21378ee7a4c7000ab4ac980cb13a1ced363d7e3f48c44157267a84a74f03:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MTEzNjljMjI5MTY5NDRjZjZmMTMyOThjYWM1OTU0N2ZlMWMyMzk5M2EzYWNhNDZjZTc1ZjI1OGEwOTI4MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmNGU5N2JmODQ2MTZlY2UwOGM4NmJlMDY1N2ZmNjM5ZmUyY2NhZDMxZGQwZDRkZmRhMTBiN2ZkNDM4MGVhNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhNDg5NGQ1NGM1NmMwYjZkNjQ3MWEyMjVhMmNhODRhMWIyNGI5ODUyZWRjODAzNDc0NzRiZmU2ZDUxZDkyYjQifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/process-signing-reminder.handler.ts#L247-L257",
+          "version": "repo-lines-v1:sha256:d10faaa06bace5ddd307ec52922ce38dc19344dd4fa8a79da1bd23f9e3170993:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZWUxNWRjZTRiM2QyNTIyYTEyYTFhYzA5NWIyZWM0ZGZhNjZkZTNiMjMyZjFkNzUwNmM1ZTRlMGQyZDhjOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAifQ"
+        },
+        {
+          "resource": "repo://packages/lib/jobs/definitions/internal/process-signing-reminder.handler.ts#L40-L57",
+          "version": "repo-lines-v1:sha256:6c7fee2192b6097b13fe366e49b1589199c73e4cc9c6510f53928ce5f00852bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZGQ2NmJhNDlkNTlhNGE1NDM4NWQxNmY3MzU0OTg1OTM0MjM3YWUyMDg1YmM4MWM3Mzg1MjY1NTllNWZkMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliYjAyNGRjMzkyNzMxOTI1MTM2ZGIzOWJhNWU4Y2E3OGVhNWMxZGI4Zjk3Nzk1ODc3MDg4YTEwZDIyNTNjMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhYzcwYzQ4MDU1YmE3NDcxZTc3M2U2ZTQ1N2JhNGE3ZTc5ZGJjMzA5OTQxMmI4ZmUzOTczYWNmZTFmOWI0NzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f12f3eff24234485b3ef41fa37ba260a",
+      "statement": "cancelDocument lets the owner or a manager-or-above team member cancel a PENDING envelope, setting it to CANCELLED with completedAt, writing a DOCUMENT_CANCELLED audit log, and triggering the cancellation email job and the DOCUMENT_CANCELLED webhook.",
+      "evidence": [
+        {
+          "resource": "repo://packages/lib/server-only/document/cancel-document.ts#L50-L112",
+          "version": "repo-lines-v1:sha256:250ecd34314cda54314b5c3b4a62990165d2151178a7286688add02f132776ad:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwM2E3YzlkNjBjZDI0ZmE3MDI2YTBlMTkxOTlmOGJhYzJkM2E1ODQ1Mzc0NmQzMDMzMDBmMjk5ZjBiMWRkOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMTJiNjExODk0M2UzMGMwMDY4MzNlNzgxNjMwYTUzYjMyZjQxN2VmNWY5Nzk1YzNmMTJmMzMwODAyNGM1ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5YWViOTA0ZDFlNDFlNzgzZTUxZjg5NzY5MGU4ODY0MmZlNGNlNzE0Zjk0NWNjZmI3Y2M0ODBlY2NjZDVhNDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a3a8f70c624c4acbb905a1a4b7014181",
+      "statement": "Envelope rows default to DRAFT status in the Prisma schema.",
+      "evidence": [
+        {
+          "resource": "repo://packages/prisma/schema.prisma#L456-L456",
+          "version": "repo-lines-v1:sha256:713ad2aef4636ea02bd53e3fce68f2428250ade1ebfb5b1e642410d867d91950:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEzYWQyYWVmNDYzNmVhMDJiZDUzZTNmY2U2OGYyNDI4MjUwYWRlMWViZmI1YjFlNjQyNDEwZDg2N2Q5MTk1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEzYWQyYWVmNDYzNmVhMDJiZDUzZTNmY2U2OGYyNDI4MjUwYWRlMWViZmI1YjFlNjQyNDEwZDg2N2Q5MTk1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQ0NGEyY2JlYzk0NjU5NjAwYTcyZDBiNzI5N2RhYzg1NWY4ZDdlNzhiZmIxMmJiMDg5M2RiYTFmMGMxOGNmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2YyNDM5YWRiNmIyNGJhNjgyN2RlYTc5MGE4YjY2N2U0NzI3ZDE0Mzc0OGYxNWVkYjQ2ZDY4Y2Q4OGY3Y2JkYiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-14T08:15:33.500Z"
+  }
+}

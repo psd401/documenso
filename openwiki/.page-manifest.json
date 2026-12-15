@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/data-model.md": {
+      "pageVersion": "sha256:a597408aeb448d1b5aa139b44e60a66e089d8aa11814175ee7e52ad304d60707",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "c071e30e-5d98-4eec-8d5b-e735d408a3a4",
+      "gitHead": "25100af8d23f3ac04537e4b678da8c407b249ea4",
+      "sourceFingerprint": "sha256:020379e89a00b11688d4cb97c7ec2832339f85bd96a8d3143a35ddbc6288c81d"
+    },
+    "/openwiki/architecture/jobs-and-pdf-pipeline.md": {
+      "pageVersion": "sha256:cabedf803ccc495d8bfaba1f4d45f2bdea1cc0b0f911dc5fc79d3bc128152514",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "c071e30e-5d98-4eec-8d5b-e735d408a3a4",
+      "gitHead": "25100af8d23f3ac04537e4b678da8c407b249ea4",
+      "sourceFingerprint": "sha256:020379e89a00b11688d4cb97c7ec2832339f85bd96a8d3143a35ddbc6288c81d"
+    },
+    "/openwiki/architecture/overview.md": {
+      "pageVersion": "sha256:54c543e81a92852a1a5e0df6d617dab46527c0244932491b6e08967fb3f4993d",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "c071e30e-5d98-4eec-8d5b-e735d408a3a4",
+      "gitHead": "25100af8d23f3ac04537e4b678da8c407b249ea4",
+      "sourceFingerprint": "sha256:020379e89a00b11688d4cb97c7ec2832339f85bd96a8d3143a35ddbc6288c81d"
+    },
+    "/openwiki/fork/changes.md": {
+      "pageVersion": "sha256:44b9508ad9658c298b08706d4113aa75d94cbd066847b4bf8817732d50a92ddc",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "c071e30e-5d98-4eec-8d5b-e735d408a3a4",
+      "gitHead": "25100af8d23f3ac04537e4b678da8c407b249ea4",
+      "sourceFingerprint": "sha256:020379e89a00b11688d4cb97c7ec2832339f85bd96a8d3143a35ddbc6288c81d"
+    },
+    "/openwiki/identity/sso-and-provisioning.md": {
+      "pageVersion": "sha256:aeec32c3c00f68feadb0e9c9fe121587be239d2d28f4656be2451e7877376c4f",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "c071e30e-5d98-4eec-8d5b-e735d408a3a4",
+      "gitHead": "25100af8d23f3ac04537e4b678da8c407b249ea4",
+      "sourceFingerprint": "sha256:020379e89a00b11688d4cb97c7ec2832339f85bd96a8d3143a35ddbc6288c81d"
+    },
+    "/openwiki/identity/teams-and-access.md": {
+      "pageVersion": "sha256:b6939d23d6b8f92c5d667216f71d49319acae30a477530f61887b5c650c31c51",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "c071e30e-5d98-4eec-8d5b-e735d408a3a4",
+      "gitHead": "25100af8d23f3ac04537e4b678da8c407b249ea4",
+      "sourceFingerprint": "sha256:020379e89a00b11688d4cb97c7ec2832339f85bd96a8d3143a35ddbc6288c81d"
+    },
+    "/openwiki/integrations/api-and-n8n.md": {
+      "pageVersion": "sha256:0b835d1d8c58352b866783329c1729d9f53afc707fd4148e265c7617f2cdcf67",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "c071e30e-5d98-4eec-8d5b-e735d408a3a4",
+      "gitHead": "25100af8d23f3ac04537e4b678da8c407b249ea4",
+      "sourceFingerprint": "sha256:020379e89a00b11688d4cb97c7ec2832339f85bd96a8d3143a35ddbc6288c81d"
+    },
+    "/openwiki/operations/deployment.md": {
+      "pageVersion": "sha256:2d071245e55621af768f1fafc589d4dccdc8e13c195864efba9415586f362383",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "c071e30e-5d98-4eec-8d5b-e735d408a3a4",
+      "gitHead": "25100af8d23f3ac04537e4b678da8c407b249ea4",
+      "sourceFingerprint": "sha256:020379e89a00b11688d4cb97c7ec2832339f85bd96a8d3143a35ddbc6288c81d"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:aba4bde2a43c9c2f7613f7e17cebcd0e1387ca0170845c07468a18aa4afb2bdb",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "c071e30e-5d98-4eec-8d5b-e735d408a3a4",
+      "gitHead": "25100af8d23f3ac04537e4b678da8c407b249ea4",
+      "sourceFingerprint": "sha256:020379e89a00b11688d4cb97c7ec2832339f85bd96a8d3143a35ddbc6288c81d"
+    },
+    "/openwiki/testing/test-strategy.md": {
+      "pageVersion": "sha256:a75af23870d5da63bf2f876c5b914a1a58026b6f2d63e9819442736581876632",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "c071e30e-5d98-4eec-8d5b-e735d408a3a4",
+      "gitHead": "25100af8d23f3ac04537e4b678da8c407b249ea4",
+      "sourceFingerprint": "sha256:020379e89a00b11688d4cb97c7ec2832339f85bd96a8d3143a35ddbc6288c81d"
+    },
+    "/openwiki/workflows/document-signing-lifecycle.md": {
+      "pageVersion": "sha256:ee3c579e0f10d301171d057d9a216f6cbdec9b98dea52c890cd18755fee5f45f",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "c071e30e-5d98-4eec-8d5b-e735d408a3a4",
+      "gitHead": "25100af8d23f3ac04537e4b678da8c407b249ea4",
+      "sourceFingerprint": "sha256:020379e89a00b11688d4cb97c7ec2832339f85bd96a8d3143a35ddbc6288c81d"
+    }
+  }
+}
