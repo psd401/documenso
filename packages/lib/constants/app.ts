@@ -7,6 +7,12 @@ export const APP_DOCUMENT_UPLOAD_SIZE_LIMIT = Number(env('NEXT_PUBLIC_DOCUMENT_S
 export const NEXT_PUBLIC_WEBAPP_URL = () => env('NEXT_PUBLIC_WEBAPP_URL') ?? 'http://localhost:3000';
 
 /**
+ * The IT support URL linked from the sign-in page. Returns undefined when the
+ * variable is unset or empty, in which case the link is not rendered.
+ */
+export const NEXT_PUBLIC_SUPPORT_URL = () => env('NEXT_PUBLIC_SUPPORT_URL') || undefined;
+
+/**
  * The sub-path the app is served under (no trailing slash), e.g. "/ESign".
  * Returns an empty string when served at root.
  *
