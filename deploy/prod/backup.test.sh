@@ -32,7 +32,12 @@ echo "$*" >> "$S3/CALLS"
 case "$1 $2" in
   "s3 cp")
     if [ "$3" = "-" ]; then cat > "$S3/$(key "$4")"
-    elif [[ "$3" == s3://* ]]; then cp "$S3/$(key "$3")" "$S3/$(key "$4")"
+    elif [[ "$3" == s3://* ]]; then
+      # Real S3: a multipart server-side copy reads the source's tags unless --copy-props none,
+      # and the prod role has no s3:GetObjectTagging.
+      [[ " $* " == *" --copy-props none "* ]] || { echo "AccessDenied: GetObjectTagging" >&2; exit 1; }
+      [ "${FAIL_COPY:-0}" = 1 ] && { echo "copy failed" >&2; exit 1; }
+      cp "$S3/$(key "$3")" "$S3/$(key "$4")"
     else echo "local file upload: $3" >> "$S3/LOCAL_UPLOADS"; cp "$3" "$S3/$(key "$4")"; fi ;;
   "cloudwatch put-metric-data") echo "$*" >> "$S3/METRICS" ;;
   *) echo "unexpected aws call: $*" >&2; exit 2 ;;
@@ -73,6 +78,14 @@ FAIL_PGDUMP=1 run_backup; rc=$?
 [ -f "$WORK/s3/psd401-documenso-backups_postgres_daily_2026-12-14.sql.gz" ] && fail "truncated dump published under the final key" || pass "no final key for a failed dump"
 grep -q "BackupSucceeded" "$WORK/s3/METRICS" 2>/dev/null && fail "success metric pushed after failure" || pass "no success metric after failure"
 grep -qi "fail" "$WORK/backup.log" && pass "failure logged" || fail "failure not logged: $(cat "$WORK/backup.log" 2>/dev/null)"
+rm -rf "$WORK"
+
+# S3 copy failure path: a failure inside a function must still trip the ERR trap.
+setup
+FAIL_COPY=1 run_backup; rc=$?
+[ "$rc" != 0 ] && pass "exits non-zero when the S3 copy fails" || fail "exit 0 although the S3 copy failed"
+grep -q "BackupSucceeded" "$WORK/s3/METRICS" 2>/dev/null && fail "success metric pushed after copy failure" || pass "no success metric after copy failure"
+grep -qi "fail" "$WORK/backup.log" && pass "copy failure logged" || fail "copy failure not logged: $(cat "$WORK/backup.log" 2>/dev/null)"
 rm -rf "$WORK"
 
 echo "failures: $FAILS"

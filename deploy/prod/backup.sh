@@ -1,7 +1,8 @@
 #!/bin/bash
 # ABOUTME: Nightly backup of the prod Documenso stack (Postgres, n8n data, stack config) to S3.
 # ABOUTME: Streams every archive straight to S3, so the dumps never need free space on the host's disk.
-set -euo pipefail
+# -E (errtrace) makes the ERR trap fire for failures inside functions too.
+set -Eeuo pipefail
 
 BUCKET="psd401-documenso-backups"
 DATE="${BACKUP_DATE:-$(date +%Y-%m-%d)}"
@@ -23,7 +24,9 @@ stream_to_s3() {
 }
 publish() {
   local name="$1" key="$2"
-  aws s3 cp "s3://${BUCKET}/staging/${name}.partial" "s3://${BUCKET}/${key}" --quiet
+  # --copy-props none: a multipart copy otherwise reads the source's tags, and the role has no
+  # s3:GetObjectTagging (the dumps are over the multipart threshold; seen on prod 2026-12-15).
+  aws s3 cp "s3://${BUCKET}/staging/${name}.partial" "s3://${BUCKET}/${key}" --quiet --copy-props none
   log "Uploaded: ${key}"
 }
 
