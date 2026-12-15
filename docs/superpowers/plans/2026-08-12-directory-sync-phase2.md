@@ -1,5 +1,7 @@
 # Directory Sync Phase 2: Group Mapping + Prod Enablement Implementation Plan
 
+> Names in angle brackets such as `<DEV-SERVER-IP>` stand for internal addresses and host names. This repo is public, so the values are not kept here; the system's owner has them.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Map synced Google directory data (department, org unit, groups) to Documenso group memberships through admin-managed rules, applied at login and by a nightly sweep, then enable the Phase 1 sync on prod.
@@ -3858,7 +3860,7 @@ Expected: build succeeds, image pushed to GHCR. On Apple Silicon this requires C
 
 Run:
 ```bash
-ssh -i ~/.ssh/id_ed25519 psdadmin@10.0.70.60 "grep DOCUMENSO_IMAGE /home/psdadmin/psd401-stack/.env"
+ssh -i ~/.ssh/id_ed25519 psdadmin@<DEV-SERVER-IP> "grep DOCUMENSO_IMAGE /home/psdadmin/psd401-stack/.env"
 ```
 
 Expected: `DOCUMENSO_IMAGE=ghcr.io/psd401/documenso:latest`. If it points at a locally built `documenso:<sha>` image instead, edit the `.env` on the host to restore the `:latest` value before continuing, or `docker compose pull` will fail with "pull access denied" and silently leave the old container running.
@@ -3867,7 +3869,7 @@ Expected: `DOCUMENSO_IMAGE=ghcr.io/psd401/documenso:latest`. If it points at a l
 
 Run:
 ```bash
-ssh -i ~/.ssh/id_ed25519 psdadmin@10.0.70.60 "cd /home/psdadmin/psd401-stack && sudo docker compose pull && sudo docker compose up -d"
+ssh -i ~/.ssh/id_ed25519 psdadmin@<DEV-SERVER-IP> "cd /home/psdadmin/psd401-stack && sudo docker compose pull && sudo docker compose up -d"
 ```
 
 Expected: `documenso` container recreated with the new image.
@@ -3876,7 +3878,7 @@ Expected: `documenso` container recreated with the new image.
 
 Run:
 ```bash
-ssh -i ~/.ssh/id_ed25519 psdadmin@10.0.70.60 "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT migration_name, finished_at FROM _prisma_migrations WHERE migration_name LIKE '%add_directory_group_mapping%';\""
+ssh -i ~/.ssh/id_ed25519 psdadmin@<DEV-SERVER-IP> "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT migration_name, finished_at FROM _prisma_migrations WHERE migration_name LIKE '%add_directory_group_mapping%';\""
 ```
 
 Expected: one row, `finished_at` populated (not NULL). If `finished_at` is NULL, the app failed to start; check `sudo docker compose logs documenso --tail 100` on the host before continuing.
@@ -3885,19 +3887,19 @@ Expected: one row, `finished_at` populated (not NULL). If `finished_at` is NULL,
 
 Run:
 ```bash
-ssh -i ~/.ssh/id_ed25519 psdadmin@10.0.70.60 "grep GOOGLE_DIRECTORY_SYNC_ENABLED /home/psdadmin/psd401-stack/.env || echo 'GOOGLE_DIRECTORY_SYNC_ENABLED=true' | sudo tee -a /home/psdadmin/psd401-stack/.env"
+ssh -i ~/.ssh/id_ed25519 psdadmin@<DEV-SERVER-IP> "grep GOOGLE_DIRECTORY_SYNC_ENABLED /home/psdadmin/psd401-stack/.env || echo 'GOOGLE_DIRECTORY_SYNC_ENABLED=true' | sudo tee -a /home/psdadmin/psd401-stack/.env"
 ```
 
 If the line was added, restart the app to pick it up:
 ```bash
-ssh -i ~/.ssh/id_ed25519 psdadmin@10.0.70.60 "cd /home/psdadmin/psd401-stack && sudo docker compose up -d documenso"
+ssh -i ~/.ssh/id_ed25519 psdadmin@<DEV-SERVER-IP> "cd /home/psdadmin/psd401-stack && sudo docker compose up -d documenso"
 ```
 
 Expected: `GOOGLE_DIRECTORY_SYNC_ENABLED=true` present in `.env`. Phase 1's own gate must already be enabled on dev for directory data to exist to map against; if the sync itself was never turned on here, that's a prerequisite outside this plan's scope, not a bug in this step.
 
 - [ ] **Step 6: Create a test mapping rule against real dev data**
 
-Log into `https://documenso-dev.psd401.net/admin/directory-mappings` as a system admin (or via `playwright@psd401.net` if that account has admin rights; otherwise use a real admin account). Create a rule with `sourceField: DEPARTMENT`, `sourceValue` set to a department string known to exist on at least one dev user (check `SELECT DISTINCT department FROM "User" WHERE department IS NOT NULL LIMIT 5;` against the dev DB first), targeting an existing `CUSTOM` organisation group.
+Log into `https://<DEV-HOSTNAME>/admin/directory-mappings` as a system admin (or via `playwright@psd401.net` if that account has admin rights; otherwise use a real admin account). Create a rule with `sourceField: DEPARTMENT`, `sourceValue` set to a department string known to exist on at least one dev user (check `SELECT DISTINCT department FROM "User" WHERE department IS NOT NULL LIMIT 5;` against the dev DB first), targeting an existing `CUSTOM` organisation group.
 
 Expected: the mapping appears in the table with `Active` on.
 
@@ -3911,7 +3913,7 @@ cd /Users/HerberR_1/code/documenso && npx playwright test --grep "directory" 2>/
 
 Then confirm the membership landed:
 ```bash
-ssh -i ~/.ssh/id_ed25519 psdadmin@10.0.70.60 "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT * FROM \\\"DirectorySyncAuditLog\\\" ORDER BY \\\"createdAt\\\" DESC LIMIT 5;\""
+ssh -i ~/.ssh/id_ed25519 psdadmin@<DEV-SERVER-IP> "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT * FROM \\\"DirectorySyncAuditLog\\\" ORDER BY \\\"createdAt\\\" DESC LIMIT 5;\""
 ```
 
 Expected: a `MEMBERSHIP_GRANTED` row for the logged-in user, and a new `OrganisationGroupMember` row for that user in the target group.
@@ -3921,7 +3923,7 @@ Expected: a `MEMBERSHIP_GRANTED` row for the logged-in user, and a new `Organisa
 There is no manual-trigger endpoint for this job. `LocalJobProvider` (`packages/lib/jobs/client/local.ts`) requires a pre-created `BackgroundJob` row and a signed request (via `sign()`) to `/api/jobs/{jobDefinitionId}/{jobId}`. Only the cron poller itself assembles both. Skip any manual-trigger attempt and confirm the poller picked up the job instead.
 
 ```bash
-ssh -i ~/.ssh/id_ed25519 psdadmin@10.0.70.60 "sudo docker compose logs documenso --tail 500 | grep '\[JOBS\]: Registered cron job internal.directory-sync-sweep'"
+ssh -i ~/.ssh/id_ed25519 psdadmin@<DEV-SERVER-IP> "sudo docker compose logs documenso --tail 500 | grep '\[JOBS\]: Registered cron job internal.directory-sync-sweep'"
 ```
 
 Expected: `[JOBS]: Registered cron job internal.directory-sync-sweep (0 9 * * *)`.
@@ -3931,7 +3933,7 @@ Expected: `[JOBS]: Registered cron job internal.directory-sync-sweep (0 9 * * *)
 The cron fires at 09:00 UTC daily. Note the current UTC time and wait until the next occurrence has passed, then check the summary log line:
 
 ```bash
-ssh -i ~/.ssh/id_ed25519 psdadmin@10.0.70.60 "sudo docker compose logs documenso --since 24h | grep '\[directory-sync-sweep\] processed='"
+ssh -i ~/.ssh/id_ed25519 psdadmin@<DEV-SERVER-IP> "sudo docker compose logs documenso --since 24h | grep '\[directory-sync-sweep\] processed='"
 ```
 
 Expected: one line per run, e.g. `[directory-sync-sweep] processed=194 synced=194 throttled=0 syncFailures=0 applyFailures=0 granted=1`, `processed` matching dev's Google-linked user count and `granted` matching the users who matched the Step 6 rule.
@@ -3939,11 +3941,11 @@ Expected: one line per run, e.g. `[directory-sync-sweep] processed=194 synced=19
 Then confirm the writes against the DB directly:
 
 ```bash
-ssh -i ~/.ssh/id_ed25519 psdadmin@10.0.70.60 "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT COUNT(*) FROM \\\"DirectorySyncAuditLog\\\" WHERE type = 'MEMBERSHIP_GRANTED' AND \\\"createdAt\\\" > NOW() - INTERVAL '1 day';\""
+ssh -i ~/.ssh/id_ed25519 psdadmin@<DEV-SERVER-IP> "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT COUNT(*) FROM \\\"DirectorySyncAuditLog\\\" WHERE type = 'MEMBERSHIP_GRANTED' AND \\\"createdAt\\\" > NOW() - INTERVAL '1 day';\""
 ```
 
 ```bash
-ssh -i ~/.ssh/id_ed25519 psdadmin@10.0.70.60 "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT COUNT(*) FROM \\\"OrganisationGroupMember\\\" WHERE \\\"createdAt\\\" > NOW() - INTERVAL '1 day';\""
+ssh -i ~/.ssh/id_ed25519 psdadmin@<DEV-SERVER-IP> "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT COUNT(*) FROM \\\"OrganisationGroupMember\\\" WHERE \\\"createdAt\\\" > NOW() - INTERVAL '1 day';\""
 ```
 
 Expected: both counts are small and match only the users actually matched by active rules, none unexpected.
@@ -3970,12 +3972,12 @@ Prod has no service account key today (confirmed in the spec's current-state che
 
 First, find the key's filename on dev:
 ```bash
-ssh -i ~/.ssh/id_ed25519 psdadmin@10.0.70.60 "grep GOOGLE_SERVICE_ACCOUNT_KEY_FILE /home/psdadmin/psd401-stack/.env"
+ssh -i ~/.ssh/id_ed25519 psdadmin@<DEV-SERVER-IP> "grep GOOGLE_SERVICE_ACCOUNT_KEY_FILE /home/psdadmin/psd401-stack/.env"
 ```
 
 Copy it from dev to a local scratch path, then to prod at the same relative location under the stack directory, then remove the local copy:
 ```bash
-scp -i ~/.ssh/id_ed25519 psdadmin@10.0.70.60:/home/psdadmin/psd401-stack/<key-filename> /tmp/psd401-directory-sync-key.json
+scp -i ~/.ssh/id_ed25519 psdadmin@<DEV-SERVER-IP>:/home/psdadmin/psd401-stack/<key-filename> /tmp/psd401-directory-sync-key.json
 scp -i ~/.ssh/psd401-documenso-n8n.pem /tmp/psd401-directory-sync-key.json ubuntu@documenso.psd401.net:/home/ubuntu/psd401-stack/<key-filename>
 rm /tmp/psd401-directory-sync-key.json
 ```
@@ -4009,7 +4011,7 @@ Expected: container recreated. Confirm the migration applied the same way as Tas
 
 Get the admin email and key filename dev already uses, so prod matches exactly:
 ```bash
-ssh -i ~/.ssh/id_ed25519 psdadmin@10.0.70.60 "grep -E 'GOOGLE_DIRECTORY_ADMIN_EMAIL|GOOGLE_SERVICE_ACCOUNT_KEY_FILE' /home/psdadmin/psd401-stack/.env"
+ssh -i ~/.ssh/id_ed25519 psdadmin@<DEV-SERVER-IP> "grep -E 'GOOGLE_DIRECTORY_ADMIN_EMAIL|GOOGLE_SERVICE_ACCOUNT_KEY_FILE' /home/psdadmin/psd401-stack/.env"
 ```
 
 Append the three required vars to prod's `.env`, using the values from the command above:

@@ -1,5 +1,7 @@
 # Google Directory Sync — Phase 1 Design Spec
 
+> Names in angle brackets such as `<DEV-SERVER-IP>` stand for internal addresses and host names. This repo is public, so the values are not kept here; the system's owner has them.
+
 ## Summary
 
 Pull Google Workspace directory data (department, title, org unit, group memberships) on every SSO login and store it on the User record. Phase 1 is data collection only — no mapping rules or auto-team-assignment.
@@ -130,7 +132,7 @@ Two layers of gating:
 
 ### Manual verification
 
-- Deploy to dev (10.0.70.60), sign in with a PSD401 Google account, query the DB to confirm populated fields.
+- Deploy to dev (<DEV-SERVER-IP>), sign in with a PSD401 Google account, query the DB to confirm populated fields.
 
 ## Not in Scope (Phase 1)
 

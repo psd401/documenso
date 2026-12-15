@@ -1,8 +1,10 @@
 # AWS Production Cutover Plan: Deploy PSD401 Fork
 
+> Names in angle brackets such as `<DEV-SERVER-IP>` stand for internal addresses and host names. This repo is public, so the values are not kept here; the system's owner has them.
+
 **Goal:** Replace the upstream `documenso/documenso:latest` Docker image on AWS production with a custom-built image of the PSD401 fork (`feature/psd401-unlock-enterprise`), without losing any data.
 
-**Context:** The fork has been validated on the on-prem dev server (10.0.70.60) using a copy of the production database. All features — team merge, DOCX upload, Google SSO, billing bypass — work correctly against real prod data.
+**Context:** The fork has been validated on the on-prem dev server (<DEV-SERVER-IP>) using a copy of the production database. All features — team merge, DOCX upload, Google SSO, billing bypass — work correctly against real prod data.
 
 ---
 
@@ -66,7 +68,7 @@ These must be done **before cutover day**, not during:
 - [x] **Schema path** — confirmed: `/app/packages/prisma/schema.prisma` (from Dockerfile line 130)
 - [x] **Dev sign-in button** — verified: dev button hidden when `NEXT_PRIVATE_GOOGLE_CLIENT_ID` is set. Only Google SSO shows.
 - [ ] **Signing passphrase rotation** — still using upstream default. Can rotate post-cutover.
-- [x] **On-prem validation** — all features tested against prod data copy on 10.0.70.60
+- [x] **On-prem validation** — all features tested against prod data copy on <DEV-SERVER-IP>
 - [x] **Local Docker test** — image boots, migrations apply, sign-in page shows correct branding, billing disabled, signup disabled, no errors
 
 ---
@@ -86,7 +88,7 @@ These must be done **before cutover day**, not during:
 - Con: Needs GHCR auth setup on EC2
 
 **Option C: Build on-prem and transfer via docker save/load**
-- Build on 10.0.70.60, `docker save | gzip > image.tar.gz`, scp to EC2, `docker load`
+- Build on <DEV-SERVER-IP>, `docker save | gzip > image.tar.gz`, scp to EC2, `docker load`
 - Pro: No registry, proven build environment
 - Con: Large file transfer over VPN
 
@@ -359,7 +361,7 @@ sudo docker exec psd401-stack-caddy-1 caddy reload --config /etc/caddy/Caddyfile
 ## Open Questions
 
 1. **Image build strategy:** Which option (A/B/C) for getting the fork image onto EC2? Recommendation is Option B (GHCR) for repeatability.
-2. **SMTP relay:** Keep Gmail relay (`smtp-relay.gmail.com`) or switch to PMG (`vmnocapsmtpmr01.psd401.net:25`)? Gmail is simpler since it doesn't depend on VPN uptime.
+2. **SMTP relay:** Keep Gmail relay (`smtp-relay.gmail.com`) or switch to PMG (`<MAIL-RELAY-HOST>:25`)? Gmail is simpler since it doesn't depend on VPN uptime.
 3. **n8n:** Leave as-is on `n8nio/n8n:latest`? It shares the Postgres instance but has its own database. No changes needed for n8n during this cutover.
 4. **serv_automation token:** Currently scoped to personal team (team 5), not TSD (team 14). n8n workflows may hit 5-doc limit. Fix token scoping before or after cutover.
 5. **Timing:** Schedule for low-usage window — early morning or weekend.
