@@ -4,7 +4,7 @@
 
 **Goal:** Replace the upstream `documenso/documenso:latest` Docker image on AWS production with a custom-built image of the PSD401 fork (`feature/psd401-unlock-enterprise`), without losing any data.
 
-**Context:** The fork has been validated on the on-prem dev server (<DEV-SERVER-IP>) using a copy of the production database. All features — team merge, DOCX upload, Google SSO, billing bypass — work correctly against real prod data.
+**Context:** The fork has been validated on the on-prem dev server (`<DEV-SERVER-IP>`) using a copy of the production database. All features — team merge, DOCX upload, Google SSO, billing bypass — work correctly against real prod data.
 
 ---
 
@@ -68,7 +68,7 @@ These must be done **before cutover day**, not during:
 - [x] **Schema path** — confirmed: `/app/packages/prisma/schema.prisma` (from Dockerfile line 130)
 - [x] **Dev sign-in button** — verified: dev button hidden when `NEXT_PRIVATE_GOOGLE_CLIENT_ID` is set. Only Google SSO shows.
 - [ ] **Signing passphrase rotation** — still using upstream default. Can rotate post-cutover.
-- [x] **On-prem validation** — all features tested against prod data copy on <DEV-SERVER-IP>
+- [x] **On-prem validation** — all features tested against prod data copy on `<DEV-SERVER-IP>`
 - [x] **Local Docker test** — image boots, migrations apply, sign-in page shows correct branding, billing disabled, signup disabled, no errors
 
 ---
@@ -88,7 +88,7 @@ These must be done **before cutover day**, not during:
 - Con: Needs GHCR auth setup on EC2
 
 **Option C: Build on-prem and transfer via docker save/load**
-- Build on <DEV-SERVER-IP>, `docker save | gzip > image.tar.gz`, scp to EC2, `docker load`
+- Build on `<DEV-SERVER-IP>`, `docker save | gzip > image.tar.gz`, scp to EC2, `docker load`
 - Pro: No registry, proven build environment
 - Con: Large file transfer over VPN
 

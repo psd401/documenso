@@ -132,7 +132,7 @@ Two layers of gating:
 
 ### Manual verification
 
-- Deploy to dev (<DEV-SERVER-IP>), sign in with a PSD401 Google account, query the DB to confirm populated fields.
+- Deploy to dev (`<DEV-SERVER-IP>`), sign in with a PSD401 Google account, query the DB to confirm populated fields.
 
 ## Not in Scope (Phase 1)
 
