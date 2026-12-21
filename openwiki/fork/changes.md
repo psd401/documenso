@@ -82,6 +82,10 @@ hardcoded claim, not a DB default.
   [identity/sso-and-provisioning.md](../identity/sso-and-provisioning.md)).
 - `NEXT_PRIVATE_ALLOWED_SIGNUP_DOMAINS` — restricts which email domains
   can self-register (PSD401 prod: `psd401.net`).
+- `NEXT_PUBLIC_SUPPORT_URL` — the "PSD401 IT Support" link under the
+  sign-in form. When it is unset or empty, the link is not shown. Set it
+  in each environment's compose environment; the URL is not kept in this
+  public repo.
 - `NEXT_PUBLIC_FEATURE_BILLING_ENABLED` — the flag `IS_BILLING_ENABLED()`
   reads; PSD401 prod sets this `false` (the on-prem dev compose file sets
   it `true` deliberately, specifically to exercise the enterprise feature

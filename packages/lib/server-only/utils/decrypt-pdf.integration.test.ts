@@ -1,5 +1,5 @@
 // ABOUTME: Integration tests for encrypted PDF decryption using real qpdf binary.
-// ABOUTME: Skips gracefully when qpdf is not installed; uses real encrypted PDF fixture.
+// ABOUTME: Skips gracefully when qpdf is not installed; uses a synthetic encrypted PDF fixture.
 
 import { readFile } from 'fs/promises';
 import path from 'path';
@@ -8,14 +8,14 @@ import { describe, expect, it } from 'vitest';
 import { binaryExists } from './test-helpers';
 
 const FIXTURE_DIR = path.resolve(__dirname, '../../../../test-fixtures');
-const ENCRYPTED_FIXTURE = path.join(FIXTURE_DIR, 'encrypted-504.pdf');
+const ENCRYPTED_FIXTURE = path.join(FIXTURE_DIR, 'encrypted-empty-user-password.pdf');
 
 describe.skipIf(!binaryExists('qpdf'))('decryptPdf (integration)', () => {
-  it('should decrypt the real encrypted PDF fixture to a valid PDF', { timeout: 30_000 }, async () => {
+  it('should decrypt the encrypted PDF fixture to a valid PDF', { timeout: 30_000 }, async () => {
     const { decryptPdf } = await import('./decrypt-pdf');
     const encryptedBuffer = await readFile(ENCRYPTED_FIXTURE);
 
-    // The PowerSchool encrypted PDF uses an empty password
+    // The synthetic fixture is RC4 128-bit (R=3) with an empty user password and a non-empty owner password
     const decryptedBuffer = await decryptPdf(encryptedBuffer);
 
     // Output must be a Buffer
