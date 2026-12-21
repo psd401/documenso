@@ -17,7 +17,7 @@
     "clean": "rimraf node_modules"
   },
   "dependencies": {
-    "@documenso/nodemailer-resend": "5.0.0",
+    "@documenso/nodemailer-resend": "6.0.1",
     "@documenso/tailwind-config": "*",
     "@react-email/render": "2.1.0",
     "nodemailer": "^10.1.4",
