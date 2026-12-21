@@ -33,7 +33,6 @@ const MermaidContent = ({ chart }: { chart: string }) => {
         startOnLoad: false,
         securityLevel: 'loose',
         fontFamily: 'inherit',
-        themeCSS: 'margin: 1.5rem auto 0;',
         theme: resolvedTheme === 'dark' ? 'dark' : 'default',
       });
 
@@ -62,5 +61,13 @@ const MermaidContent = ({ chart }: { chart: string }) => {
     return null;
   }
 
-  return <div ref={containerRef} dangerouslySetInnerHTML={{ __html: svg }} />;
+  // Mermaid 13 dropped `themeCSS` from `initialize()`, so the top margin and
+  // centering it used to inject into the SVG are applied by the wrapper.
+  return (
+    <div
+      ref={containerRef}
+      className="[&>svg]:mx-auto [&>svg]:mt-6"
+      dangerouslySetInnerHTML={{ __html: svg }}
+    />
+  );
 };
