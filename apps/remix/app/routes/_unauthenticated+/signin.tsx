@@ -1,5 +1,6 @@
 import { authClient } from '@documenso/auth/client';
 import { getOptionalSession } from '@documenso/auth/server/lib/utils/get-session';
+import { NEXT_PUBLIC_SUPPORT_URL } from '@documenso/lib/constants/app';
 import {
   IS_GOOGLE_SSO_ENABLED,
   IS_MICROSOFT_SSO_ENABLED,
@@ -80,6 +81,7 @@ export default function SignIn({ loaderData }: Route.ComponentProps) {
   } = loaderData;
 
   const { _ } = useLingui();
+  const supportUrl = NEXT_PUBLIC_SUPPORT_URL();
 
   const [searchParams] = useSearchParams();
   const [isEmbeddedRedirect, setIsEmbeddedRedirect] = useState(false);
@@ -157,16 +159,13 @@ export default function SignIn({ loaderData }: Route.ComponentProps) {
         )}
       </div>
 
-      <p className="mt-4 text-center text-muted-foreground text-xs">
-        <a
-          href="https://support.psd401.net"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="duration-200 hover:opacity-70"
-        >
-          <Trans>PSD401 IT Support</Trans>
-        </a>
-      </p>
+      {supportUrl && (
+        <p className="mt-4 text-center text-muted-foreground text-xs">
+          <a href={supportUrl} target="_blank" rel="noopener noreferrer" className="duration-200 hover:opacity-70">
+            <Trans>PSD401 IT Support</Trans>
+          </a>
+        </p>
+      )}
     </div>
   );
 }

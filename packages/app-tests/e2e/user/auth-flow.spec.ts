@@ -22,7 +22,7 @@ test('[USER] sign-in directs users to PSD Google SSO and support', async ({ page
   await expect(page.getByText('Google sign-in is not configured')).toBeVisible();
   await expect(page.getByRole('link', { name: 'PSD401 IT Support' })).toHaveAttribute(
     'href',
-    'https://support.psd401.net',
+    'https://support.example.test',
   );
   await expect(page.getByRole('textbox', { name: 'Email' })).toHaveCount(0);
   await expect(page.getByLabel('Password', { exact: true })).toHaveCount(0);
@@ -42,7 +42,8 @@ test('[USER] teamless non-admin receives an actionable dashboard empty state', a
     email: user.email,
   });
 
-  await expect(page.getByText('No organisations found')).toBeVisible();
-  await expect(page.getByText('Contact your administrator to request organisation access.')).toBeVisible();
+  // The en catalog renders the upstream msgid "No organisations found" in US spelling.
+  await expect(page.getByText('No organizations found')).toBeVisible();
+  await expect(page.getByText('Contact your administrator to request organization access.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Create organisation' })).toHaveCount(0);
 });
