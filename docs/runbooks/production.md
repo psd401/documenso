@@ -34,7 +34,7 @@ sudo docker inspect --format '{{.State.Status}} restarts={{.State.RestartCount}}
 curl -s https://documenso.psd401.net/api/health
 ```
 
-- `/api/health` returns 500 only when the database check fails ([`apps/remix/app/routes/api+/health.ts`](../../apps/remix/app/routes/api+/health.ts)).
+- `/api/health` returns 500 when the database check fails or the certificate check throws ([`apps/remix/app/routes/api+/health.ts`](../../apps/remix/app/routes/api+/health.ts)).
 - A missing signing certificate still returns 200, with `certificate: warning`. Check `/api/certificate-status` to confirm signing works.
 - Port 3000 is not published to the host, so `curl localhost:3000` returns nothing. Test through Caddy or `docker exec`.
 
@@ -47,8 +47,7 @@ Logs: `sudo docker compose logs documenso --tail 50`. Caddy writes HTTP access l
 The sweep runs inside the documenso container at 09:00 UTC (cron `0 9 * * *` in [`packages/lib/jobs/definitions/internal/directory-sync-sweep.ts`](../../packages/lib/jobs/definitions/internal/directory-sync-sweep.ts)). For each user with a Google account it re-reads directory data, ensures baseline membership, and applies the `DirectoryGroupMapping` rules.
 
 - Prod runs `DIRECTORY_SYNC_REVOKE_MODE=log`. Planned revocations are recorded and nothing is removed.
-- Prod has had 24 active mappings since 2026-10-30.
-- The revocation circuit breaker tripped on every night checked (2026-10-31 to 2026-11-02, 11 planned revocations). In log mode that removes nothing.
+- In log mode a tripped revocation circuit breaker removes nothing either.
 
 To check the last run, read the summary line:
 
@@ -101,13 +100,14 @@ Deploy to on-prem dev first, verify, then promote to prod.
 
 5. Run the two checks under "The documenso container". `/api/health` returns 502 for 15 to 25 seconds while the app boots, then 200.
 
-Each compose `.bak` copy holds the same secrets as the live file.
+Each compose `.bak` copy holds the same secrets as the live file. Run `chmod 600` on it, and delete it once the change is verified.
 
 ## Roll back
 
 1. From the stack directory, restore the saved compose file and recreate the app:
 
    ```bash
+   cp docker-compose.yml docker-compose.yml.bak-pre-rollback-$(date +%Y%m%d-%H%M)
    cp docker-compose.yml.bak-pre-<change>-<timestamp> docker-compose.yml
    sudo docker compose up -d documenso
    ```
@@ -117,25 +117,9 @@ Each compose `.bak` copy holds the same secrets as the live file.
 - An image built before the v2.18.0 upstream sync (#169, merged 2026-09-23) needs the SQL shim `~/psd401-stack/rollback-shim-v2.18.sql` first. BookStack page 278 has the command. Image `341a7bc` already contains #169.
 - A release with a destructive migration needs a database restore from the pre-deploy dump. BookStack page 278, "Full rollback with database restore", has the steps.
 
-## Waiting for prod (as of 2026-12-03)
+## What prod is missing
 
-- The newest image is `6f241bc` (digest `sha256:2da3fbf4150c7e82640fdc1faa20602290ee07822f6a5e4e270bc035a57f11f0`). `build-psd401.yml` run 41519846202 built it on 2026-11-02 from the #219 merge. No image has been built since.
-- Dev moved to `6f241bc` on 2026-11-02.
-- The last recorded prod deploy is 2026-09-29, to `341a7bc` (digest `sha256:c8526f353a6c68f0f5585b8648d5571e602d1fddd373314fc79492297298918d`). Confirm on the host before relying on this.
-
-App changes on main that prod does not have:
-
-| PR | Change | In an image |
-|---|---|---|
-| #201 | Removes the dead `/api/webhook/trigger` route | `6f241bc` |
-| #219 | Directory sync: login only grants, and directory data can never confer admin | `6f241bc` |
-| #202 | Parallel signers keep their shared signing slot (`use-editor-recipients.ts`) | none |
-| #202 | A folder creator can bulk-move documents into their own ADMIN-tier folder (`bulk-move-envelopes.ts`) | none |
-| #202 | Teamless dashboard text uses "organization" consistently | none |
-
-The #202 fixes need a new build from main, then dev, then prod. The rest of #202 and the other commits since `341a7bc` change CI, tests, development tooling or docs.
-
-To recompute this list:
+Prod pins an image by digest, so main can be ahead of prod. Before a deploy, list the app changes on main that the pinned image does not have. Changes to CI, tests, development tooling or docs need no deploy.
 
 ```bash
 # on the prod host: the pinned digest
@@ -146,23 +130,4 @@ git log --oneline <tag>..origin/main
 
 ## Hand-made prod membership changes
 
-The support membership router cannot grant team ADMIN. The router is the `documenso-support` skill's `membership.sh`, which calls `documenso-provision.sh` on the host. Its `add-group` and `remove-group` refuse any group that:
-
-- is `INTERNAL_ORGANISATION`,
-- has `organisationRole = ADMIN`, or
-- is linked to a team with `teamRole = ADMIN`.
-
-A team ADMIN grant therefore needs a direct `OrganisationGroupMember` insert on the prod database. To revert one, delete its row: `DELETE FROM "OrganisationGroupMember" WHERE id = '<row id>';`.
-
-Changes made since late October:
-
-- **CTE (team 112) and Bookkeeper (team 114) team ADMIN.** One row in `org_group_cte_admin` (2026-11-17) and one in `org_group_bookkeeper_admin` (2026-11-03). Both are for one of the support staff who hold the system admin role. No directory mapping targets a CTE group. Find the rows:
-
-  ```sql
-  SELECT id, "groupId", "organisationMemberId" FROM "OrganisationGroupMember"
-  WHERE "groupId" IN ('org_group_cte_admin', 'org_group_bookkeeper_admin');
-  ```
-
-- **Health Rooms (team 125, `/t/health-rooms`), created 2026-10-28.** Document visibility is EVERYONE. `org_group_health_admin` is team ADMIN and sees every folder. Each of 17 buildings has a CUSTOM group `org_group_health_<code>` (team MEMBER) and a folder `health_folder_<code>`. Each folder's `allowedGroupIds` are its building group plus the admin group. Building codes: aes, des, ees, ghhs, gms, hhe, hrms, hbhs, kpms, kms, mes, phs, pie, pes, swe, ves, vge.
-- **Health Rooms, pending.** Five health techs (PHS, VGE, AES, SWE, PIE) had never signed in on 2026-10-28, so they were not added. After each one signs in once, run `membership.sh add-group <email> org_group_health_<code>`. The request is Freshservice ticket 167710.
-- **Health Rooms, folder lock.** The lock is UI-only. Documents left at the team root are visible to the whole team.
+The support membership router (`membership.sh` in the `documenso-support` repo) refuses admin-tier groups by design. Record any membership change made outside it in the district BookStack, book "Documenso", not in this public repo.
