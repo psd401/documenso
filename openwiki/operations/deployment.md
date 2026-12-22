@@ -104,7 +104,7 @@ qpdf) — see
 
 ## AWS production
 
-Production runs on an EC2 host in the INFRA-CORE VPC, digest-pinned (not
+Production runs on an EC2 host in the district's AWS account, digest-pinned (not
 `:latest` — the operator edits the pinned `sha256` digest in
 `docker-compose.yml` on the host and runs
 `docker compose pull && docker compose up -d documenso`). Full
@@ -126,9 +126,18 @@ and the Prisma migrations that had to be applied as part of the cutover.
 ## Backups
 
 A nightly cron job on the prod EC2 host (`0 8 * * *` UTC) runs
-[`deploy/prod/backup.sh`](../../deploy/prod/backup.sh), installed at
-`/home/ubuntu/psd401-stack/backup.sh`. It sends a `pg_dump`, the n8n
-data volume and the stack config to `s3://psd401-documenso-backups/`.
+[`deploy/prod/backup.sh`](../../deploy/prod/backup.sh), installed in the
+stack directory on the host. It sends a `pg_dump`, the n8n data volume and
+the stack config to the backup bucket. The bucket name is not in this public
+repo: the script reads `BACKUP_BUCKET` from the environment or from a
+`backup.env` file beside it on the host, and fails (logged, no upload, so
+the missing-backup alarm fires) when neither sets it. Container and volume
+names follow the compose project, which defaults to the stack directory's
+name (`COMPOSE_PROJECT` overrides it).
+Installing or updating the script: first create `backup.env` beside it
+(one line, `BACKUP_BUCKET=<backup-bucket>`, owned by root, mode 0600),
+then copy the new `backup.sh` into the stack directory. The bucket name
+is on the BookStack production page.
 This is the recovery source for accidental data loss (e.g. a
 hard-deleted pending envelope; see the bulk-delete gotcha in
 [`docs/feature-backlog.md`](../../docs/feature-backlog.md)).
