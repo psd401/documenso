@@ -17,14 +17,14 @@
 | Documenso | `documenso/documenso:latest` | cert.p12 bind mount | — |
 | n8n | `n8nio/n8n:latest` | `n8n_data` | 73 MB |
 
-**Stack location:** `/home/ubuntu/psd401-stack/docker-compose.yml`
-**Backups:** `backup.sh` dumps to S3 bucket `psd401-documenso-backups` daily
+**Stack location:** `<stack-dir>/docker-compose.yml`
+**Backups:** `backup.sh` dumps to S3 bucket `<backup-bucket>` daily
 **Upload storage:** `NEXT_PUBLIC_UPLOAD_TRANSPORT: database` — all uploaded documents are stored as BLOBs in Postgres, not on disk
-**SSH:** `ssh -i ~/.ssh/psd401-documenso-n8n.pem ubuntu@documenso.psd401.net`
+**SSH:** `ssh <admin-user>@<prod-host>`
 
 ### Key Environment Variables (from docker-compose.yml)
 
-> **Secrets are on the server only.** View with: `ssh -i ~/.ssh/psd401-documenso-n8n.pem ubuntu@documenso.psd401.net 'cat /home/ubuntu/psd401-stack/docker-compose.yml'`
+> **Secrets are on the server only.** View with: `ssh <admin-user>@<prod-host> 'cat <stack-dir>/docker-compose.yml'`
 
 ```
 NEXT_PRIVATE_DATABASE_URL: <on server — do not commit>
@@ -99,15 +99,15 @@ These must be done **before cutover day**, not during:
 Run on AWS **before any changes**:
 
 ```bash
-ssh -i ~/.ssh/psd401-documenso-n8n.pem ubuntu@documenso.psd401.net
-cd /home/ubuntu/psd401-stack
+ssh <admin-user>@<prod-host>
+cd <stack-dir>
 
 # 1. Run the existing backup script (dumps to S3)
 sudo bash backup.sh
 
 # 2. Take an additional local backup for fast rollback
-BACKUP="/home/ubuntu/pre-cutover-$(date +%Y%m%d-%H%M%S).pgdump"
-sudo docker exec psd401-stack-postgres-1 pg_dump -U documenso -d documenso -Fc > "$BACKUP"
+BACKUP="<admin-home>/pre-cutover-$(date +%Y%m%d-%H%M%S).pgdump"
+sudo docker exec <project>-postgres-1 pg_dump -U documenso -d documenso -Fc > "$BACKUP"
 echo "Backup saved to: $BACKUP"
 
 # 3. Save the current docker-compose.yml and Caddyfile
@@ -115,12 +115,12 @@ cp docker-compose.yml docker-compose.yml.pre-cutover
 cp Caddyfile Caddyfile.pre-cutover
 
 # 4. Capture baseline row counts
-sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c "SELECT 'users' as tbl, count(*) FROM \"User\" UNION ALL SELECT 'teams', count(*) FROM \"Team\" UNION ALL SELECT 'envelopes', count(*) FROM \"Envelope\" UNION ALL SELECT 'orgs', count(*) FROM \"Organisation\";" | tee /home/ubuntu/pre-cutover-counts.txt
+sudo docker exec <project>-postgres-1 psql -U documenso -d documenso -c "SELECT 'users' as tbl, count(*) FROM \"User\" UNION ALL SELECT 'teams', count(*) FROM \"Team\" UNION ALL SELECT 'envelopes', count(*) FROM \"Envelope\" UNION ALL SELECT 'orgs', count(*) FROM \"Organisation\";" | tee <admin-home>/pre-cutover-counts.txt
 ```
 
 **Verify backup integrity:**
 ```bash
-sudo docker exec -i psd401-stack-postgres-1 pg_restore --list < "$BACKUP" | tail -5
+sudo docker exec -i <project>-postgres-1 pg_restore --list < "$BACKUP" | tail -5
 # Should show table entries, not errors
 
 ls -lh "$BACKUP"
@@ -135,7 +135,7 @@ ls -la docker-compose.yml.pre-cutover Caddyfile.pre-cutover
 ## Phase 3: Freeze User Access
 
 ```bash
-cd /home/ubuntu/psd401-stack
+cd <stack-dir>
 
 # Back up current Caddyfile (should already exist from Phase 2)
 ls Caddyfile.pre-cutover || cp Caddyfile Caddyfile.pre-cutover
@@ -181,7 +181,7 @@ n8n.psd401.net {
 CADDYEOF
 
 # Reload Caddy (no restart needed)
-sudo docker exec psd401-stack-caddy-1 caddy reload --config /etc/caddy/Caddyfile
+sudo docker exec <project>-caddy-1 caddy reload --config /etc/caddy/Caddyfile
 
 # Verify maintenance page is active
 curl -s -o /dev/null -w "%{http_code}" https://documenso.psd401.net
@@ -193,7 +193,7 @@ curl -s -o /dev/null -w "%{http_code}" https://documenso.psd401.net
 ## Phase 4: Stop Documenso and Apply Changes
 
 ```bash
-cd /home/ubuntu/psd401-stack
+cd <stack-dir>
 
 # 1. Stop only Documenso (Postgres stays up for migrations)
 sudo docker compose stop documenso
@@ -226,11 +226,11 @@ sudo docker compose run --rm documenso npx prisma migrate deploy --schema /app/p
 # If it fails, go to Rollback Plan. Do NOT proceed.
 
 # 8. Verify migrations applied
-sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c "SELECT migration_name, finished_at FROM \"_prisma_migrations\" ORDER BY finished_at DESC LIMIT 3;"
+sudo docker exec <project>-postgres-1 psql -U documenso -d documenso -c "SELECT migration_name, finished_at FROM \"_prisma_migrations\" ORDER BY finished_at DESC LIMIT 3;"
 # Should show both 20260401 and 20260408 migrations with finished_at timestamps
 
 # 9. Lock out external (non-psd401) user accounts
-sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c "UPDATE \"User\" SET password = NULL WHERE email IN ('swanpen4@comcast.net', 'stefanie.santie@gmail.com', 'kortni.anderson97@gmail.com', 'melanie.niebuhr26@gmail.com', 'mariabrowning@yahoo.com', 'jlentrichia@gmail.com', 'mandadaw@hotmail.com');"
+sudo docker exec <project>-postgres-1 psql -U documenso -d documenso -c "UPDATE \"User\" SET password = NULL WHERE email IN (<the external accounts' emails>);"
 # Should output: UPDATE 7
 
 # 10. Start the new container
@@ -248,12 +248,12 @@ sudo docker compose logs documenso --tail=5
 
 **Database verification:**
 ```bash
-cd /home/ubuntu/psd401-stack
+cd <stack-dir>
 
 # Row counts should match pre-cutover baseline
-sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c "SELECT 'users' as tbl, count(*) FROM \"User\" UNION ALL SELECT 'teams', count(*) FROM \"Team\" UNION ALL SELECT 'envelopes', count(*) FROM \"Envelope\" UNION ALL SELECT 'orgs', count(*) FROM \"Organisation\";"
+sudo docker exec <project>-postgres-1 psql -U documenso -d documenso -c "SELECT 'users' as tbl, count(*) FROM \"User\" UNION ALL SELECT 'teams', count(*) FROM \"Team\" UNION ALL SELECT 'envelopes', count(*) FROM \"Envelope\" UNION ALL SELECT 'orgs', count(*) FROM \"Organisation\";"
 
-cat /home/ubuntu/pre-cutover-counts.txt
+cat <admin-home>/pre-cutover-counts.txt
 # Compare — counts must match
 ```
 
@@ -272,7 +272,7 @@ curl -s -o /dev/null -w "%{http_code}" http://localhost:3000
 
 SSH tunnel from local machine:
 ```bash
-ssh -L 3001:localhost:3000 -N -i ~/.ssh/psd401-documenso-n8n.pem ubuntu@documenso.psd401.net &
+ssh -L 3001:localhost:3000 -N <admin-user>@<prod-host> &
 ```
 
 Then open `http://localhost:3001` in browser and verify:
@@ -292,13 +292,13 @@ Then open `http://localhost:3001` in browser and verify:
 ## Phase 6: Unfreeze — Go Live
 
 ```bash
-cd /home/ubuntu/psd401-stack
+cd <stack-dir>
 
 # Restore the original Caddyfile (with reverse_proxy, not maintenance page)
 cp Caddyfile.pre-cutover Caddyfile
 
 # Reload Caddy
-sudo docker exec psd401-stack-caddy-1 caddy reload --config /etc/caddy/Caddyfile
+sudo docker exec <project>-caddy-1 caddy reload --config /etc/caddy/Caddyfile
 
 # Verify the app is accessible
 curl -s -o /dev/null -w "%{http_code}" https://documenso.psd401.net
@@ -316,7 +316,7 @@ If anything goes wrong after Phase 4:
 ### Quick Rollback (< 2 minutes)
 
 ```bash
-cd /home/ubuntu/psd401-stack
+cd <stack-dir>
 
 # 1. Restore the pre-cutover docker-compose.yml
 cp docker-compose.yml.pre-cutover docker-compose.yml
@@ -326,7 +326,7 @@ sudo docker compose up -d documenso
 
 # 3. Restore the Caddyfile and reload
 cp Caddyfile.pre-cutover Caddyfile
-sudo docker exec psd401-stack-caddy-1 caddy reload --config /etc/caddy/Caddyfile
+sudo docker exec <project>-caddy-1 caddy reload --config /etc/caddy/Caddyfile
 ```
 
 The 2 applied migrations are additive (new table, SET NULL on FK), so the upstream image will still work against the migrated schema. No data loss.
@@ -334,18 +334,18 @@ The 2 applied migrations are additive (new table, SET NULL on FK), so the upstre
 ### Full Rollback (if DB is corrupted)
 
 ```bash
-cd /home/ubuntu/psd401-stack
+cd <stack-dir>
 
 # 1. Stop Documenso
 sudo docker compose stop documenso
 
 # 2. Terminate all connections to the documenso database
-sudo docker exec psd401-stack-postgres-1 psql -U postgres -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname='documenso' AND pid <> pg_backend_pid();"
+sudo docker exec <project>-postgres-1 psql -U postgres -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname='documenso' AND pid <> pg_backend_pid();"
 
 # 3. Restore the database from pre-cutover backup (use exact filename from Phase 2)
-sudo docker exec -i psd401-stack-postgres-1 pg_restore -U documenso -d documenso --clean --if-exists --no-owner < "$BACKUP"
+sudo docker exec -i <project>-postgres-1 pg_restore -U documenso -d documenso --clean --if-exists --no-owner < "$BACKUP"
 # If $BACKUP is not set, find the file:
-# ls -la /home/ubuntu/pre-cutover-*.pgdump
+# ls -la <admin-home>/pre-cutover-*.pgdump
 
 # 4. Restore docker-compose.yml and restart
 cp docker-compose.yml.pre-cutover docker-compose.yml
@@ -353,7 +353,7 @@ sudo docker compose up -d documenso
 
 # 5. Restore Caddyfile
 cp Caddyfile.pre-cutover Caddyfile
-sudo docker exec psd401-stack-caddy-1 caddy reload --config /etc/caddy/Caddyfile
+sudo docker exec <project>-caddy-1 caddy reload --config /etc/caddy/Caddyfile
 ```
 
 ---

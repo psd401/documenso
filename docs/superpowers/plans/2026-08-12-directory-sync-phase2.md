@@ -3878,7 +3878,7 @@ Expected: `documenso` container recreated with the new image.
 
 Run:
 ```bash
-ssh -i ~/.ssh/id_ed25519 <ADMIN-USER>@<DEV-SERVER-IP> "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT migration_name, finished_at FROM _prisma_migrations WHERE migration_name LIKE '%add_directory_group_mapping%';\""
+ssh -i ~/.ssh/id_ed25519 <ADMIN-USER>@<DEV-SERVER-IP> "sudo docker exec <project>-postgres-1 psql -U documenso -d documenso -c \"SELECT migration_name, finished_at FROM _prisma_migrations WHERE migration_name LIKE '%add_directory_group_mapping%';\""
 ```
 
 Expected: one row, `finished_at` populated (not NULL). If `finished_at` is NULL, the app failed to start; check `sudo docker compose logs documenso --tail 100` on the host before continuing.
@@ -3913,7 +3913,7 @@ cd /Users/HerberR_1/code/documenso && npx playwright test --grep "directory" 2>/
 
 Then confirm the membership landed:
 ```bash
-ssh -i ~/.ssh/id_ed25519 <ADMIN-USER>@<DEV-SERVER-IP> "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT * FROM \\\"DirectorySyncAuditLog\\\" ORDER BY \\\"createdAt\\\" DESC LIMIT 5;\""
+ssh -i ~/.ssh/id_ed25519 <ADMIN-USER>@<DEV-SERVER-IP> "sudo docker exec <project>-postgres-1 psql -U documenso -d documenso -c \"SELECT * FROM \\\"DirectorySyncAuditLog\\\" ORDER BY \\\"createdAt\\\" DESC LIMIT 5;\""
 ```
 
 Expected: a `MEMBERSHIP_GRANTED` row for the logged-in user, and a new `OrganisationGroupMember` row for that user in the target group.
@@ -3941,11 +3941,11 @@ Expected: one line per run, e.g. `[directory-sync-sweep] processed=194 synced=19
 Then confirm the writes against the DB directly:
 
 ```bash
-ssh -i ~/.ssh/id_ed25519 <ADMIN-USER>@<DEV-SERVER-IP> "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT COUNT(*) FROM \\\"DirectorySyncAuditLog\\\" WHERE type = 'MEMBERSHIP_GRANTED' AND \\\"createdAt\\\" > NOW() - INTERVAL '1 day';\""
+ssh -i ~/.ssh/id_ed25519 <ADMIN-USER>@<DEV-SERVER-IP> "sudo docker exec <project>-postgres-1 psql -U documenso -d documenso -c \"SELECT COUNT(*) FROM \\\"DirectorySyncAuditLog\\\" WHERE type = 'MEMBERSHIP_GRANTED' AND \\\"createdAt\\\" > NOW() - INTERVAL '1 day';\""
 ```
 
 ```bash
-ssh -i ~/.ssh/id_ed25519 <ADMIN-USER>@<DEV-SERVER-IP> "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT COUNT(*) FROM \\\"OrganisationGroupMember\\\" WHERE \\\"createdAt\\\" > NOW() - INTERVAL '1 day';\""
+ssh -i ~/.ssh/id_ed25519 <ADMIN-USER>@<DEV-SERVER-IP> "sudo docker exec <project>-postgres-1 psql -U documenso -d documenso -c \"SELECT COUNT(*) FROM \\\"OrganisationGroupMember\\\" WHERE \\\"createdAt\\\" > NOW() - INTERVAL '1 day';\""
 ```
 
 Expected: both counts are small and match only the users actually matched by active rules, none unexpected.
@@ -3978,7 +3978,7 @@ ssh -i ~/.ssh/id_ed25519 <ADMIN-USER>@<DEV-SERVER-IP> "grep GOOGLE_SERVICE_ACCOU
 Copy it from dev to a local scratch path, then to prod at the same relative location under the stack directory, then remove the local copy:
 ```bash
 scp -i ~/.ssh/id_ed25519 <ADMIN-USER>@<DEV-SERVER-IP>:<STACK-DIR>/<key-filename> /tmp/psd401-directory-sync-key.json
-scp -i ~/.ssh/psd401-documenso-n8n.pem /tmp/psd401-directory-sync-key.json ubuntu@documenso.psd401.net:/home/ubuntu/psd401-stack/<key-filename>
+scp /tmp/psd401-directory-sync-key.json <admin-user>@<prod-host>:<stack-dir>/<key-filename>
 rm /tmp/psd401-directory-sync-key.json
 ```
 
@@ -3993,7 +3993,7 @@ docker buildx imagetools inspect ghcr.io/psd401/documenso:latest | grep Digest
 
 Edit `docker-compose.yml` on the prod host to pin that digest (prod tracks a digest, not `:latest`):
 ```bash
-ssh -i ~/.ssh/psd401-documenso-n8n.pem ubuntu@documenso.psd401.net "cd /home/ubuntu/psd401-stack && sed -i 's|ghcr.io/psd401/documenso@sha256:[a-f0-9]*|ghcr.io/psd401/documenso@sha256:<new-digest>|' docker-compose.yml"
+ssh <admin-user>@<prod-host> "cd <stack-dir> && sed -i 's|ghcr.io/psd401/documenso@sha256:[a-f0-9]*|ghcr.io/psd401/documenso@sha256:<new-digest>|' docker-compose.yml"
 ```
 
 Replace `<new-digest>` with the value from the `imagetools inspect` output before running.
@@ -4002,7 +4002,7 @@ Replace `<new-digest>` with the value from the `imagetools inspect` output befor
 
 Run:
 ```bash
-ssh -i ~/.ssh/psd401-documenso-n8n.pem ubuntu@documenso.psd401.net "cd /home/ubuntu/psd401-stack && docker compose pull && docker compose up -d documenso"
+ssh <admin-user>@<prod-host> "cd <stack-dir> && docker compose pull && docker compose up -d documenso"
 ```
 
 Expected: container recreated. Confirm the migration applied the same way as Task 11 Step 4, against the prod DB.
@@ -4016,7 +4016,7 @@ ssh -i ~/.ssh/id_ed25519 <ADMIN-USER>@<DEV-SERVER-IP> "grep -E 'GOOGLE_DIRECTORY
 
 Append the three required vars to prod's `.env`, using the values from the command above:
 ```bash
-ssh -i ~/.ssh/psd401-documenso-n8n.pem ubuntu@documenso.psd401.net "cat <<'EOF' | sudo tee -a /home/ubuntu/psd401-stack/.env
+ssh <admin-user>@<prod-host> "cat <<'EOF' | sudo tee -a <stack-dir>/.env
 GOOGLE_DIRECTORY_SYNC_ENABLED=true
 GOOGLE_SERVICE_ACCOUNT_KEY_FILE=<same-path-as-dev>
 GOOGLE_DIRECTORY_ADMIN_EMAIL=<same-value-as-dev>
@@ -4025,7 +4025,7 @@ EOF"
 
 Replace `<same-path-as-dev>` and `<same-value-as-dev>` with the actual values before running. Restart to pick up the new env vars:
 ```bash
-ssh -i ~/.ssh/psd401-documenso-n8n.pem ubuntu@documenso.psd401.net "cd /home/ubuntu/psd401-stack && docker compose up -d documenso"
+ssh <admin-user>@<prod-host> "cd <stack-dir> && docker compose up -d documenso"
 ```
 
 Expected: all three vars present in prod's `.env`, container restarted.
@@ -4043,19 +4043,19 @@ With Reese present, create one low-risk mapping rule (a single department or gro
 There is no manual-trigger endpoint for this job (same constraint as Task 11 Step 8). Confirm the cron registered, then wait for the 09:00 UTC run:
 
 ```bash
-ssh -i ~/.ssh/psd401-documenso-n8n.pem ubuntu@documenso.psd401.net "sudo docker compose logs documenso --tail 500 | grep '\[JOBS\]: Registered cron job internal.directory-sync-sweep'"
+ssh <admin-user>@<prod-host> "sudo docker compose logs documenso --tail 500 | grep '\[JOBS\]: Registered cron job internal.directory-sync-sweep'"
 ```
 
 Expected: `[JOBS]: Registered cron job internal.directory-sync-sweep (0 9 * * *)`. After the next 09:00 UTC has passed:
 
 ```bash
-ssh -i ~/.ssh/psd401-documenso-n8n.pem ubuntu@documenso.psd401.net "sudo docker compose logs documenso --since 24h | grep '\[directory-sync-sweep\] processed='"
+ssh <admin-user>@<prod-host> "sudo docker compose logs documenso --since 24h | grep '\[directory-sync-sweep\] processed='"
 ```
 
 Expected: one `[directory-sync-sweep] processed=... synced=... throttled=... syncFailures=... applyFailures=... granted=...` line, `processed` near 285 (all Google-linked prod users) and `granted` matching only the one rule created in Step 8.
 
 ```bash
-ssh -i ~/.ssh/psd401-documenso-n8n.pem ubuntu@documenso.psd401.net "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT * FROM \\\"DirectorySyncAuditLog\\\" WHERE type = 'MEMBERSHIP_GRANTED' ORDER BY \\\"createdAt\\\" DESC LIMIT 10;\""
+ssh <admin-user>@<prod-host> "sudo docker exec <project>-postgres-1 psql -U documenso -d documenso -c \"SELECT * FROM \\\"DirectorySyncAuditLog\\\" WHERE type = 'MEMBERSHIP_GRANTED' ORDER BY \\\"createdAt\\\" DESC LIMIT 10;\""
 ```
 
 Expected: audit rows matching only the one rule created in Step 8, no unexpected matches. Confirm with Reese before creating any additional rules.
@@ -4065,11 +4065,11 @@ Expected: audit rows matching only the one rule created in Step 8, no unexpected
 The sweep calls `syncGoogleDirectory` for every Google-linked user regardless of any mapping rule (Task 6). This is Goal 1 from the plan's opening line and the spec's Goal 1: "Enable Phase 1 data sync on prod for all users." Verify it directly against the prod DB, after the sweep in Step 9 has run:
 
 ```bash
-ssh -i ~/.ssh/psd401-documenso-n8n.pem ubuntu@documenso.psd401.net "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT COUNT(*) FROM \\\"User\\\" WHERE \\\"directoryLastSyncedAt\\\" IS NOT NULL;\""
+ssh <admin-user>@<prod-host> "sudo docker exec <project>-postgres-1 psql -U documenso -d documenso -c \"SELECT COUNT(*) FROM \\\"User\\\" WHERE \\\"directoryLastSyncedAt\\\" IS NOT NULL;\""
 ```
 
 ```bash
-ssh -i ~/.ssh/psd401-documenso-n8n.pem ubuntu@documenso.psd401.net "sudo docker exec psd401-stack-postgres-1 psql -U documenso -d documenso -c \"SELECT COUNT(*) FROM \\\"User\\\" WHERE department IS NOT NULL;\""
+ssh <admin-user>@<prod-host> "sudo docker exec <project>-postgres-1 psql -U documenso -d documenso -c \"SELECT COUNT(*) FROM \\\"User\\\" WHERE department IS NOT NULL;\""
 ```
 
 Expected: both counts near 285, matching the spec's current-state count of Google-linked prod users (`0/285 users synced` before this plan). A count far below 285 is not a failure on the first day. It means most users have not logged in or been swept yet, and the count should climb over subsequent logins and nightly sweeps.

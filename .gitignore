@@ -77,3 +77,6 @@ tmp/
 /branding/
 deploy/cert.p12
 .openwiki/
+
+# Host-only backup settings (bucket name); never committed. See deploy/prod/backup.sh.
+deploy/prod/backup.env
