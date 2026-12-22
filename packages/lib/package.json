@@ -44,7 +44,7 @@
     "@team-plain/typescript-sdk": "^5.11.0",
     "@vvo/tzdb": "^6.196.0",
     "ai": "^7.0.58",
-    "bullmq": "^5.71.1",
+    "bullmq": "^6.9.0",
     "colord": "^2.9.3",
     "csv-parse": "^7.0.2",
     "googleapis": "^171.4.0",

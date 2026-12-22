@@ -123,7 +123,7 @@
     "@radix-ui/react-toggle-group": "^1.1.15",
     "@radix-ui/react-tooltip": "^1.2.12",
     "ai": "^7.0.58",
-    "cron-parser": "^5.5.0",
+    "cron-parser": "^5.11.0",
     "fflate": "^0.8.3",
     "luxon": "^3.7.2",
     "patch-package": "^8.0.1",
