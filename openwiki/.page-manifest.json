@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/data-model.md": {
+      "pageVersion": "sha256:997d7658c11d173f121a06488767326d7ed3a84a2c98e78e76437753654fdb7d",
+      "completedBy": "openwiki/0.7.2",
+      "completedRunId": "c866e190-4bae-4b62-94b2-7364dc3eaed8",
+      "gitHead": "bea26cb2067bccb7fc33483d8cf65209c8b29ba3",
+      "sourceFingerprint": "sha256:332e10777460ab7f28255177a65f5356af5bf221a2c477fcf56ef6b387b994c1"
+    }
+  }
+}
