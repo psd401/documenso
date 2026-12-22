@@ -134,6 +134,10 @@ repo: the script reads `BACKUP_BUCKET` from the environment or from a
 the missing-backup alarm fires) when neither sets it. Container and volume
 names follow the compose project, which defaults to the stack directory's
 name (`COMPOSE_PROJECT` overrides it).
+Installing or updating the script: first create `backup.env` beside it
+(one line, `BACKUP_BUCKET=<backup-bucket>`, owned by root, mode 0600),
+then copy the new `backup.sh` into the stack directory. The bucket name
+is on the BookStack production page.
 This is the recovery source for accidental data loss (e.g. a
 hard-deleted pending envelope; see the bulk-delete gotcha in
 [`docs/feature-backlog.md`](../../docs/feature-backlog.md)).
