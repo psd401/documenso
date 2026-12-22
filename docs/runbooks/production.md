@@ -11,14 +11,15 @@ The full procedures are in the district BookStack, book "Documenso" (book 76, li
 
 Pages 275, 278 and 336 were last verified against main `ca681feb1` on 2026-09-24.
 
+This repo is public, so host paths, the backup bucket and network access detail are not kept here (standard 22 Part E). Names in angle brackets, such as `<stack-dir>`, stand for values on BookStack page 275.
+
 ## Where production runs
 
-- One EC2 host in the INFRA-CORE VPC runs a Docker Compose stack in `/home/ubuntu/psd401-stack/`.
+- One EC2 host in the district's AWS account runs a Docker Compose stack in `<stack-dir>`.
 - The stack runs `documenso`, `postgres` (which also holds the n8n database), `caddy` and `n8n`.
 - The live `docker-compose.yml` exists only on the host. `docker/production/compose.yml` in this repo is the upstream default, not the prod reference.
 - Containers run with `restart: unless-stopped`, so Docker brings them back after a host reboot.
-- SSH is open only to the district public egress addresses and the FortiClient VPN egress. Never allowlist the surrounding /16 blocks, which cover the whole WA-state school network. The SSH command is in [`docs/superpowers/plans/2026-04-30-aws-cutover.md`](../superpowers/plans/2026-04-30-aws-cutover.md).
-- Since 2026-12-01 the host is registered with AWS Systems Manager. EC2 Instance Connect works with OS user `ubuntu` from a district address.
+- Host access (SSH, Systems Manager) and the network rules that limit it are on BookStack pages 275 and 367.
 - Make prod changes (deploys, restarts, database writes) only after school hours. Run `date` first. Read-only queries are fine at any time.
 
 ## Unattended jobs
@@ -30,7 +31,7 @@ The container serves the app and runs the background job sweeps, including the d
 Prod has no Docker healthcheck, so `docker compose ps` never shows `(unhealthy)`. Check the container state and the health endpoint instead:
 
 ```bash
-sudo docker inspect --format '{{.State.Status}} restarts={{.State.RestartCount}}' psd401-stack-documenso-1
+sudo docker inspect --format '{{.State.Status}} restarts={{.State.RestartCount}}' <project>-documenso-1
 curl -s https://documenso.psd401.net/api/health
 ```
 
@@ -71,7 +72,7 @@ Do not set `DIRECTORY_SYNC_REVOKE_MODE=enforce` on prod until #219 is deployed t
 
 ### Nightly backup
 
-A host cron job runs `/home/ubuntu/psd401-stack/backup.sh` at 08:00 UTC. It uploads a `pg_dump`, the n8n data and the stack config to `s3://psd401-documenso-backups/`. Uploads are stored in Postgres (`NEXT_PUBLIC_UPLOAD_TRANSPORT=database`), so the dump is the document backup.
+A host cron job runs `backup.sh` from `<stack-dir>` at 08:00 UTC. It uploads a `pg_dump`, the n8n data and the stack config to the backup bucket, `<backup-bucket>`. Uploads are stored in Postgres (`NEXT_PUBLIC_UPLOAD_TRANSPORT=database`), so the dump is the document backup.
 
 - If the bucket has no object from the last day, the backup did not run.
 - Before a risky change, run `sudo bash backup.sh` from the stack directory for an extra snapshot.
@@ -89,7 +90,7 @@ Deploy to on-prem dev first, verify, then promote to prod.
    ```
 
 3. Deploy to dev and verify. Dev pulls `:latest` through `.env` `DOCUMENSO_IMAGE` (BookStack page 278). If `DOCUMENSO_IMAGE` names a local build, the pull fails and the old container keeps running.
-4. On prod, after school hours, from `/home/ubuntu/psd401-stack/`:
+4. On prod, after school hours, from `<stack-dir>`:
 
    ```bash
    date
@@ -114,7 +115,7 @@ Each compose `.bak` copy holds the same secrets as the live file. Run `chmod 600
 
 2. Run the same checks as after a deploy.
 
-- An image built before the v2.18.0 upstream sync (#169, merged 2026-09-23) needs the SQL shim `~/psd401-stack/rollback-shim-v2.18.sql` first. BookStack page 278 has the command. Image `341a7bc` already contains #169.
+- An image built before the v2.18.0 upstream sync (#169, merged 2026-09-23) needs the SQL shim `<stack-dir>/rollback-shim-v2.18.sql` first. BookStack page 278 has the command. Image `341a7bc` already contains #169.
 - A release with a destructive migration needs a database restore from the pre-deploy dump. BookStack page 278, "Full rollback with database restore", has the steps.
 
 ## What prod is missing
@@ -123,7 +124,7 @@ Prod pins an image by digest, so main can be ahead of prod. Before a deploy, lis
 
 ```bash
 # on the prod host: the pinned digest
-grep -n 'documenso@sha256' /home/ubuntu/psd401-stack/docker-compose.yml
+grep -n 'documenso@sha256' <stack-dir>/docker-compose.yml
 # locally: map the digest to its tag with the gh api command under Deploy, then
 git log --oneline <tag>..origin/main
 ```
