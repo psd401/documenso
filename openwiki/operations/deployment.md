@@ -53,7 +53,7 @@ values, safe to read from the compose file itself):
   license-check host.
 
 The district's actual on-prem dev environment
-(`documenso-dev.psd401.net`, Proxmox VM, Docker Compose with Caddy +
+(`<DEV-HOSTNAME>`, Proxmox VM, Docker Compose with Caddy +
 Postgres + the published `ghcr.io/psd401/documenso:latest` image) is
 <!-- openwiki: broken internal link [../../CLAUDE.md#dev-on-prem] heading anchor "dev-on-prem" does not exist in "../../CLAUDE.md". Fix the href or restore the target, then delete this comment. -->
 documented in the root [`CLAUDE.md`](../../CLAUDE.md#dev-on-prem)
