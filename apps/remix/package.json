@@ -54,7 +54,7 @@
     "luxon": "^3.7.2",
     "nanoid": "^5.1.6",
     "nuqs": "^2.10.1",
-    "papaparse": "^5.5.3",
+    "papaparse": "^5.7.1",
     "posthog-js": "^1.297.2",
     "posthog-node": "4.18.0",
     "react": "^19.2.7",
